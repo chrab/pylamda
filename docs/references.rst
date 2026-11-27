@@ -23,7 +23,9 @@ What is collected
 From each file (:func:`pylamda.collect_references`):
 
 - the dataset DOI (EMAA: ``-- EMAA_DATASET_DOI:`` on line 2);
-- the reference of the levels (EMAA: ``Ref:`` on the NLEV line);
+- the reference of the levels (EMAA: ``Ref:`` on the NLEV line); if the NLEV line has
+  none, line 2 when it looks like a reference ("et al.", a year or a database name, as
+  in ``CN v=0 from constants of Klisch et al. 1995``);
 - the reference of each collision partner (the text after the partner name);
 - identifiers in comment lines, on line 2 and in the notes.
 

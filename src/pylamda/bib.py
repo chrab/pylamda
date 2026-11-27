@@ -34,7 +34,7 @@ from pathlib import Path
 from .catalogue import load_catalogue
 from .model import PYLAMDA_NOTE, LamdaData
 from .reader import read
-from .references import find_identifiers
+from .references import find_identifiers, level_reference_text
 
 #: Base URL of the SciX API (the same API as ADS).
 SCIX_API = "https://api.scixplorer.org/v1"
@@ -123,22 +123,24 @@ def collect_references(data: LamdaData) -> list[Reference]:
     list of Reference
         Dataset DOI, level reference and partner references (with or without
         identifiers), then the comment lines, line 2 and notes that hold an identifier.
+        The level reference is that of the NLEV line, or line 2 if the NLEV line has
+        none (:func:`~pylamda.references.level_reference_text`).
     """
     path = data.source_map.path if data.source_map else None
     mol = data.molecule
     refs = []
     if data.dataset_doi:
         refs.append(Reference(path, mol, "dataset", None, data.dataset_doi, [f"doi:{data.dataset_doi}"]))
-    if data.level_reference.strip():
-        text = data.level_reference.strip()
-        refs.append(Reference(path, mol, "levels", None, text, find_identifiers(text)))
+    levels, where = level_reference_text(data)  # the NLEV line, else line 2 if it looks like a reference
+    if levels:
+        refs.append(Reference(path, mol, "levels", None, levels, find_identifiers(levels)))
     for c in data.collisions:
         if c.reference.strip():
             text = c.reference.strip()
             refs.append(Reference(path, mol, "collisions", c.label, text, find_identifiers(text)))
     for text in _comment_texts(data):
         ids = find_identifiers(text)
-        if ids:
+        if ids and not (where == "line 2" and text == data.title):  # line 2 is the level reference already
             refs.append(Reference(path, mol, "comments", None, text.strip().lstrip("!").strip(), ids))
     return refs
 

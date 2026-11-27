@@ -471,7 +471,8 @@ pylamda bib data/*.dat -o lamda_refs.bib --online
 ```
 
 1. **Collect** from: dataset DOI, level reference, partner references, comment lines and
-   notes.
+   notes. The level reference is that of the NLEV line, or line 2 if the NLEV line has
+   none and line 2 looks like a reference (added 2026-11-27, `level_reference_text`).
 2. **Extract** identifiers:
    - DOIs (`find_dois`);
    - bibcodes from SciX and ADS links (`scixplorer.org/abs/<bibcode>`,

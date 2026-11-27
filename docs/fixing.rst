@@ -130,6 +130,8 @@ identifier) at once:
 - From the catalogue, only papers found at the same place or for the same molecule are
   written; a match by the text alone is not.
 - From a review file (``pylamda bib --search``), only groups with a decision.
+- A level reference on line 2 (the NLEV line has none) is searched as well; its link is
+  added to the NLEV line (``- Ref: <link>``), and line 2 stays as it is.
 - Each paper is appended as SciX link; ``&`` in a bibcode is written as ``%26``.
 - The note lines of pylamda (``! pylamda ... fix: ...``, and the same for
   ``add-partner``, ``drop-partner`` and ``scale-partner``) are not counted as references

@@ -136,7 +136,8 @@ The reference of the levels and lines can be on the NLEV line (EMAA: ``Ref:``), 
 DOI, a link, a bibcode, an arXiv ID, "et al.", a year or a database name (CDMS, JPL,
 NIST, …). F03 reports references with none of DOI, link, bibcode or arXiv ID that are
 not in the reference catalogue (:doc:`references`; ``--no-catalogue`` leaves the
-catalogue out).
+catalogue out). For the levels, the catalogue is asked with the text of the NLEV line, or of
+line 2 if the NLEV line has none.
 
 A check that DOIs and bibcodes resolve (F04, ``--online``) follows.
 

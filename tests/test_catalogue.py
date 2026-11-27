@@ -262,3 +262,31 @@ def test_bib_search_command(tmp_path, monkeypatch, capsys):
     monkeypatch.delenv("SCIX_API_TOKEN")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     assert main(["bib", str(path), "--search", "--review", str(review)]) == 1  # no token
+
+
+def test_fix_add_refs_line_2(tmp_path):
+    """A level reference on line 2 (NLEV line without one): found by the search, link on the NLEV line."""
+    from pylamda.refsearch import Group, Use, collect, save
+
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda(molecule="X v=0 from constants of Smith et al. 1995", nlev="3"))
+    issues = verify(path, select=["F"], catalogue=False)
+    assert [i.code for i in issues] == ["F03"] and "levels" in issues[0].message
+    groups, _ = collect([path], "user")
+    assert [(u.role, u.text) for g in groups for u in g.uses if u.role == "levels"] == [
+        ("levels", "v=0 from constants of Smith et al. 1995")
+    ]
+    g = next(g for g in groups if g.uses[0].role == "levels")
+    review = tmp_path / "review.json"
+    use = Use(g.uses[0].id, "user", "x.dat", "levels", None, None, g.uses[0].text)
+    save([Group(g.key, "X", g.segment, g.normalised, [use], decision="1995A&A...304L...5K")], review)
+    text, log = pylamda.patch(path, add_refs=review, sort_levels=False, missing_columns=False)
+    assert [r.message for r in log] == [
+        "levels: https://scixplorer.org/abs/1995A%26A...304L...5K added to the reference (review file)"
+    ]
+    lines = text.splitlines()
+    assert lines[1] == "X v=0 from constants of Smith et al. 1995"  # line 2 stays
+    assert lines[5] == "3 - Ref: https://scixplorer.org/abs/1995A%26A...304L...5K"
+    fixed = tmp_path / "fixed.dat"
+    fixed.write_text(text)
+    assert [i.code for i in verify(fixed, select=["F"], catalogue=False)] == []

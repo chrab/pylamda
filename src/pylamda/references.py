@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import re
+from typing import TYPE_CHECKING
 from urllib.parse import unquote
+
+if TYPE_CHECKING:
+    from .model import LamdaData
 
 # a DOI, with or without "https://doi.org/", "doi:" or "DOI " in front
 _DOI = re.compile(r"(?:https?://(?:dx\.)?doi\.org/|\bdoi\s*[:=]?\s*|(?<![\w./]))(10\.\d{4,9}/[^\s,;\"'<>{}]+)", re.I)
@@ -15,6 +19,10 @@ _BIBCODE_LINK = re.compile(
 )
 # a bibcode on its own: YYYYJJJJJVVVVMPPPPA (19 characters)
 _BIBCODE = re.compile(r"(?<![\w.&/])(\d{4}[A-Za-z&.]{5}[\w.&]{4}[A-Za-z.][\w.]{4}[A-Z.])(?![\w&])")
+#: A text that looks like a reference: "et al", a year, or the name of a database.
+REFERENCE_LIKE = re.compile(
+    r"\bet\s+al\b|\b(?:19|20)\d\d\b|\b(?:CDMS|JPL|NIST|HITRAN|ExoMol|CHIANTI|BASECOL|LAMDA|EMAA)\b", re.I
+)
 # arXiv IDs: new style (2004.11230, with optional version) and old style (astro-ph/0411110)
 _ARXIV = re.compile(
     r"(?:arxiv\s*:\s*|arxiv\.org/(?:abs|pdf)/)(\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?", re.I
@@ -118,3 +126,32 @@ def find_identifiers(text: str | None) -> list[str]:
     out += [f"bibcode:{b}" for b in find_bibcodes(text)]
     out += [f"arxiv:{a}" for a in arxiv]
     return out
+
+
+def level_reference_text(data: LamdaData) -> tuple[str, str]:
+    """The reference text of the levels and lines, and where it is.
+
+    The reference on the NLEV line (``data.level_reference``). If that line has none,
+    line 2 after the molecule name (``data.title``), when it looks like a reference
+    (:data:`REFERENCE_LIKE`: "et al", a year, a database name), as in
+    ``CN v=0 from constants of Klisch et al. 1995``. An identifier for it is added to
+    the NLEV line (:func:`pylamda.fix`).
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    text : str
+        The reference text (``""`` if there is none).
+    where : str
+        ``"nlev"``, ``"line 2"`` or ``""``.
+    """
+    if data.level_reference.strip():
+        return data.level_reference.strip(), "nlev"
+    title = data.title.strip()
+    if title and REFERENCE_LIKE.search(title):
+        return title, "line 2"
+    return "", ""

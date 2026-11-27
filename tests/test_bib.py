@@ -24,7 +24,7 @@ from pylamda.bib import (
     split_entries,
 )
 from pylamda.cli import main
-from pylamda.references import find_arxiv, find_bibcodes, find_dois, find_identifiers
+from pylamda.references import find_arxiv, find_bibcodes, find_dois, find_identifiers, level_reference_text
 
 YANG_DOI = "10.1088/0004-637X/718/2/1062"
 YANG_BIBCODE = "2010ApJ...718.1062Y"
@@ -99,6 +99,25 @@ def test_collect_references_comments(tmp_path):
     comments = [r for r in refs if r.role == "comments"]
     assert [r.identifiers for r in comments] == [["doi:10.1000/notes"], ["doi:10.1000/levels"]]
     assert comments[1].text == "levels from Smith 2001, doi:10.1000/levels" and comments[1].use == "named in a comment"
+
+
+def test_collect_references_line_2(tmp_path):
+    """Without a reference on the NLEV line, line 2 is the level reference if it looks like one."""
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda(molecule="X v=0 from constants of Smith et al. 1995", nlev="3"))
+    levels = [r for r in collect_references(read(path)) if r.role == "levels"]
+    assert [(r.text, r.identifiers) for r in levels] == [("v=0 from constants of Smith et al. 1995", [])]
+    assert level_reference_text(read(path)) == ("v=0 from constants of Smith et al. 1995", "line 2")
+    # line 2 with an identifier: the level reference, not also a comment
+    path.write_text(make_lamda(molecule="X from Smith et al. 1995, doi:10.1000/x", nlev="3"))
+    refs = collect_references(read(path))
+    assert [(r.role, r.identifiers) for r in refs if "10.1000/x" in r.text] == [("levels", ["doi:10.1000/x"])]
+    # the NLEV line wins; line 2 that does not look like a reference is no reference
+    path.write_text(make_lamda(molecule="X from Smith et al. 1995", nlev="3 - Ref: Jones 2001"))
+    assert level_reference_text(read(path)) == ("Jones 2001", "nlev")
+    path.write_text(make_lamda(molecule="X v=0 ground state", nlev="3"))
+    assert level_reference_text(read(path)) == ("", "")
+    assert not [r for r in collect_references(read(path)) if r.role == "levels"]
 
 
 # ------------------------------------------------------------------- BibTeX helpers

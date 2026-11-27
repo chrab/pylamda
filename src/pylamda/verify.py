@@ -29,7 +29,7 @@ from .formula import formula_mass
 from .issues import CODES, Issue, make_issue, match_codes
 from .model import PARTNERS, PYLAMDA_NOTE, BlockSource, CollisionSet, LamdaData, SourceMap, partner_name
 from .reader import read
-from .references import find_dois
+from .references import REFERENCE_LIKE, find_dois, level_reference_text
 
 #: Speed of light [GHz cm]: frequency [GHz] = energy difference [cm-1] * C_GHZ_CM.
 C_GHZ_CM = 29.9792458
@@ -51,9 +51,6 @@ _NUMBER = re.compile(r"[+-]?(\d*)(?:\.(\d*))?(?:[eEdD]([+-]?\d+))?")
 _IDENTIFIER = re.compile(
     r"https?://|\b10\.\d{4,9}/|\barxiv\s*:?\s*\d{4}\.\d{4,5}|\b\d{4}[A-Za-z&.]{5}[\w.]{4}[A-Za-z.][\w.]{4}[A-Z.]",
     re.I,
-)
-_REFERENCE_LIKE = re.compile(
-    r"\bet\s+al\b|\b(?:19|20)\d\d\b|\b(?:CDMS|JPL|NIST|HITRAN|ExoMol|CHIANTI|BASECOL|LAMDA|EMAA)\b", re.I
 )
 # C13: the partner text says the rates are scaled. The match goes into the message, so it
 # includes a factor right after "scaled": "scaled (*1.37)", "scaled by 1.4", "scaling x1.39"
@@ -564,7 +561,7 @@ def _check_references(data: LamdaData, add: _Collector, cat: Catalogue | None = 
             line for i, line in enumerate(smap.raw, 1) if line.lstrip().startswith("!") and i not in partner_lines
         ]
     texts = [t for t in texts if t and t.strip() and not PYLAMDA_NOTE.match(t)]  # not pylamda's own notes
-    if not any(_has_identifier(t) or _REFERENCE_LIKE.search(t) for t in texts):
+    if not any(_has_identifier(t) or REFERENCE_LIKE.search(t) for t in texts):
         add(
             "F01",
             "no reference for the levels and lines (not on the NLEV line, line 2, in comments or notes)",
@@ -572,7 +569,7 @@ def _check_references(data: LamdaData, add: _Collector, cat: Catalogue | None = 
             fixable=True,
         )
     elif not any(_has_identifier(t) for t in texts) and not _in_catalogue(
-        cat, data, "levels", None, data.level_reference
+        cat, data, "levels", None, level_reference_text(data)[0]
     ):
         add(
             "F03",

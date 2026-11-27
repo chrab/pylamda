@@ -45,7 +45,7 @@ from .catalogue import load_catalogue, normalise, split_segments
 from .issues import LamdaReadError
 from .model import PARTNER_IDS, PYLAMDA_NOTE, LamdaData, SourceMap, partner_name, pylamda_note
 from .reader import read_string
-from .references import find_identifiers
+from .references import find_identifiers, level_reference_text
 from .verify import HC_K, column_mismatches, line_columns
 from .writer import write
 
@@ -508,8 +508,9 @@ def _append_to_block(
 def _free_text_references(data: LamdaData) -> list[tuple[int | None, str, str | None, str]]:
     """(block or None for the levels, role, partner, text) of references without any identifier."""
     out: list[tuple[int | None, str, str | None, str]] = []
-    if data.level_reference.strip() and not find_identifiers(data.level_reference):
-        out.append((None, "levels", None, data.level_reference))
+    levels, _ = level_reference_text(data)  # the NLEV line, else line 2 if it looks like a reference
+    if levels and not find_identifiers(levels):
+        out.append((None, "levels", None, levels))
     for b, c in enumerate(data.collisions):
         if c.reference.strip() and not find_identifiers(c.reference):
             out.append((b, "collisions", c.label, c.reference))
