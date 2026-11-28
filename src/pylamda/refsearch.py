@@ -13,7 +13,9 @@ molecule form one :class:`Group` with one decision. For each group:
   and partner in the title, journal article, named by a hint);
 * a ``proposal`` is pre-filled where the match is clear.
 
-Groups are kept in a review file (JSON). A person sets ``decision`` for each group:
+Groups are kept in a review file (JSON), in sections (:data:`SECTIONS`): open groups
+with a clear proposal, with a "best candidate" proposal, with a first-pass proposal,
+without a proposal, and the decided groups. A person sets ``decision`` for each group:
 ``"ok"`` (the proposal), a bibcode, ``"none"`` (not in SciX) or ``"skip"`` (not a
 reference). Nothing found here is used without such a decision.
 """
@@ -483,8 +485,45 @@ def propose(group: Group) -> None:
 
 
 # ------------------------------------------------------------------- review file
+#: The sections of the review file, in order. "first pass" is only written if it has groups.
+SECTIONS = ("proposal", "best candidate", "first pass", "unclear", "decided")
+
+
 def load(path: Path) -> list[Group]:
-    return [Group.from_dict(x) for x in json.loads(path.read_text(encoding="utf-8"))] if path.exists() else []
+    """The groups of a review file (empty if the file does not exist).
+
+    Reads the file with sections (:data:`SECTIONS`) and the older format, a plain list
+    of groups. The section of a group is not used: only its ``decision`` counts.
+
+    Parameters
+    ----------
+    path : Path
+        The review file.
+
+    Returns
+    -------
+    list of Group
+        The groups, in the order of the file.
+    """
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    items = data if isinstance(data, list) else [x for part in data.values() for x in part]
+    return [Group.from_dict(x) for x in items]
+
+
+def _kind(group: Group) -> str:
+    """The kind of proposal: one of the sections before "decided"."""
+    if not group.proposal:
+        return "unclear"
+    if group.proposal_reason.startswith(FIRST_PASS):
+        return "first pass"
+    return "best candidate" if group.proposal_reason == BEST_REASON else "proposal"
+
+
+def section(group: Group) -> str:
+    """The section of the review file that a group belongs to (:data:`SECTIONS`)."""
+    return "decided" if group.decision else _kind(group)
 
 
 def review_order(groups: list[Group]) -> list[Group]:
@@ -506,24 +545,26 @@ def review_order(groups: list[Group]) -> list[Group]:
         The same groups, sorted.
     """
 
-    def rank(g: Group) -> tuple[bool, int]:
-        if not g.proposal:
-            kind = 3
-        elif g.proposal_reason.startswith(FIRST_PASS):
-            kind = 2
-        else:
-            kind = 1 if g.proposal_reason == BEST_REASON else 0
-        return bool(g.decision), kind
-
-    return sorted(groups, key=rank)
+    return sorted(groups, key=lambda g: (bool(g.decision), SECTIONS.index(_kind(g))))
 
 
 def save(groups: list[Group], path: Path) -> None:
-    out = []
-    for g in groups:
+    """Write a review file: the groups in :func:`review_order`, in sections.
+
+    Parameters
+    ----------
+    groups : list of Group
+        The groups.
+    path : Path
+        The review file (overwritten).
+    """
+    out: dict[str, list[dict]] = {name: [] for name in SECTIONS}
+    for g in review_order(groups):
         d = asdict(g)
         d.pop("_path", None)
-        out.append(d)
+        out[section(g)].append(d)
+    if not out["first pass"]:
+        del out["first pass"]
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

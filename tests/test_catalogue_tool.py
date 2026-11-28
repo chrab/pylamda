@@ -245,6 +245,11 @@ def test_decisions():
     assert g.bibcode is None
 
 
+def _review_list(path):
+    """The groups of a review file with sections, as one list (dicts)."""
+    return [g for part in json.loads(path.read_text()).values() for g in part]
+
+
 def test_main(tmp_path, monkeypatch, capsys):
     a, b = _files(tmp_path)
     review = tmp_path / "review.json"
@@ -252,13 +257,13 @@ def test_main(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cat, "HttpClient", lambda token: FakeClient())
     monkeypatch.setattr(refsearch, "_get", lambda url, cache: PAGE if url.endswith("/CO.html") else None)
     assert cat.main(["search", "--database", "prodimo", str(a), "-o", str(review), "--cache-dir", str(tmp_path)]) == 0
-    data = json.loads(review.read_text())
+    data = _review_list(review)
     assert len(data) == 1 and data[0]["proposal"] == "2010ApJ...718.1062Y" and data[0]["decision"] is None
     # the reviewer decides; a second run with more files keeps the decision and adds the use
     data[0]["decision"] = "ok"
     review.write_text(json.dumps(data))
     assert cat.main(["search", "--database", "prodimo", str(b), "-o", str(review), "--cache-dir", str(tmp_path)]) == 0
-    data = json.loads(review.read_text())
+    data = _review_list(review)
     assert data[0]["decision"] == "ok" and [u["file"] for u in data[0]["uses"]] == ["b.dat", "a.dat"]
     capsys.readouterr()
     assert cat.main(["show", str(review), "--open"]) == 0
@@ -266,13 +271,13 @@ def test_main(tmp_path, monkeypatch, capsys):
     data[0]["decision"] = None
     review.write_text(json.dumps(data))
     assert cat.main(["confirm", str(review)]) == 0
-    assert json.loads(review.read_text())[0]["decision"] == "ok"  # named by the LAMDA page: a strong proposal
+    assert _review_list(review)[0]["decision"] == "ok"  # named by the LAMDA page: a strong proposal
     data[0]["proposal_reason"] = cat.BEST_REASON
     review.write_text(json.dumps(data))
     assert cat.main(["confirm", str(review)]) == 0
-    assert json.loads(review.read_text())[0]["decision"] is None  # weak: only with --include-best
+    assert _review_list(review)[0]["decision"] is None  # weak: only with --include-best
     assert cat.main(["confirm", str(review), "--include-best"]) == 0
-    assert json.loads(review.read_text())[0]["decision"] == "ok"
+    assert _review_list(review)[0]["decision"] == "ok"
     monkeypatch.delenv("SCIX_API_TOKEN")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     assert cat.main(["search", "--database", "x", str(a), "-o", str(review)]) == 1  # no token
@@ -434,3 +439,31 @@ def test_review_order(tmp_path):
     review = tmp_path / "review.json"
     refsearch.merge_review(groups, review)
     assert [x.key for x in refsearch.load(review)] == order
+
+
+def test_review_sections(tmp_path):
+    clear = _merge_group("CO|clear", None, "2010ApJ...718.1062Y")
+    best = _merge_group("CO|best", None, "2010ApJ...718.1062Y")
+    best.proposal_reason = refsearch.BEST_REASON
+    unclear = _merge_group("CO|unclear", None)
+    done = _merge_group("CO|done", "none")
+    review = tmp_path / "review.json"
+    refsearch.save([done, unclear, best, clear], review)
+    data = json.loads(review.read_text())
+    assert list(data) == ["proposal", "best candidate", "unclear", "decided"]  # no empty "first pass"
+    assert [[g["key"] for g in part] for part in data.values()] == [
+        ["CO|clear"],
+        ["CO|best"],
+        ["CO|unclear"],
+        ["CO|done"],
+    ]
+    # a decision set by hand counts, whatever the section; the next save moves the group
+    data["proposal"][0]["decision"] = "ok"
+    review.write_text(json.dumps(data))
+    groups = refsearch.load(review)
+    assert [g.key for g in groups if g.decision] == ["CO|clear", "CO|done"]
+    refsearch.save(groups, review)
+    assert [g["key"] for g in json.loads(review.read_text())["decided"]] == ["CO|clear", "CO|done"]
+    # the older format, a plain list, is still read
+    review.write_text(json.dumps([refsearch.asdict(clear)]))
+    assert [g.key for g in refsearch.load(review)] == ["CO|clear"]
