@@ -12,7 +12,8 @@
    (doi.org).
 4. Identifiers that are not resolved (or offline) give a ``@misc`` entry with the
    identifier and a note saying what the reference is for.
-5. The main papers of LAMDA and EMAA are added from ``pylamda/data/database_refs.bib``.
+5. The main papers of LAMDA, EMAA and CHIANTI are added from
+   ``pylamda/data/database_refs.bib``.
 
 References given only as free text ("Flower (2001)") are not guessed: they are listed
 in :attr:`BibResult.free_text`.
@@ -51,6 +52,34 @@ EMAA_ACKNOWLEDGEMENT = (
     "(https://dx.doi.org/10.17178/EMAA). EMAA is supported by the Observatoire des Sciences de l'Univers "
     "de Grenoble (OSUG) (https://ror.org/03vte9x46)."
 )
+#: Key of the first CHIANTI paper, cited for every CHIANTI version
+#: (https://www.chiantidatabase.org/referencing.html).
+CHIANTI_FIRST = "Dere1997"
+#: CHIANTI version -> key of its paper. A version is the major number, or "7.1".
+CHIANTI_VERSIONS: dict[str, str] = {
+    "1": "Dere1997",
+    "2": "Landi1999",
+    "3": "Dere2001",
+    "4": "Young2003",
+    "5": "Landi2006",
+    "6": "Dere2009",
+    "7": "Landi2012",
+    "7.1": "Landi2013",
+    "8": "DelZanna2015",
+    "9": "Dere2019",
+    "10": "DelZanna2021",
+    "11": "Dufresne2024",
+}
+#: The acknowledgement CHIANTI asks for (https://www.chiantidatabase.org/referencing.html).
+CHIANTI_ACKNOWLEDGEMENT = (
+    "CHIANTI is a collaborative project involving George Mason University, the University of Michigan (USA), "
+    "University of Cambridge (UK) and NASA Goddard Space Flight Center (USA)."
+)
+#: What CHIANTI asks for besides the citation.
+CHIANTI_REQUEST = (
+    "CHIANTI asks to cite the first CHIANTI paper (Dere et al. 1997) and the paper of the version used, "
+    "and, for detailed work on a data set, the papers of the original atomic data."
+)
 #: What LAMDA asks for besides the citation (https://home.strw.leidenuniv.nl/~moldata/).
 LAMDA_REQUEST = (
     "LAMDA asks to mention the date when the database was accessed, and to cite the original papers "
@@ -62,6 +91,7 @@ _DATABASE_NOTES = {
     "vanderTak2020": "LAMDA database (2020 status review)",
     "Faure2025": "EMAA database",
     "EMAA": "EMAA database (dataset DOI)",
+    CHIANTI_FIRST: "CHIANTI database (first paper)",
 }
 _ROLE_TEXT = {"dataset": "dataset", "levels": "levels and radiative data", "comments": "named in a comment"}
 _SEARCH_CHUNK = 900  # characters of a SciX query (the limit is 1000)
@@ -153,6 +183,42 @@ def _comment_texts(data: LamdaData) -> list[str]:
         notes_from = smap.notes or len(smap.raw) + 1
         texts += [line for i, line in enumerate(smap.raw, 1) if i < notes_from and line.lstrip().startswith("!")]
     return [t for t in texts if t and t.strip() and not PYLAMDA_NOTE.match(t)]  # not pylamda's own notes
+
+
+_CHIANTI = re.compile(r"\bCHIANTI\b", re.I)
+# "CHIANTI 11.0.2", "CHIANTI v8", "CHIANTI version 7.1", "CHIANTI database v10"
+_CHIANTI_VERSION = re.compile(
+    r"\bCHIANTI\b['\"]?(?:\s+(?:atomic\s+)?database)?[\s,:]*(?:v(?:ersion)?\.?\s*)?(\d{1,2})(?:\.(\d+))?(?![\d.]*\d{3})",
+    re.I,
+)
+
+
+def chianti_versions(data: LamdaData) -> list[str] | None:
+    """The CHIANTI versions a data set names (keys of :data:`CHIANTI_VERSIONS`).
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    list of str or None
+        None if the data set does not name CHIANTI; else the versions found, in the order
+        found (empty if no version is given).
+    """
+    texts = [data.level_reference, data.source, *(c.reference for c in data.collisions), *_comment_texts(data)]
+    texts = [t for t in texts if t]
+    if not any(_CHIANTI.search(t) for t in texts):
+        return None
+    out: list[str] = []
+    for t in texts:
+        for m in _CHIANTI_VERSION.finditer(t):
+            major, minor = m.group(1), m.group(2)
+            version = "7.1" if major == "7" and minor == "1" else major.lstrip("0")
+            if version in CHIANTI_VERSIONS and version not in out:
+                out.append(version)
+    return out
 
 
 def is_emaa(data: LamdaData) -> bool:
@@ -511,6 +577,9 @@ class BibResult:
         Identifier -> key of every entry (for ``keys`` in the next run).
     emaa : bool
         Whether a file comes from EMAA (the export then holds EMAA's acknowledgement).
+    chianti : list of str or None
+        None if no file names CHIANTI; else the CHIANTI versions named (the export then
+        holds CHIANTI's request and acknowledgement).
     n_files : int
         Number of data sets.
     """
@@ -520,6 +589,7 @@ class BibResult:
     warnings: list[str] = field(default_factory=list)
     keys: dict[str, str] = field(default_factory=dict)
     emaa: bool = False
+    chianti: list[str] | None = None
     n_files: int = 0
 
     def text(self) -> str:
@@ -533,6 +603,9 @@ class BibResult:
             head.append(f"% {LAMDA_REQUEST}")
         if self.emaa:
             head.append(f"% EMAA asks for this acknowledgement: {EMAA_ACKNOWLEDGEMENT}")
+        if self.chianti is not None:
+            head.append(f"% {CHIANTI_REQUEST}")
+            head.append(f"% CHIANTI asks for this acknowledgement: {CHIANTI_ACKNOWLEDGEMENT}")
         parts = ["\n".join(head)]
         for e in self.entries:
             note = f"{e.note} (pylamda reference catalogue)" if e.source == "catalogue" else e.note
@@ -593,7 +666,7 @@ def _from_catalogue(
 
 
 def database_entries() -> dict[str, str]:
-    """The shipped BibTeX entries of the LAMDA and EMAA papers, by key.
+    """The shipped BibTeX entries of the LAMDA, EMAA and CHIANTI papers, by key.
 
     Returns
     -------
@@ -627,8 +700,9 @@ def bibtex(
     token : str or None, optional
         SciX API token; default: :func:`scix_token` (environment, token file).
     database_refs : bool, optional
-        Add the main papers of LAMDA (always) and EMAA (if a file comes from EMAA).
-        Default: True.
+        Add the main papers of LAMDA (always), EMAA (if a file comes from EMAA) and
+        CHIANTI (if a file names CHIANTI: the first paper and the paper of each version
+        named). Default: True.
     keys : dict of str to str or None, optional
         Identifier -> key from an earlier run, to keep keys stable.
     cache : bool, str or os.PathLike, optional
@@ -655,6 +729,17 @@ def bibtex(
     """
     datas = [s if isinstance(s, LamdaData) else read(s) for s in sources]
     result = BibResult(n_files=len(datas), emaa=any(is_emaa(d) for d in datas))
+    for d in datas:
+        versions = chianti_versions(d)
+        if versions is None:
+            continue
+        result.chianti = [*(result.chianti or []), *(v for v in versions if v not in (result.chianti or []))]
+        if not versions:
+            where = d.source_map.path if d.source_map else d.molecule
+            result.warnings.append(
+                f"{where}: CHIANTI without a version; cite the paper of the version used "
+                "(https://www.chiantidatabase.org/referencing.html)"
+            )
 
     works: dict[str, _Work] = {}
     cat = load_catalogue() if catalogue else None
@@ -714,9 +799,17 @@ def bibtex(
     if database_refs:
         db = database_entries()
         wanted = [*LAMDA_KEYS, *(EMAA_KEYS if result.emaa else ())]
+        if result.chianti is not None:
+            for key in (CHIANTI_FIRST, *(CHIANTI_VERSIONS[v] for v in result.chianti)):
+                if key not in wanted:
+                    wanted.append(key)
         db_ids: dict[str, BibEntry] = {}
         for key in wanted:
-            e = BibEntry(key, db[key], "database", note=_DATABASE_NOTES.get(key, "database"))
+            version = next((v for v, k in CHIANTI_VERSIONS.items() if k == key and v in (result.chianti or [])), None)
+            note = f"CHIANTI database, version {version}" if version else _DATABASE_NOTES.get(key, "database")
+            if version and key == CHIANTI_FIRST:
+                note = f"{_DATABASE_NOTES[key]}; version {version}"
+            e = BibEntry(key, db[key], "database", note=note)
             doi = entry_field(db[key], "doi")
             adsurl = entry_field(db[key], "adsurl") or ""
             for ident in (f"doi:{doi}" if doi else None, f"bibcode:{adsurl[len(SCIX_ABS) :]}" if adsurl else None):

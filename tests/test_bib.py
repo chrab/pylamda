@@ -12,7 +12,11 @@ from helpers import EMAA_CO, LAMDA, make_lamda
 import pylamda
 from pylamda import bibtex, collect_references, read
 from pylamda.bib import (
+    CHIANTI_ACKNOWLEDGEMENT,
+    CHIANTI_FIRST,
+    CHIANTI_VERSIONS,
     BibError,
+    chianti_versions,
     database_entries,
     entry_field,
     entry_key,
@@ -152,9 +156,49 @@ def test_identifier_context():
 
 def test_database_entries():
     db = database_entries()
-    assert set(db) == {"Schoier2005", "vanderTak2020", "Faure2025", "EMAA"}
+    assert {"Schoier2005", "vanderTak2020", "Faure2025", "EMAA"} <= set(db)
+    assert set(CHIANTI_VERSIONS.values()) <= set(db) and CHIANTI_FIRST in db
+    assert len(db) == 4 + len(set(CHIANTI_VERSIONS.values()))
+    assert entry_field(db["Dufresne2024"], "doi") == "10.3847/1538-4357/ad6765"
     assert entry_field(db["Schoier2005"], "doi") == "10.1051/0004-6361:20041729"
     assert entry_field(db["EMAA"], "doi") == "10.17178/EMAA"
+
+
+@pytest.mark.parametrize(
+    ("nlev", "expected"),
+    [
+        ("3 - Ref: Schoier 2005", None),
+        ("3 - Ref: CHIANTI 11.0.2: filename ne_2.elvlc", ["11"]),
+        ("3 - Ref: CHIANTI database v.8 by Giulio Del Zanna, 2013", ["8"]),
+        ("3 - Ref: CHIANTI version 7.1", ["7.1"]),
+        ("3 - Ref: CHIANTI v7", ["7"]),
+        ("3 - Ref: produced for the 'CHIANTI' atomic data base collaboration", []),
+        ("3 - Ref: CHIANTI (version not stated, file from 2011)", []),
+    ],
+)
+def test_chianti_versions(tmp_path, nlev, expected):
+    path = tmp_path / "x.dat"
+    path.write_text(_make(nlev=nlev))
+    assert chianti_versions(read(path)) == expected
+
+
+def test_chianti_database_papers(tmp_path):
+    path = tmp_path / "x.dat"
+    path.write_text(_make(nlev="3 - Ref: CHIANTI 11.0.2; data prepared for CHIANTI database v.8"))
+    result = bibtex([path], catalogue=False)
+    by_key = {e.key: e for e in result.entries}
+    assert list(by_key)[:5] == ["Schoier2005", "vanderTak2020", "Dere1997", "Dufresne2024", "DelZanna2015"]
+    assert by_key["Dufresne2024"].note == "CHIANTI database, version 11"
+    assert result.chianti == ["11", "8"] and result.warnings == []
+    text = result.text()
+    assert f"% CHIANTI asks for this acknowledgement: {CHIANTI_ACKNOWLEDGEMENT}" in text
+    assert "% CHIANTI asks to cite the first CHIANTI paper" in text
+    # without a version: the first paper only, and a warning
+    path.write_text(_make(nlev="3 - Ref: CHIANTI"))
+    result = bibtex([path], catalogue=False)
+    assert [e.key for e in result.entries if e.source == "database"] == ["Schoier2005", "vanderTak2020", "Dere1997"]
+    assert "CHIANTI without a version" in result.warnings[0]
+    assert all(e.source != "database" for e in bibtex([path], catalogue=False, database_refs=False).entries)
 
 
 # ------------------------------------------------------------------- offline

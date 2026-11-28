@@ -1,11 +1,15 @@
-% The main publications of the LAMDA and EMAA databases.
+% The main publications of the LAMDA, EMAA and CHIANTI databases.
 %
 % pylamda adds them to every BibTeX export (pylamda bib), as the databases ask users to cite
 % them (checked 2026-11-18 on https://home.strw.leidenuniv.nl/~moldata/ and
-% https://emaa.osug.fr/citation-policy):
-%   LAMDA: Schoier2005 and vanderTak2020 (the 2020 status review), always.
-%   EMAA:  Faure2025 and the dataset DOI 10.17178/EMAA, if a file comes from EMAA.
-% The entries come from astrolinedata (DOIs checked against doi.org); the bibcodes from SciX.
+% https://emaa.osug.fr/citation-policy; CHIANTI checked 2026-11-28 on
+% https://www.chiantidatabase.org/referencing.html):
+%   LAMDA:   Schoier2005 and vanderTak2020 (the 2020 status review), always.
+%   EMAA:    Faure2025 and the dataset DOI 10.17178/EMAA, if a file comes from EMAA.
+%   CHIANTI: Dere1997 (the first paper) and the paper of the version used, if a file
+%            names CHIANTI. Version 11 (Dufresne2024) is not yet on the referencing page.
+% The LAMDA and EMAA entries come from astrolinedata (DOIs checked against doi.org); the
+% bibcodes, and the CHIANTI entries, from SciX.
 % The pylamda --online tests compare them with SciX.
 
 @article{Schoier2005,
@@ -52,4 +56,167 @@
   howpublished = {\url{https://emaa.osug.fr}},
   note         = {Observatoire des Sciences de l'Univers de Grenoble (OSUG)},
   doi          = {10.17178/EMAA},
+}
+
+@article{Dere1997,
+  author  = {Dere, K. P. and Landi, E. and Mason, H. E. and Monsignori Fossi,
+             B. C. and Young, P. R.},
+  title   = {{CHIANTI - an atomic database for emission lines}},
+  journal = {Astronomy and Astrophysics Supplement Series},
+  volume  = {125},
+  pages   = {149},
+  year    = {1997},
+  doi     = {10.1051/aas:1997368},
+  adsurl  = {https://scixplorer.org/abs/1997A&AS..125..149D},
+}
+
+@article{Landi1999,
+  author  = {Landi, E. and Landini, M. and Dere, K. P. and Young, P. R. and
+             Mason, H. E.},
+  title   = {{CHIANTI - an atomic database for emission lines. III. Continuum
+             radiation and extension of the ion database}},
+  journal = {Astronomy and Astrophysics Supplement Series},
+  volume  = {135},
+  pages   = {339},
+  year    = {1999},
+  doi     = {10.1051/aas:1999449},
+  adsurl  = {https://scixplorer.org/abs/1999A&AS..135..339L},
+}
+
+@article{Dere2001,
+  author  = {Dere, K. P. and Landi, E. and Young, P. R. and Del Zanna, G.},
+  title   = {{CHIANTI-An Atomic Database for Emission Lines. IV. Extension to
+             X-Ray Wavelengths}},
+  journal = {The Astrophysical Journal Supplement Series},
+  volume  = {134},
+  number  = {2},
+  pages   = {331},
+  year    = {2001},
+  doi     = {10.1086/320854},
+  adsurl  = {https://scixplorer.org/abs/2001ApJS..134..331D},
+}
+
+@article{Young2003,
+  author  = {Young, P. R. and Del Zanna, G. and Landi, E. and Dere, K. P. and
+             Mason, H. E. and Landini, M.},
+  title   = {{CHIANTI-An Atomic Database for Emission Lines. VI. Proton Rates
+             and Other Improvements}},
+  journal = {The Astrophysical Journal Supplement Series},
+  volume  = {144},
+  number  = {1},
+  pages   = {135},
+  year    = {2003},
+  doi     = {10.1086/344365},
+  adsurl  = {https://scixplorer.org/abs/2003ApJS..144..135Y},
+}
+
+@article{Landi2006,
+  author  = {Landi, E. and Del Zanna, G. and Young, P. R. and Dere, K. P. and
+             Mason, H. E. and Landini, M.},
+  title   = {{CHIANTI-An Atomic Database for Emission Lines. VII. New Data for
+             X-Rays and Other Improvements}},
+  journal = {The Astrophysical Journal Supplement Series},
+  volume  = {162},
+  number  = {1},
+  pages   = {261},
+  year    = {2006},
+  doi     = {10.1086/498148},
+  adsurl  = {https://scixplorer.org/abs/2006ApJS..162..261L},
+}
+
+@article{Dere2009,
+  author  = {Dere, K. P. and Landi, E. and Young, P. R. and Del Zanna, G. and
+             Landini, M. and Mason, H. E.},
+  title   = {{CHIANTI - an atomic database for emission lines. IX. Ionization
+             rates, recombination rates, ionization equilibria for the
+             elements hydrogen through zinc and updated atomic data}},
+  journal = {Astronomy and Astrophysics},
+  volume  = {498},
+  number  = {3},
+  pages   = {915},
+  year    = {2009},
+  doi     = {10.1051/0004-6361/200911712},
+  adsurl  = {https://scixplorer.org/abs/2009A&A...498..915D},
+}
+
+@article{Landi2012,
+  author  = {Landi, E. and Del Zanna, G. and Young, P. R. and Dere, K. P. and
+             Mason, H. E.},
+  title   = {{CHIANTI---An Atomic Database for Emission Lines. XII. Version 7 of
+             the Database}},
+  journal = {The Astrophysical Journal},
+  volume  = {744},
+  number  = {2},
+  pages   = {99},
+  year    = {2012},
+  doi     = {10.1088/0004-637X/744/2/99},
+  adsurl  = {https://scixplorer.org/abs/2012ApJ...744...99L},
+}
+
+@article{Landi2013,
+  author  = {Landi, E. and Young, P. R. and Dere, K. P. and Del Zanna, G. and
+             Mason, H. E.},
+  title   = {{CHIANTI---An Atomic Database for Emission Lines. XIII. Soft X-Ray
+             Improvements and Other Changes}},
+  journal = {The Astrophysical Journal},
+  volume  = {763},
+  number  = {2},
+  pages   = {86},
+  year    = {2013},
+  doi     = {10.1088/0004-637X/763/2/86},
+  adsurl  = {https://scixplorer.org/abs/2013ApJ...763...86L},
+}
+
+@article{DelZanna2015,
+  author  = {Del Zanna, G. and Dere, K. P. and Young, P. R. and Landi, E. and
+             Mason, H. E.},
+  title   = {{CHIANTI - An atomic database for emission lines. Version 8}},
+  journal = {Astronomy and Astrophysics},
+  volume  = {582},
+  pages   = {A56},
+  year    = {2015},
+  doi     = {10.1051/0004-6361/201526827},
+  adsurl  = {https://scixplorer.org/abs/2015A&A...582A..56D},
+}
+
+@article{Dere2019,
+  author  = {Dere, K. P. and Del Zanna, G. and Young, P. R. and Landi, E. and
+             Sutherland, R. S.},
+  title   = {{CHIANTI---An Atomic Database for Emission Lines. XV. Version 9,
+             Improvements for the X-Ray Satellite Lines}},
+  journal = {The Astrophysical Journal Supplement Series},
+  volume  = {241},
+  number  = {2},
+  pages   = {22},
+  year    = {2019},
+  doi     = {10.3847/1538-4365/ab05cf},
+  adsurl  = {https://scixplorer.org/abs/2019ApJS..241...22D},
+}
+
+@article{DelZanna2021,
+  author  = {Del Zanna, G. and Dere, K. P. and Young, P. R. and Landi, E.},
+  title   = {{CHIANTI---An Atomic Database for Emission Lines. XVI. Version 10,
+             Further Extensions}},
+  journal = {The Astrophysical Journal},
+  volume  = {909},
+  number  = {1},
+  pages   = {38},
+  year    = {2021},
+  doi     = {10.3847/1538-4357/abd8ce},
+  adsurl  = {https://scixplorer.org/abs/2021ApJ...909...38D},
+}
+
+@article{Dufresne2024,
+  author  = {Dufresne, R. P. and Del Zanna, G. and Young, P. R. and Dere, K.
+             P. and Deliporanidou, E. and Barnes, W. T. and Landi, E.},
+  title   = {{CHIANTI---An Atomic Database for Emission Lines---Paper. XVIII.
+             Version 11, Advanced Ionization Equilibrium Models: Density and
+             Charge Transfer Effects}},
+  journal = {The Astrophysical Journal},
+  volume  = {974},
+  number  = {1},
+  pages   = {71},
+  year    = {2024},
+  doi     = {10.3847/1538-4357/ad6765},
+  adsurl  = {https://scixplorer.org/abs/2024ApJ...974...71D},
 }

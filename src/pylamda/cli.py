@@ -134,7 +134,7 @@ def _parser() -> argparse.ArgumentParser:
         metavar="FILE",
         help="file with the SciX API token (default: SCIX_API_TOKEN, then ~/.config/pylamda/scix_token)",
     )
-    bib.add_argument("--no-database-refs", action="store_true", help="leave out the LAMDA and EMAA papers")
+    bib.add_argument("--no-database-refs", action="store_true", help="leave out the LAMDA, EMAA and CHIANTI papers")
     bib.add_argument("--keys", metavar="FILE", help="JSON file identifier -> key; read and updated (stable keys)")
     bib.add_argument("--no-cache", action="store_true", help="do not use the cache of resolved references")
     bib.add_argument("--no-catalogue", action="store_true", help="do not look up free-text references in the catalogue")

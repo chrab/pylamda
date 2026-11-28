@@ -74,7 +74,7 @@ Layout
      refsearch.py    SciX search for free-text references (bib --search, the tool)
      fix.py          fix(), patch(), add_reference(): normalised and patch mode
      combine.py      add_partner(), drop_partner()
-     data/           database_refs.bib (LAMDA and EMAA papers); references.json/.bib (catalogue)
+     data/           database_refs.bib (LAMDA, EMAA, CHIANTI papers); references.json/.bib (catalogue)
    tools/
      catalogue.py    maintainer tool: builds the reference catalogue
      catalogue_review.json   the reviewed corpus

@@ -184,10 +184,34 @@ always                             Schöier et al. 2005 (``Schoier2005``) and va
                                    2020, the 2020 LAMDA status review (``vanderTak2020``)
 a file comes from EMAA             Faure et al. 2025 (``Faure2025``) and the EMAA dataset DOI
                                    10.17178/EMAA (``EMAA``)
+a file names CHIANTI               Dere et al. 1997, the first CHIANTI paper (``Dere1997``),
+                                   and the paper of each CHIANTI version named in the file
 =================================  ==========================================================
 
 This follows the citation requests on the LAMDA and EMAA web pages (checked
-2026-11-18); the LAMDA status review is added as well. LAMDA also asks to give the date
-when the database was accessed; EMAA asks for an acknowledgement sentence. Both requests are written as comments at the top of the
-BibTeX file. Both databases also ask to cite the original papers of each file: these
-are the entries from the files. ``--no-database-refs`` leaves the database papers out.
+2026-11-18) and on the `CHIANTI referencing page
+<https://www.chiantidatabase.org/referencing.html>`_ (checked 2026-11-28); the LAMDA
+status review is added as well. LAMDA also asks to give the date when the database was
+accessed; EMAA and CHIANTI ask for an acknowledgement sentence. These requests are
+written as comments at the top of the BibTeX file. The databases also ask to cite the
+original papers of each file (CHIANTI: for detailed work on a data set): these are the
+entries from the files. ``--no-database-refs`` leaves the database papers out.
+
+pylamda finds the CHIANTI version in the texts of the file: ``CHIANTI 11.0.2``,
+``CHIANTI database v.8``, ``CHIANTI version 7.1``. The papers of the versions:
+
+=======  =====================  =======  =====================
+version  paper                  version  paper
+=======  =====================  =======  =====================
+1        Dere et al. 1997       7.1      Landi et al. 2013
+2        Landi et al. 1999      8        Del Zanna et al. 2015
+3        Dere et al. 2001       9        Dere et al. 2019
+4        Young et al. 2003      10       Del Zanna et al. 2021
+5        Landi et al. 2006      11       Dufresne et al. 2024
+6        Dere et al. 2009
+7        Landi et al. 2012
+=======  =====================  =======  =====================
+
+The keys are the first author and the year (``DelZanna2015``). Version 11 is not yet on
+the referencing page; its paper is Dufresne et al. 2024, ApJ 974, 71. A file that names
+CHIANTI without a version gets only the first paper, and a warning.
