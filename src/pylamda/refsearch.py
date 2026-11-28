@@ -490,9 +490,10 @@ def load(path: Path) -> list[Group]:
 def review_order(groups: list[Group]) -> list[Group]:
     """The groups in the order of the review file: the easy decisions first.
 
-    Groups with a clear proposal come first, then the weaker "best candidate" proposals,
-    then the proposals of an assistant's first pass, then the groups without a proposal.
-    Within each class, the order stays as it is (stable sort).
+    Open groups (no decision) come first: those with a clear proposal, then the weaker
+    "best candidate" proposals, then the proposals of an assistant's first pass, then the
+    groups without a proposal. The decided groups come last, in the same classes. Within
+    each class, the order stays as it is (stable sort).
 
     Parameters
     ----------
@@ -505,12 +506,14 @@ def review_order(groups: list[Group]) -> list[Group]:
         The same groups, sorted.
     """
 
-    def rank(g: Group) -> int:
+    def rank(g: Group) -> tuple[bool, int]:
         if not g.proposal:
-            return 3
-        if g.proposal_reason.startswith(FIRST_PASS):
-            return 2
-        return 1 if g.proposal_reason == BEST_REASON else 0
+            kind = 3
+        elif g.proposal_reason.startswith(FIRST_PASS):
+            kind = 2
+        else:
+            kind = 1 if g.proposal_reason == BEST_REASON else 0
+        return bool(g.decision), kind
 
     return sorted(groups, key=rank)
 

@@ -415,7 +415,21 @@ def test_review_order(tmp_path):
         g("CO|none b"),
         g("CO|clear b", "2010ApJ...718.1062Y", "named in a hint"),
     ]
-    order = ["CO|clear a", "CO|clear b", "CO|best", "CO|first", "CO|none a", "CO|none b"]
+    done_clear = g("CO|done clear", "2010ApJ...718.1062Y", "volume and page match")
+    done_clear.decision = "ok"
+    done_none = g("CO|done none")
+    done_none.decision = "none"
+    groups = [done_none, *groups, done_clear]
+    order = [
+        "CO|clear a",
+        "CO|clear b",
+        "CO|best",
+        "CO|first",
+        "CO|none a",
+        "CO|none b",
+        "CO|done clear",
+        "CO|done none",
+    ]
     assert [x.key for x in refsearch.review_order(groups)] == order
     review = tmp_path / "review.json"
     refsearch.merge_review(groups, review)

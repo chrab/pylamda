@@ -83,7 +83,7 @@ BibTeX file or a data file. Set ``"decision"`` for each group in the review file
 (``"ok"`` for the proposal, a bibcode, ``"none"`` or ``"skip"``). Running ``--search``
 again keeps the decisions. The review file lists the easy groups first: those with a clear
 proposal, then the weaker "best candidate" proposals, then the groups without a
-proposal. Decided groups can then be written into the files
+proposal. The decided groups come last. Decided groups can then be written into the files
 (:doc:`fixing`, ``--add-refs-from review.json``) and sent to the pylamda maintainers as
 additions to the catalogue (a pull request with the review file).
 
