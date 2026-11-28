@@ -346,18 +346,50 @@ def test_fix_command_several_files(tmp_path, capsys):
     b = tmp_path / "b.dat"
     b.write_text(make_lamda())  # nothing to fix
     b_mtime = b.stat().st_mtime_ns
-    broken = tmp_path / "broken.dat"
-    broken.write_text("!MOLECULE\n")
-    assert main(["fix", str(a), str(b), str(broken), "--in-place"]) == 2  # the broken file: exit 2
+    other = tmp_path / "other.dat"
+    other.write_text("# not a LAMDA file\n1 2 3\n")
+    cut = tmp_path / "cut.dat"
+    cut.write_text(make_lamda().split("!COLL TEMPS")[0])  # a LAMDA file that ends too early
+    assert main(["fix", str(a), str(b), str(other), str(cut), "--in-place"]) == 2  # the cut file: exit 2
     err = capsys.readouterr().err
     assert f"{a}: fixed: S05" in err
     assert f"pylamda fix: {b}: nothing to fix with these options" in err
-    assert f"pylamda fix: {broken}: error:" in err
-    assert "pylamda fix: 3 files: 1 changed, 1 unchanged, 1 not fixed (errors)" in err
+    assert f"pylamda fix: {cut}: error:" in err
+    assert f"pylamda fix: skipped, not LAMDA files: {other}" in err
+    assert "pylamda fix: 4 files: 1 changed, 1 unchanged, 1 not fixed (errors), 1 not LAMDA files (skipped)" in err
     assert "!NUMBER OF COLL TRANS" in a.read_text()
     assert b.stat().st_mtime_ns == b_mtime  # an unchanged file is not written again
-    assert main(["fix", str(a), str(b), "--dry-run"]) == 0
+    assert main(["fix", str(b), str(other), "--dry-run"]) == 0  # a skipped file is no error
+    assert capsys.readouterr().out == ""  # no diff for a file without fixes
+    assert main(["fix", str(other), "--dry-run"]) == 0
+    assert "skipped: not a LAMDA file" in capsys.readouterr().err
     # -o and --ref are for one file only
     assert main(["fix", str(a), str(b), "-o", str(tmp_path / "out.dat")]) == 2
     assert main(["fix", str(a), str(b), "--dry-run", "--ref", "levels=10.1000/x"]) == 2
     assert "--ref takes one FILE" in capsys.readouterr().err
+
+
+def test_fix_dry_run_crlf(tmp_path, capsys):
+    """A file with CRLF line endings: no diff without a fix, and only the fixed lines with one."""
+    path = tmp_path / "x.dat"
+    path.write_bytes(make_lamda().replace("\n", "\r\n").encode())
+    assert main(["fix", str(path), "--dry-run"]) == 0
+    assert capsys.readouterr().out == ""
+    path.write_bytes(make_lamda(ncol_comment="NUMBER OF COLL TRANS").replace("\n", "\r\n").encode())
+    assert main(["fix", str(path), "--dry-run"]) == 0
+    out = capsys.readouterr().out.split("\n")
+    diff = [line for line in out if line[:1] in ("+", "-") and line[:3] not in ("+++", "---")]
+    assert diff[:2] == ["-NUMBER OF COLL TRANS\r", "+!NUMBER OF COLL TRANS\r"]
+    assert len(diff) == 3  # the changed line, and the note line at the end
+
+
+def test_fix_refs_only(tmp_path):
+    """refs_only: only the reference fixes, not the structure or column fixes."""
+    path = _file(tmp_path, partner="2 X + p-H2 ! Smith 2001", ncol_comment="NUMBER OF COLL TRANS")
+    text, log = patch(path, refs=["p-H2=2010ApJ...718.1062Y"], refs_only=True)
+    assert [r.code for r in log] == ["F03"]
+    assert "\nNUMBER OF COLL TRANS\n" in text  # the S05 line stays
+    text, log = patch(path, refs=["p-H2=2010ApJ...718.1062Y"])
+    assert sorted(r.code for r in log) == ["F03", "S05"]
+    with pytest.raises(FixError, match="refs_only"):
+        patch(path, refs_only=True, trust="id")

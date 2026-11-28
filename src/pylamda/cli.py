@@ -198,6 +198,11 @@ def _parser() -> argparse.ArgumentParser:
         metavar="REVIEW",
         help="append the SciX links of free-text references from the decisions in a review file (pylamda bib --search)",
     )
+    fx.add_argument(
+        "--refs-only",
+        action="store_true",
+        help="make only the reference fixes (--ref, --add-refs, --add-refs-from), no other fix",
+    )
 
     add = sub.add_parser(
         "add-partner",
@@ -580,29 +585,40 @@ def _fix(args: argparse.Namespace) -> int:
         "extra_blocks": args.extra_blocks,
         "refs": args.ref,
         "add_refs": args.add_refs_from or args.add_refs,
+        "refs_only": args.refs_only,
     }
     several = len(args.files) > 1
     counts = {"changed": 0, "unchanged": 0, "errors": 0}
+    not_lamda: list[str] = []
     for name in args.files:
         status = _fix_one(name, args, options, prefix=f"{name}: " if several else "")
-        counts[status] += 1
+        if status.startswith(_NOT_LAMDA):
+            not_lamda.append(name)
+            if not several:
+                print(f"pylamda fix: {name}: skipped: {status}", file=sys.stderr)
+        else:
+            counts[status] += 1
     if several:
+        if not_lamda:
+            print(f"pylamda fix: skipped, not LAMDA files: {' '.join(not_lamda)}", file=sys.stderr)
         print(
             f"pylamda fix: {len(args.files)} files: {counts['changed']} changed, {counts['unchanged']} unchanged, "
-            f"{counts['errors']} not fixed (errors)",
+            f"{counts['errors']} not fixed (errors), {len(not_lamda)} not LAMDA files (skipped)",
             file=sys.stderr,
         )
     return 2 if counts["errors"] else 0
 
 
 def _fix_one(name: str, args: argparse.Namespace, options: dict, prefix: str) -> str:
-    """Fix one file; returns ``"changed"``, ``"unchanged"`` or ``"errors"``."""
+    """Fix one file; returns ``"changed"``, ``"unchanged"``, ``"errors"`` or "not a LAMDA file: <reason>"."""
     keep_layout = args.dry_run or args.patch or (args.in_place and not args.normalise)
     try:
         if keep_layout:
             text, log = patch(name, **options)
         else:
             data, log = fix(name, **options)
+    except NotLamdaError as exc:  # nothing to fix in it: skipped, not an error
+        return f"{_NOT_LAMDA}: {exc.reason}"
     except (LamdaReadError, FixError) as exc:
         print(f"pylamda fix: {prefix}error: {exc}", file=sys.stderr)
         return "errors"
@@ -612,8 +628,9 @@ def _fix_one(name: str, args: argparse.Namespace, options: dict, prefix: str) ->
     if args.dry_run:
         import difflib
 
-        old = Path(name).read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
-        sys.stdout.writelines(difflib.unified_diff(old, text.splitlines(keepends=True), name, "fixed"))
+        if log:  # the file as it is, line endings included (patch keeps "\r\n")
+            old = Path(name).read_bytes().decode("utf-8", errors="replace").splitlines(keepends=True)
+            sys.stdout.writelines(difflib.unified_diff(old, text.splitlines(keepends=True), name, "fixed"))
     elif keep_layout:
         target = Path(name if args.in_place else args.output)
         if not (args.in_place and not log):  # an unchanged file is not written again

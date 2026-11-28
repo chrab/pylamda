@@ -650,7 +650,11 @@ def _run(
     extra_blocks: str | None,
     refs,
     add_refs: bool | str | os.PathLike = False,
+    refs_only: bool = False,
 ) -> tuple[LamdaData, _Doc | None, list[FixRecord]]:
+    if refs_only and (trust or inverted or recompute or extra_blocks):
+        raise FixError("refs_only makes only the reference fixes: do not combine it with trust, inverted, "
+                       "recompute or extra_blocks")  # fmt: skip
     if trust not in (None, *TRUST_OPTIONS):
         raise FixError(f"trust must be 'id' or 'name', not {trust!r}")
     if inverted not in (None, *INVERTED_METHODS):
@@ -670,17 +674,20 @@ def _run(
     if keep_layout and text is None:
         raise FixError("patch mode needs data read from a file")
     log: list[FixRecord] = []
-    if text is not None and data.source_map is not None:
+    if refs_only:
+        pass  # only the references below
+    elif text is not None and data.source_map is not None:
         text = _fix_structure(text, data, extra_blocks, log)
         data = read_string(text, name)
     elif extra_blocks == "include":
         raise FixError("extra_blocks='include' needs data read from a file")
     doc = _Doc(text, data) if keep_layout else None
-    _fix_partners(data, doc, trust, log)
-    if sort_levels:
-        _fix_level_order(data, doc, log)
-    _fix_inverted(data, doc, inverted, log)
-    _fix_columns(data, doc, missing_columns, recompute, log)
+    if not refs_only:
+        _fix_partners(data, doc, trust, log)
+        if sort_levels:
+            _fix_level_order(data, doc, log)
+        _fix_inverted(data, doc, inverted, log)
+        _fix_columns(data, doc, missing_columns, recompute, log)
     for target, identifier in ref_list:
         _add_reference(data, doc, target, identifier, log)
     if add_refs:
@@ -716,6 +723,7 @@ def fix(
     extra_blocks: str | None = None,
     refs: dict[str, str] | Iterable[tuple[str, str]] | Iterable[str] | None = None,
     add_refs: bool | str | os.PathLike = False,
+    refs_only: bool = False,
 ) -> tuple[LamdaData, list[FixRecord]]:
     """Fix a LAMDA data set: the unambiguous issues by default, the others with an option.
 
@@ -751,6 +759,10 @@ def fix(
         found at the same place or for the same molecule); a path takes them from the
         decisions in a review file (``pylamda bib --search``, ``tools/catalogue.py``).
         Default: False.
+    refs_only : bool, optional
+        Make only the reference fixes (``refs``, ``add_refs``): no structure fixes, no
+        partner, level-order or column fixes (``sort_levels`` and ``missing_columns``
+        are then ignored). Default: False.
 
     Returns
     -------
@@ -777,6 +789,7 @@ def fix(
         extra_blocks=extra_blocks,
         refs=refs,
         add_refs=add_refs,
+        refs_only=refs_only,
     )
     return data, log
 
@@ -792,6 +805,7 @@ def patch(
     extra_blocks: str | None = None,
     refs: dict[str, str] | Iterable[tuple[str, str]] | Iterable[str] | None = None,
     add_refs: bool | str | os.PathLike = False,
+    refs_only: bool = False,
 ) -> tuple[str, list[FixRecord]]:
     """Fix a LAMDA file and return its text with only the changed lines edited.
 
@@ -803,7 +817,7 @@ def patch(
     ----------
     source : LamdaData, str or os.PathLike
         The file, or data read from a file.
-    trust, sort_levels, inverted, missing_columns, recompute, extra_blocks, refs, add_refs
+    trust, sort_levels, inverted, missing_columns, recompute, extra_blocks, refs, add_refs, refs_only
         As in :func:`fix`.
 
     Returns
@@ -832,6 +846,7 @@ def patch(
         extra_blocks=extra_blocks,
         refs=refs,
         add_refs=add_refs,
+        refs_only=refs_only,
     )
     return doc.text(), log
 

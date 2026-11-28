@@ -174,8 +174,10 @@ Fixes LAMDA files, one after the other (see :doc:`fixing`). The fixes made go to
 standard error, followed by the fixable issues that remain and the option each one
 needs. With several files, each message starts with the file name, and a summary
 follows (changed, unchanged, not fixed). A file that cannot be read or fixed does not
-stop the others; the exit code is then 2. ``-o`` and ``--ref`` take one FILE only.
-``--in-place`` does not write a file that has nothing to fix.
+stop the others; the exit code is then 2. A file that is not a LAMDA file is skipped
+(no error): with several files, one line names them all. ``-o`` and ``--ref`` take
+one FILE only. ``--in-place`` does not write a file that has nothing to fix, and
+``--dry-run`` shows no diff for it.
 
 Output (one is required):
 
@@ -204,6 +206,10 @@ Fixes:
 ``--add-refs-from REVIEW``
    The same, from the decisions in a review file (``pylamda bib --search``). Use only
    one of ``--add-refs`` and ``--add-refs-from``.
+``--refs-only``
+   Make only the reference fixes (``--ref``, ``--add-refs``, ``--add-refs-from``), none
+   of the fixes made by default. Not with ``--trust``, ``--inverted``, ``--recompute``
+   or ``--extra-blocks``.
 ``--no-sort``
    L01: do not sort the levels.
 ``--no-missing-columns``
