@@ -127,6 +127,10 @@ the papers of a text in which other papers already have a link (the rule of F03,
 
    pylamda fix co.dat --in-place --add-refs                 # from the reference catalogue
    pylamda fix co.dat --in-place --add-refs-from review.json  # from the decisions in a review file
+   pylamda fix *.dat --dry-run --no-sort --no-missing-columns --add-refs-from review.json  # several files
+
+``--no-sort --no-missing-columns`` leave out the fixes that ``fix`` makes by default
+(L01, R04/R05), so that only the references change.
 
 - From the catalogue, only papers found at the same place or for the same molecule are
   written; a match by the text alone is not.

@@ -157,14 +157,14 @@ def _parser() -> argparse.ArgumentParser:
 
     fx = sub.add_parser(
         "fix",
-        help="fix a LAMDA file",
-        description="Fix a LAMDA file: unambiguous issues by default, the others only with an option. "
-        "-o writes the normalised layout; --in-place patches only the changed lines.",
+        help="fix LAMDA files",
+        description="Fix LAMDA files: unambiguous issues by default, the others only with an option. "
+        "-o writes the normalised layout (one FILE only); --in-place patches only the changed lines.",
     )
-    fx.add_argument("file", metavar="FILE", help="the LAMDA file")
+    fx.add_argument("files", nargs="+", metavar="FILE", help="the LAMDA files")
     out = fx.add_mutually_exclusive_group(required=True)
     out.add_argument("-o", "--output", metavar="OUT", help="write the fixed file to OUT (normalised layout)")
-    out.add_argument("--in-place", action="store_true", help="change FILE itself (patch mode)")
+    out.add_argument("--in-place", action="store_true", help="change each FILE itself (patch mode)")
     out.add_argument("--dry-run", action="store_true", help="show the changes (patch mode) as a diff; write nothing")
     mode = fx.add_mutually_exclusive_group()
     mode.add_argument("--patch", action="store_true", help="patch mode also with -o: only the changed lines")
@@ -184,7 +184,7 @@ def _parser() -> argparse.ArgumentParser:
         action="append",
         metavar="TARGET=ID",
         help="append an identifier to a reference: TARGET file (line 1), levels, dataset or a partner; "
-        "ID a DOI, bibcode or arXiv ID",
+        "ID a DOI, bibcode or arXiv ID (one FILE only)",
     )
     # two options, not one with an optional value: "--add-refs FILE" would take FILE as the review file
     refs = fx.add_mutually_exclusive_group()
@@ -564,6 +564,13 @@ def _bib(args: argparse.Namespace) -> int:
 
 
 def _fix(args: argparse.Namespace) -> int:
+    """``pylamda fix``: every FILE in turn; returns 2 if a file could not be fixed, else 0."""
+    if len(args.files) > 1 and args.output:
+        print("pylamda fix: error: -o takes one FILE; use --in-place or --dry-run for several", file=sys.stderr)
+        return 2
+    if len(args.files) > 1 and args.ref:
+        print("pylamda fix: error: --ref takes one FILE (its targets are in that file)", file=sys.stderr)
+        return 2
     options = {
         "trust": args.trust,
         "sort_levels": not args.no_sort,
@@ -574,33 +581,49 @@ def _fix(args: argparse.Namespace) -> int:
         "refs": args.ref,
         "add_refs": args.add_refs_from or args.add_refs,
     }
+    several = len(args.files) > 1
+    counts = {"changed": 0, "unchanged": 0, "errors": 0}
+    for name in args.files:
+        status = _fix_one(name, args, options, prefix=f"{name}: " if several else "")
+        counts[status] += 1
+    if several:
+        print(
+            f"pylamda fix: {len(args.files)} files: {counts['changed']} changed, {counts['unchanged']} unchanged, "
+            f"{counts['errors']} not fixed (errors)",
+            file=sys.stderr,
+        )
+    return 2 if counts["errors"] else 0
+
+
+def _fix_one(name: str, args: argparse.Namespace, options: dict, prefix: str) -> str:
+    """Fix one file; returns ``"changed"``, ``"unchanged"`` or ``"errors"``."""
     keep_layout = args.dry_run or args.patch or (args.in_place and not args.normalise)
     try:
         if keep_layout:
-            text, log = patch(args.file, **options)
+            text, log = patch(name, **options)
         else:
-            data, log = fix(args.file, **options)
+            data, log = fix(name, **options)
     except (LamdaReadError, FixError) as exc:
-        print(f"pylamda fix: error: {exc}", file=sys.stderr)
-        return 2
+        print(f"pylamda fix: {prefix}error: {exc}", file=sys.stderr)
+        return "errors"
     except OSError as exc:
-        print(f"pylamda fix: {args.file}: cannot open: {exc.strerror or exc}", file=sys.stderr)
-        return 2
+        print(f"pylamda fix: {name}: cannot open: {exc.strerror or exc}", file=sys.stderr)
+        return "errors"
     if args.dry_run:
         import difflib
 
-        old = Path(args.file).read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
-        sys.stdout.writelines(difflib.unified_diff(old, text.splitlines(keepends=True), args.file, "fixed"))
+        old = Path(name).read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
+        sys.stdout.writelines(difflib.unified_diff(old, text.splitlines(keepends=True), name, "fixed"))
+    elif keep_layout:
+        target = Path(name if args.in_place else args.output)
+        if not (args.in_place and not log):  # an unchanged file is not written again
+            target.write_bytes(text.encode("utf-8"))
     else:
-        target = args.file if args.in_place else args.output
-        if keep_layout:
-            Path(target).write_bytes(text.encode("utf-8"))
-        else:
-            write(data, target)
+        write(data, name if args.in_place else args.output)
     for r in log:
-        print(f"fixed: {r.code} {r.message}", file=sys.stderr)
+        print(f"{prefix}fixed: {r.code} {r.message}", file=sys.stderr)
     if not log:
-        print("pylamda fix: nothing to fix with these options", file=sys.stderr)
+        print(f"pylamda fix: {prefix}nothing to fix with these options", file=sys.stderr)
     # fixable issues that need an option (the fixed file read back: its line numbers tell the targets)
     try:
         fixed = read_string(text) if keep_layout else read_string(_normalised_text(data))
@@ -612,10 +635,10 @@ def _fix(args: argparse.Namespace) -> int:
         if targets.get(code):
             where = ", ".join(targets[code])
             needs = " ".join(f"--ref {t}=ID" for t in targets[code]) + (" or --add-refs" if code == "F03" else "")
-            print(f"pylamda fix: {code} remains ({where}); it needs {needs}", file=sys.stderr)
+            print(f"pylamda fix: {prefix}{code} remains ({where}); it needs {needs}", file=sys.stderr)
         else:
-            print(f"pylamda fix: {code} remains; it needs {OPTION_HINTS[code]}", file=sys.stderr)
-    return 0
+            print(f"pylamda fix: {prefix}{code} remains; it needs {OPTION_HINTS[code]}", file=sys.stderr)
+    return "changed" if log else "unchanged"
 
 
 def _normalised_text(data: LamdaData) -> str:

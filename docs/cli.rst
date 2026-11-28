@@ -168,10 +168,14 @@ pylamda fix
 
 .. code-block:: text
 
-   pylamda fix FILE (-o OUT | --in-place | --dry-run) [options]
+   pylamda fix FILE... (-o OUT | --in-place | --dry-run) [options]
 
-Fixes a LAMDA file (see :doc:`fixing`). The fixes made go to standard error, followed
-by the fixable issues that remain and the option each one needs.
+Fixes LAMDA files, one after the other (see :doc:`fixing`). The fixes made go to
+standard error, followed by the fixable issues that remain and the option each one
+needs. With several files, each message starts with the file name, and a summary
+follows (changed, unchanged, not fixed). A file that cannot be read or fixed does not
+stop the others; the exit code is then 2. ``-o`` and ``--ref`` take one FILE only.
+``--in-place`` does not write a file that has nothing to fix.
 
 Output (one is required):
 

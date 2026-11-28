@@ -338,3 +338,26 @@ def test_fix_command_names_the_reference_targets(tmp_path, capsys):
     assert main(["fix", str(path), "--dry-run", "--ref", "p-H2=2010ApJ...718.1062Y", "--ref", "He=10.1000/xyz"]) == 0
     err = capsys.readouterr().err
     assert "F03 remains (levels); it needs --ref levels=ID or --add-refs" in err and "F02 remains" not in err
+
+
+def test_fix_command_several_files(tmp_path, capsys):
+    """fix takes several files: each fixed in turn, messages with the file name, a summary."""
+    a = _file(tmp_path, partner=f"2 X + p-H2 ! Smith 2001 {DOI}", ncol_comment="NUMBER OF COLL TRANS")
+    b = tmp_path / "b.dat"
+    b.write_text(make_lamda())  # nothing to fix
+    b_mtime = b.stat().st_mtime_ns
+    broken = tmp_path / "broken.dat"
+    broken.write_text("!MOLECULE\n")
+    assert main(["fix", str(a), str(b), str(broken), "--in-place"]) == 2  # the broken file: exit 2
+    err = capsys.readouterr().err
+    assert f"{a}: fixed: S05" in err
+    assert f"pylamda fix: {b}: nothing to fix with these options" in err
+    assert f"pylamda fix: {broken}: error:" in err
+    assert "pylamda fix: 3 files: 1 changed, 1 unchanged, 1 not fixed (errors)" in err
+    assert "!NUMBER OF COLL TRANS" in a.read_text()
+    assert b.stat().st_mtime_ns == b_mtime  # an unchanged file is not written again
+    assert main(["fix", str(a), str(b), "--dry-run"]) == 0
+    # -o and --ref are for one file only
+    assert main(["fix", str(a), str(b), "-o", str(tmp_path / "out.dat")]) == 2
+    assert main(["fix", str(a), str(b), "--dry-run", "--ref", "levels=10.1000/x"]) == 2
+    assert "--ref takes one FILE" in capsys.readouterr().err
