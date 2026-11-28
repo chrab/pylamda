@@ -46,6 +46,12 @@ CROSSREF = (
 )
 
 
+def _make(**kw) -> str:
+    """A LAMDA file whose level reference has no identifier (no BibTeX entry of its own)."""
+    kw.setdefault("nlev", "3 - ROTATION - Ref: CDMS")
+    return make_lamda(**kw)
+
+
 # ------------------------------------------------------------------- identifiers
 @pytest.mark.parametrize(
     ("text", "expected"),
@@ -92,7 +98,7 @@ def test_collect_references_emaa():
 
 def test_collect_references_comments(tmp_path):
     path = tmp_path / "x.dat"
-    path.write_text(make_lamda(after="! notes: rates also in https://doi.org/10.1000/notes\n").replace(
+    path.write_text(_make(after="! notes: rates also in https://doi.org/10.1000/notes\n").replace(
         "!LEVEL + ENERGIES", "! levels from Smith 2001, doi:10.1000/levels\n!LEVEL + ENERGIES"
     ))  # fmt: skip
     refs = collect_references(read(path))
@@ -104,18 +110,18 @@ def test_collect_references_comments(tmp_path):
 def test_collect_references_line_2(tmp_path):
     """Without a reference on the NLEV line, line 2 is the level reference if it looks like one."""
     path = tmp_path / "x.dat"
-    path.write_text(make_lamda(molecule="X v=0 from constants of Smith et al. 1995", nlev="3"))
+    path.write_text(_make(molecule="X v=0 from constants of Smith et al. 1995", nlev="3"))
     levels = [r for r in collect_references(read(path)) if r.role == "levels"]
     assert [(r.text, r.identifiers) for r in levels] == [("v=0 from constants of Smith et al. 1995", [])]
     assert level_reference_text(read(path)) == ("v=0 from constants of Smith et al. 1995", "line 2")
     # line 2 with an identifier: the level reference, not also a comment
-    path.write_text(make_lamda(molecule="X from Smith et al. 1995, doi:10.1000/x", nlev="3"))
+    path.write_text(_make(molecule="X from Smith et al. 1995, doi:10.1000/x", nlev="3"))
     refs = collect_references(read(path))
     assert [(r.role, r.identifiers) for r in refs if "10.1000/x" in r.text] == [("levels", ["doi:10.1000/x"])]
     # the NLEV line wins; line 2 that does not look like a reference is no reference
-    path.write_text(make_lamda(molecule="X from Smith et al. 1995", nlev="3 - Ref: Jones 2001"))
+    path.write_text(_make(molecule="X from Smith et al. 1995", nlev="3 - Ref: Jones 2001"))
     assert level_reference_text(read(path)) == ("Jones 2001", "nlev")
-    path.write_text(make_lamda(molecule="X v=0 ground state", nlev="3"))
+    path.write_text(_make(molecule="X v=0 ground state", nlev="3"))
     assert level_reference_text(read(path)) == ("", "")
     assert not [r for r in collect_references(read(path)) if r.role == "levels"]
 
@@ -178,9 +184,7 @@ def test_offline_options(tmp_path):
     assert bibtex([LAMDA / "catom.dat"], database_refs=False, catalogue=False).entries == []
     # bibcode and arXiv IDs give @misc entries with a SciX link / eprint
     path = tmp_path / "x.dat"
-    path.write_text(
-        make_lamda(partner=f"2 X + p-H2 ! Yang 2010 https://scixplorer.org/abs/{YANG_BIBCODE} arXiv:1004.3923")
-    )
+    path.write_text(_make(partner=f"2 X + p-H2 ! Yang 2010 https://scixplorer.org/abs/{YANG_BIBCODE} arXiv:1004.3923"))
     entries = {e.identifiers[0]: e.bibtex for e in bibtex([path], database_refs=False, catalogue=False).entries}
     assert (
         f"howpublished = {{\\url{{https://scixplorer.org/abs/{YANG_BIBCODE}}}}}" in entries[f"bibcode:{YANG_BIBCODE}"]
@@ -191,7 +195,7 @@ def test_offline_options(tmp_path):
 def test_database_doi_cited_by_a_file(tmp_path):
     """A file that cites a database paper gets no second entry; its use goes to the database entry."""
     path = tmp_path / "x.dat"
-    path.write_text(make_lamda(partner="2 X + p-H2 ! as in Schoier et al. 2005, doi:10.1051/0004-6361:20041729"))
+    path.write_text(_make(partner="2 X + p-H2 ! as in Schoier et al. 2005, doi:10.1051/0004-6361:20041729"))
     result = bibtex([path])
     assert [e.key for e in result.entries] == ["Schoier2005", "vanderTak2020"]
     assert result.entries[0].note == "LAMDA database; X: collision rates with p-H2"
@@ -199,8 +203,8 @@ def test_database_doi_cited_by_a_file(tmp_path):
 
 def test_keys_unique_and_stable(tmp_path):
     a, b = tmp_path / "a.dat", tmp_path / "b.dat"
-    a.write_text(make_lamda(partner="2 X + p-H2 ! Yang et al. 2010, doi:10.1000/one"))
-    b.write_text(make_lamda(molecule="Y", partner="2 Y + p-H2 ! Yang et al. 2010, doi:10.1000/two"))
+    a.write_text(_make(partner="2 X + p-H2 ! Yang et al. 2010, doi:10.1000/one"))
+    b.write_text(_make(molecule="Y", partner="2 Y + p-H2 ! Yang et al. 2010, doi:10.1000/two"))
     first = bibtex([a, b], database_refs=False)
     assert [e.key for e in first.entries] == ["Yang2010", "Yang2010a"]
     # the keys of an earlier run are kept, also if the order changes
@@ -259,7 +263,7 @@ class FakeClient:
 
 def _file(tmp_path, partner: str):
     path = tmp_path / "x.dat"
-    path.write_text(make_lamda(partner=partner))
+    path.write_text(_make(partner=partner))
     return path
 
 

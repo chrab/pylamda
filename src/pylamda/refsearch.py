@@ -32,7 +32,7 @@ from pathlib import Path
 
 from .bib import HttpClient, collect_references
 from .catalogue import YEAR as _YEAR
-from .catalogue import Catalogue, normalise, parse, split_segments
+from .catalogue import Catalogue, normalise, parse, reference_segments
 from .model import LamdaData, partner_name
 from .reader import read
 from .references import find_bibcodes, find_dois
@@ -282,11 +282,16 @@ def collect(
         name = Path(path).name
         datas[path] = data
         named = {c.label: c.text_partner for c in data.collisions}
-        for ref in collect_references(data):
-            if ref.identifiers or ref.role not in ("levels", "collisions"):
+        refs = collect_references(data)
+        # identifiers of the levels outside the level reference: comment lines, notes, dataset DOI
+        level_ids = [i for r in refs if r.role in ("comments", "dataset") for i in r.identifiers]
+        for ref in refs:
+            if ref.role not in ("levels", "collisions"):
                 continue
-            segments = split_segments(ref.text)
-            for k, seg in enumerate(segments, 1):
+            segments = reference_segments(ref.text, level_ids if ref.role == "levels" else None)
+            for k, (seg, has_id) in enumerate(segments, 1):
+                if has_id:
+                    continue
                 if catalogue is not None:
                     hit = catalogue.find(seg, molecule=data.molecule, file=name, role=ref.role, partner=ref.partner)
                     if hit is not None:

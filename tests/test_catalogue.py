@@ -303,3 +303,81 @@ def test_fix_add_refs_line_2(tmp_path):
     fixed = tmp_path / "fixed.dat"
     fixed.write_text(text)
     assert [i.code for i in verify(fixed, select=["F"], catalogue=False)] == []
+
+
+# ------------------------------------------------------------------- one decision per paper
+CATOM = (
+    "3P: Johnson et al. (1987) J. Phys. B 20, 2553 https://scixplorer.org/abs/1987JPhB...20.2553J; "
+    "1D, 1S: Pequignot & Aldrovandi (1976) A&A 50, 141 https://scixplorer.org/abs/1976A%26A....50..141P, other"
+)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Yang et al. (2010)", [("Yang et al. (2010)", False)]),
+        ("Yang et al. (2010) https://scixplorer.org/abs/2010ApJ...718.1062Y", [("Yang et al. (2010)", True)]),
+        # one paper: any identifier counts, also one with another year
+        ("Yang et al. 2009, in prep. https://scixplorer.org/abs/2010ApJ...718.1062Y",
+         [("Yang et al. 2009, in prep.", True)]),
+        ("https://scixplorer.org/abs/2010ApJ...718.1062Y", []),
+        # a homepage is not an identifier
+        ("NIST https://physics.nist.gov/asd", [("NIST https://physics.nist.gov/asd", False)]),
+        (CATOM, [("3P: Johnson et al. (1987) J. Phys. B 20, 2553", True),
+                 ("1D, 1S: Pequignot & Aldrovandi (1976) A&A 50, 141, other", True)]),
+        # links appended at the end count for the paper they name (year and initial)
+        ("Draine (2011), Physics of the ISM, fit to Pelan & Berrington (1995), A&AS 110, 209 "
+         "https://scixplorer.org/abs/2011piim.book.....D https://scixplorer.org/abs/1995A%26AS..110..209P",
+         [("Draine (2011)", True), ("Physics of the ISM, fit to Pelan & Berrington (1995), A&AS 110, 209", True)]),
+        ("Draine (2011), Physics of the ISM, fit to Pelan & Berrington (1995), A&AS 110, 209 "
+         "https://scixplorer.org/abs/1995A%26AS..110..209P",
+         [("Draine (2011)", False), ("Physics of the ISM, fit to Pelan & Berrington (1995), A&AS 110, 209", True)]),
+        ("Yang et al. (2010); Smith (2001) https://scixplorer.org/abs/2010ApJ...718.1062Y",
+         [("Yang et al. (2010)", True), ("Smith (2001)", False)]),
+        # a DOI or arXiv ID counts for the paper before it
+        ("Yang et al. (2010) doi: 10.1016/j.cplett.2010.05.023; Smith (2001)",
+         [("Yang et al. (2010)", True), ("Smith (2001)", False)]),
+        ("Yang et al. (2010); Smith (2001) arXiv:2004.11230", [("Yang et al. (2010)", False), ("Smith (2001)", True)]),
+    ],
+)  # fmt: skip
+def test_reference_segments(text, expected):
+    from pylamda.catalogue import reference_segments
+
+    assert reference_segments(text) == expected
+
+
+def test_reference_segments_other_identifiers():
+    from pylamda.catalogue import reference_segments
+
+    assert reference_segments("Smith et al. 2001", ["doi:10.1000/x"]) == [("Smith et al. 2001", True)]
+    two = "Smith et al. 2001; Jones 2003"
+    assert reference_segments(two, ["bibcode:2003ApJ...500..100J"]) == [
+        ("Smith et al. 2001", False),
+        ("Jones 2003", True),
+    ]
+
+
+def test_mixed_reference(tmp_path):
+    """A partner text with one linked and one free-text paper: only the free one counts."""
+    from pylamda.refsearch import Group, collect, save
+
+    partner = "2 CO + p-H2 ! Yang et al. (2010) https://scixplorer.org/abs/2010ApJ...718.1062Y; Smith (2001)"
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda(molecule="CO", partner=partner))
+    issues = verify(path, select=["F"], catalogue=False)
+    assert [i.code for i in issues] == ["F03"]
+    assert issues[0].message.endswith("1 of 2 papers only as free text: 'Smith (2001)'")
+    groups, _ = collect([path], "user")
+    assert [g.segment for g in groups] == ["Smith (2001)"]
+    use = groups[0].uses[0]
+    assert use.id == "user/x.dat/collisions/p-H2#2"
+    review = tmp_path / "review.json"
+    save(
+        [Group(groups[0].key, "CO", "Smith (2001)", groups[0].normalised, [use], decision="2001ApJ...500..100S")],
+        review,
+    )
+    text, log = pylamda.patch(path, add_refs=review, sort_levels=False, missing_columns=False)
+    assert [r.code for r in log] == ["F03"] and "2001ApJ...500..100S" in log[0].message
+    fixed = tmp_path / "fixed.dat"
+    fixed.write_text(text)
+    assert verify(fixed, select=["F"], catalogue=False) == []

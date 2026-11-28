@@ -17,10 +17,14 @@ A reference text is split into the parts that cite one paper each
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from importlib.resources import files
+from unicodedata import normalize as _unicode_normalize
+
+from .references import find_identifiers
 
 # journal names as written in LAMDA/ProDiMo files -> ADS bibstem
 JOURNALS = {
@@ -100,6 +104,108 @@ def split_segments(text: str) -> list[str]:
         else:
             merged.append(part)
     return [s.strip(" ,;&+") for s in merged if s.strip(" ,;&+")]
+
+
+# a token with an identifier: brackets and , ; : around it stay in the text
+_TOKEN = re.compile(r"^([(\[]*)(.*?)([)\],;:]*)$", re.S)
+
+
+def _without_identifiers(text: str) -> tuple[str, list[tuple[int, str]]]:
+    """The text without its identifiers, and (position in that text, identifier) of each."""
+    kept: list[str] = []
+    ids: list[tuple[int, str]] = []
+    pos = 0
+    tokens = list(re.finditer(r"\S+", text))
+    for i, m in enumerate(tokens):
+        lead, core, trail = _TOKEN.match(m.group()).groups()
+        found = find_identifiers(core)
+        nxt = tokens[i + 1].group() if i + 1 < len(tokens) else ""
+        prefix = not found and re.fullmatch(r"(?i)doi|arxiv", core) and nxt
+        if prefix:
+            found = find_identifiers(f"{core}{trail} {nxt}")  # "doi: 10.1/x", "arXiv: 2004.11230"
+        here = text[pos : m.start()]
+        if found:
+            if not lead and trail and not prefix:  # "2553 <link>; next" -> "2553; next"
+                here = here.rstrip()
+            kept.append(here + lead)
+            at = len("".join(kept))
+            ids += [(at, f) for f in found]
+            if not prefix:
+                kept.append(trail)
+        else:
+            kept.append(here + m.group())
+        pos = m.end()
+    kept.append(text[pos:])
+    clean = "".join(kept)
+    # the token after "doi:" / "arXiv:" was found with it: drop it too
+    for at, ident in ids:
+        bare = ident.split(":", 1)[1]
+        if bare in clean[at:]:
+            clean = clean[:at] + clean[at:].replace(bare, "", 1)
+    return (clean.rstrip() if ids else clean), ids
+
+
+def _initial(name: str) -> str:
+    """The first letter of a surname without accents, upper case (the last letter of a bibcode)."""
+    folded = _unicode_normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return folded[:1].upper()
+
+
+def reference_segments(text: str, other_identifiers: list[str] | None = None) -> list[tuple[str, bool]]:
+    """The papers of a reference text, each with whether an identifier names it.
+
+    The text is split into papers (:func:`split_segments`) without its identifiers
+    (DOIs, SciX/ADS links and bibcodes, arXiv IDs), so that a link does not change the
+    parts or their lookup in the catalogue. A paper has an identifier if
+
+    * the text cites one paper only and holds any identifier, or ``other_identifiers``
+      is not empty;
+    * a bibcode (in the text or in ``other_identifiers``) has the year and the initial
+      of the first author of the paper: links appended at the end of the text count for
+      the paper they name;
+    * a DOI or arXiv ID follows the paper in the text (before the next paper).
+
+    Parameters
+    ----------
+    text : str
+        A reference text: the level reference or the text of a partner line.
+    other_identifiers : list of str or None, optional
+        Identifiers from other places that belong to the same reference (for the
+        levels: comment lines and notes), as from
+        :func:`~pylamda.references.find_identifiers`.
+
+    Returns
+    -------
+    list of (str, bool)
+        One entry per cited paper: the text of the paper (without identifiers) and
+        whether it has an identifier. Empty if the text holds only identifiers.
+    """
+    clean, ids = _without_identifiers(text)
+    others = list(other_identifiers or [])
+    parts = split_segments(clean) if clean.strip(" ,;&+") else []
+    if not ids and not others:
+        return [(seg, False) for seg in parts]
+    if len(parts) <= 1:
+        return [(seg, True) for seg in parts]
+    starts, cursor = [], 0
+    for seg in parts:
+        at = clean.find(seg, cursor)
+        starts.append(max(at, cursor))
+        cursor = starts[-1] + len(seg)
+    bibcodes = {(b[8:12], b[-1:].upper()) for b in [i for _, i in ids] + others if b.startswith("bibcode:")}
+    out = []
+    for k, seg in enumerate(parts):
+        end = starts[k + 1] if k + 1 < len(parts) else math.inf
+        after = [i for at, i in ids if starts[k] <= at < end or (k == 0 and at < starts[0])]
+        info = parse(seg)
+        named = bool(info["year"] and info["first_author"]) and (
+            (str(info["year"]), _initial(info["first_author"])) in bibcodes
+        )
+        has_id = named or any(not i.startswith("bibcode:") for i in after)
+        if not info["year"] or not info["first_author"]:  # not parsed: any identifier after it
+            has_id = bool(after)
+        out.append((seg, has_id))
+    return out
 
 
 def _cut(between: str) -> int | None:

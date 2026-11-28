@@ -24,12 +24,12 @@ from pathlib import Path
 
 import numpy as np
 
-from .catalogue import Catalogue, load_catalogue
+from .catalogue import Catalogue, load_catalogue, reference_segments
 from .formula import formula_mass
 from .issues import CODES, Issue, make_issue, match_codes
 from .model import PARTNERS, PYLAMDA_NOTE, BlockSource, CollisionSet, LamdaData, SourceMap, partner_name
 from .reader import read
-from .references import REFERENCE_LIKE, find_dois, level_reference_text
+from .references import REFERENCE_LIKE, find_dois, find_identifiers, level_reference_text
 
 #: Speed of light [GHz cm]: frequency [GHz] = energy difference [cm-1] * C_GHZ_CM.
 C_GHZ_CM = 29.9792458
@@ -539,13 +539,29 @@ def _has_identifier(text: str) -> bool:
     return bool(find_dois(text) or _IDENTIFIER.search(text))
 
 
-def _in_catalogue(cat: Catalogue | None, data: LamdaData, role: str, partner: str | None, text: str) -> bool:
-    """Whether every paper of a free-text reference is in the reference catalogue."""
-    if cat is None or not text.strip():
-        return False
+def _free_papers(
+    cat: Catalogue | None,
+    data: LamdaData,
+    role: str,
+    partner: str | None,
+    text: str,
+    other_identifiers: list[str] | None = None,
+) -> tuple[list[str], int]:
+    """The papers of a reference text with neither an identifier nor a catalogue entry.
+
+    Returns the papers (:func:`~pylamda.catalogue.reference_segments`) and the number of
+    papers in the text.
+    """
+    parts = reference_segments(text, other_identifiers)
     fname = Path(data.source_map.path).name if data.source_map else None
-    hits = cat.find_all(text, molecule=data.molecule, file=fname, role=role, partner=partner)
-    return all(hit is not None and hit.key is not None for _, hit in hits)
+    free = []
+    for seg, has_id in parts:
+        if has_id:
+            continue
+        hit = cat.find(seg, molecule=data.molecule, file=fname, role=role, partner=partner) if cat else None
+        if hit is None or hit.key is None:
+            free.append(seg)
+    return free, len(parts)
 
 
 def _check_references(data: LamdaData, add: _Collector, cat: Catalogue | None = None) -> None:
@@ -568,28 +584,35 @@ def _check_references(data: LamdaData, add: _Collector, cat: Catalogue | None = 
             nlev_line,
             fixable=True,
         )
-    elif not any(_has_identifier(t) for t in texts) and not _in_catalogue(
-        cat, data, "levels", None, level_reference_text(data)[0]
-    ):
-        add(
-            "F03",
-            "the levels and lines have a reference only as free text (no DOI, bibcode or link, "
-            "not in the reference catalogue)",
-            nlev_line,
-            fixable=True,
-        )
+    else:
+        level_text = level_reference_text(data)[0]
+        others = [i for t in texts if t != level_text for i in find_identifiers(t)]
+        if level_text:
+            free, n = _free_papers(cat, data, "levels", None, level_text, others)
+        else:  # a reference only in a comment or the notes
+            free, n = ([] if others else [""]), 1
+        if free:
+            part = f": {'; '.join(free)!r}" if n > 1 else ""
+            add(
+                "F03",
+                f"the levels and lines have a reference only as free text (no DOI, bibcode or SciX/ADS "
+                f"link, not in the reference catalogue){part}",
+                nlev_line,
+                fixable=True,
+            )
     for b, c in enumerate(data.collisions):
         src = _block_source(data, b)
         line = src.partner if src else None
         if not c.reference.strip():
             add("F02", f"{_partner(data, b, c)}: no reference on the partner line", line, fixable=True)
-        elif not _has_identifier(c.reference) and not _in_catalogue(cat, data, "collisions", c.label, c.reference):
-            add(
-                "F03",
-                f"{_partner(data, b, c)}: reference only as free text: {c.reference.strip()!r}",
-                line,
-                fixable=True,
-            )
+        else:
+            free, n = _free_papers(cat, data, "collisions", c.label, c.reference)
+            if free and len(free) == n:
+                add("F03", f"{_partner(data, b, c)}: reference only as free text: {c.reference.strip()!r}", line,
+                    fixable=True)  # fmt: skip
+            elif free:
+                add("F03", f"{_partner(data, b, c)}: {len(free)} of {n} papers only as free text: "
+                    f"{'; '.join(free)!r}", line, fixable=True)  # fmt: skip
 
 
 # ------------------------------------------------------------------- P: physics heuristics

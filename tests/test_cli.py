@@ -18,7 +18,7 @@ def files(tmp_path):
     clean = tmp_path / "clean.dat"
     clean.write_text(make_lamda())
     warning = tmp_path / "warning.dat"
-    warning.write_text(make_lamda(partner="1 X + p-H2 ! https://doi.org/10.1/x"))  # C02
+    warning.write_text(make_lamda(partner="1 X + p-H2 ! https://doi.org/10.1000/x"))  # C02
     error = tmp_path / "error.dat"
     error.write_text(make_lamda(temps="20.0 10.0"))  # C05
     broken = tmp_path / "broken.dat"

@@ -119,8 +119,9 @@ targets:
 
    pylamda fix: F03 remains (levels, p-H2); it needs --ref levels=ID --ref p-H2=ID or --add-refs
 
-``--add-refs`` does this for all free-text references (references without any
-identifier) at once:
+``--add-refs`` does this for all cited papers without an identifier at once, also for
+the papers of a text in which other papers already have a link (the rule of F03,
+:doc:`checks`):
 
 .. code-block:: bash
 

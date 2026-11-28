@@ -243,6 +243,11 @@ def test_f02_f03_partner_reference(tmp_path):
     assert (issue.line, issue.severity) == (19, "info") and "'Yang et al. (2010)'" in issue.message
     issue = _one(_check(tmp_path, "F", nlev="3 - Ref: Smith et al. 2001"), "F03")
     assert issue.line == 6 and "levels" in issue.message
+    # a homepage is no identifier; a bibcode in the notes counts for the levels
+    issue = _one(_check(tmp_path, "F", nlev="3 - Ref: CDMS https://cdms.astro.uni-koeln.de"), "F03")
+    assert issue.line == 6 and "levels" in issue.message
+    note = "! levels: https://scixplorer.org/abs/2005JMoSt.742..215M\n"
+    assert _check(tmp_path, "F", nlev="3 - Ref: CDMS", after=note) == []
 
 
 @pytest.mark.parametrize(

@@ -41,7 +41,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .catalogue import load_catalogue, normalise, split_segments
+from .catalogue import load_catalogue, normalise, reference_segments
 from .issues import LamdaReadError
 from .model import PARTNER_IDS, PYLAMDA_NOTE, LamdaData, SourceMap, partner_name, pylamda_note
 from .reader import read_string
@@ -505,15 +505,25 @@ def _append_to_block(
 
 
 # ------------------------------------------------------------------- identifiers from the catalogue
-def _free_text_references(data: LamdaData) -> list[tuple[int | None, str, str | None, str]]:
-    """(block or None for the levels, role, partner, text) of references without any identifier."""
+def _free_papers(data: LamdaData) -> list[tuple[int | None, str, str | None, str]]:
+    """(block or None for the levels, role, partner, paper) of cited papers without an identifier.
+
+    The papers of each reference text (:func:`~pylamda.catalogue.reference_segments`);
+    for the levels, identifiers in comment lines and the notes also count.
+    """
+    from .bib import collect_references
+
+    refs = collect_references(data)
+    level_ids = [i for r in refs if r.role in ("comments", "dataset") for i in r.identifiers]
     out: list[tuple[int | None, str, str | None, str]] = []
     levels, _ = level_reference_text(data)  # the NLEV line, else line 2 if it looks like a reference
-    if levels and not find_identifiers(levels):
-        out.append((None, "levels", None, levels))
+    for seg, has_id in reference_segments(levels, level_ids) if levels else []:
+        if not has_id:
+            out.append((None, "levels", None, seg))
     for b, c in enumerate(data.collisions):
-        if c.reference.strip() and not find_identifiers(c.reference):
-            out.append((b, "collisions", c.label, c.reference))
+        for seg, has_id in reference_segments(c.reference) if c.reference.strip() else []:
+            if not has_id:
+                out.append((b, "collisions", c.label, seg))
     return out
 
 
@@ -521,10 +531,10 @@ def _catalogue_refs(data: LamdaData, fname: str | None) -> list[tuple[int | None
     """(block or None, bibcode) of the papers the shipped catalogue knows (by place or molecule)."""
     cat = load_catalogue()
     out = []
-    for b, role, partner, text in _free_text_references(data):
-        for _, hit in cat.find_all(text, molecule=data.molecule, file=fname, role=role, partner=partner):
-            if hit is not None and hit.key is not None and hit.match in ("place", "molecule"):
-                out.append((b, hit.bibcode))
+    for b, role, partner, seg in _free_papers(data):
+        hit = cat.find(seg, molecule=data.molecule, file=fname, role=role, partner=partner)
+        if hit is not None and hit.key is not None and hit.match in ("place", "molecule"):
+            out.append((b, hit.bibcode))
     return out
 
 
@@ -539,11 +549,10 @@ def _review_refs(data: LamdaData, fname: str | None, review: Path) -> list[tuple
                 if u.file == fname:
                     decided[(u.role, u.partner, g.normalised)] = g.bibcode
     out = []
-    for b, role, partner, text in _free_text_references(data):
-        for seg in split_segments(text):
-            bib = decided.get((role, partner, normalise(seg)))
-            if bib:
-                out.append((b, bib))
+    for b, role, partner, seg in _free_papers(data):
+        bib = decided.get((role, partner, normalise(seg)))
+        if bib:
+            out.append((b, bib))
     return out
 
 

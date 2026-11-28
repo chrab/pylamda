@@ -67,8 +67,9 @@ the catalogue for F03 as well. The catalogue is maintained with ``tools/catalogu
 Searching for the rest
 ----------------------
 
-``pylamda bib --search`` (needs the SciX token) searches SciX for the free-text
-references that the catalogue does not know, with the same method as the catalogue
+``pylamda bib --search`` (needs the SciX token) searches SciX for the cited papers
+without an identifier (the rule of F03, :doc:`checks`) that the catalogue does not know,
+with the same method as the catalogue
 tool (:mod:`pylamda.refsearch`): hints from the file's comments and the LAMDA/EMAA
 molecule pages, SciX queries by author and year, species, volume and page, scored
 candidates and proposals.

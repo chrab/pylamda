@@ -38,7 +38,7 @@ def make_lamda(
     molecule: str = "X",
     mass: str = "28.0",
     levels: str = "1 0.0 1.0 J=0\n2 3.845033 3.0 J=1\n3 11.534919 5.0 J=2",
-    nlev: str = "3 - ROTATION - Ref: CDMS https://cdms.astro.uni-koeln.de",
+    nlev: str = "3 - ROTATION - Ref: CDMS (Müller et al. 2005) https://scixplorer.org/abs/2005JMoSt.742..215M",
     lines: str = "1 2 1 7.203e-08 115.2711894 5.532\n2 3 2 6.910e-07 230.5369826 16.596",
     nlin: str = "2",
     partner: str = "2 X + p-H2 ! Yang et al. (2010) https://doi.org/10.1088/0004-637X/718/2/1062",
