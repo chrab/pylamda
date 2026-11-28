@@ -14,7 +14,7 @@ _DOI = re.compile(r"(?:https?://(?:dx\.)?doi\.org/|\bdoi\s*[:=]?\s*|(?<![\w./]))
 # bibcodes in SciX or ADS links
 _BIBCODE_LINK = re.compile(
     r"(?:scixplorer\.org|ui\.adsabs\.harvard\.edu|adsabs\.harvard\.edu)/(?:#?abs/|cgi-bin/nph-bib_query\?bibcode=)"
-    r"([^/\s?#\"'<>]+)",
+    r"([^/\s?#\"'<>;,()\[\]]+)",
     re.I,
 )
 # a bibcode on its own: YYYYJJJJJVVVVMPPPPA (19 characters)
@@ -69,6 +69,8 @@ def find_bibcodes(text: str | None) -> list[str]:
     text = text or ""
     for m in _BIBCODE_LINK.findall(text):
         code = unquote(m)
+        if len(code) == 20 and code.endswith("."):  # a full stop after the link
+            code = code[:19]
         if len(code) == 19 and code not in out:
             out.append(code)
     for code in _BIBCODE.findall(text):

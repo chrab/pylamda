@@ -124,6 +124,19 @@ def test_links_with_ampersand():
     assert find_bibcodes("https://scixplorer.org/abs/1977A%26A....56..289L") == ["1977A&A....56..289L"]
 
 
+def test_links_followed_by_punctuation():
+    from pylamda.references import find_bibcodes
+
+    text = (
+        "3P: Johnson et al. (1987) J. Phys. B 20, 2553 https://scixplorer.org/abs/1987JPhB...20.2553J; "
+        "1D, 1S: Pequignot & Aldrovandi (1976) A&A 50, 141 https://scixplorer.org/abs/1976A%26A....50..141P, other"
+    )
+    assert find_bibcodes(text) == ["1987JPhB...20.2553J", "1976A&A....50..141P"]
+    assert find_bibcodes("(https://scixplorer.org/abs/2010ApJ...718.1062Y)") == ["2010ApJ...718.1062Y"]
+    assert find_bibcodes("see https://scixplorer.org/abs/2010ApJ...718.1062Y.") == ["2010ApJ...718.1062Y"]
+    assert find_bibcodes("https://scixplorer.org/abs/2011piim.book.....D.") == ["2011piim.book.....D"]
+
+
 # ------------------------------------------------------------------- fix --add-refs
 def test_fix_add_refs_from_the_catalogue(tmp_path):
     text, log = pylamda.patch(LAMDA / "catom.dat", add_refs=True)
