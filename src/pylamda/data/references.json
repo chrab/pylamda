@@ -1,7 +1,7 @@
 {
  "description": "Reviewed free-text references of LAMDA files (pylamda design document, section 10.1). entries: key -> bibcode, DOI. lookup: one row per place a reference text occurs (text normalised: lower case, punctuation as blanks); key null = reviewed, not in SciX. Built by tools/catalogue.py.",
  "version": 1,
- "updated": "2026-11-25",
+ "updated": "2026-11-28",
  "entries": {
   "Abrahamsson2007": {
    "bibcode": "2007ApJ...654.1171A",
@@ -81,6 +81,11 @@
   "Dere1997": {
    "bibcode": "1997A&AS..125..149D",
    "doi": "10.1051/aas:1997368",
+   "reviewed": true
+  },
+  "Draine2011": {
+   "bibcode": "2011piim.book.....D",
+   "doi": null,
    "reviewed": true
   },
   "Dubernet2009": {
@@ -276,6 +281,11 @@
   "Offer1994": {
    "bibcode": "1994JChPh.100..362O",
    "doi": "10.1063/1.466950",
+   "reviewed": true
+  },
+  "Pelan1995": {
+   "bibcode": "1995A&AS..110..209P",
+   "doi": null,
    "reviewed": true
   },
   "Pequignot1990": {
@@ -683,6 +693,46 @@
    "partner": "p-H2",
    "text": "wernli et al 2006 + extrapolation",
    "key": "Wernli2006",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar+",
+   "file": "ArII_Draine_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "draine 2011",
+   "key": "Draine2011",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar+",
+   "file": "ArII_Draine_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "physics of the ism and igm table 17 1 fit to pelan & berrington 1995 a&as 110 209 valid 1e3 1e7 k values below 1000 k here are an extrapolation of that fit",
+   "key": "Pelan1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar+",
+   "file": "ArII_Draine_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "draine 2011",
+   "key": "Draine2011",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar+",
+   "file": "ArII_Draine_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "physics of the ism and igm table 17 1 fit to pelan & berrington 1995 a&as 110 209 valid 1e3 1e7 k values below 1000 k here are an extrapolation of that fit",
+   "key": "Pelan1995",
    "status": "found"
   },
   {

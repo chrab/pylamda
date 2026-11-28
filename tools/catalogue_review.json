@@ -9232,5 +9232,132 @@
   "proposal_reason": "",
   "decision": "1991ApJS...76..979G",
   "comment": "the same paper as for o-H2CO (Green 1991, ApJS 76, 979: H2CO-He rates, both symmetries)"
+ },
+ {
+  "key": "Ar+|physics of the ism and igm table 17 1 fit to pelan & berrington 1995 a&as 110 209 valid 1e3 1e7 k values below 1000 k here are an extrapolation of that fit",
+  "molecule": "Ar+",
+  "segment": "Physics of the ISM and IGM, Table 17.1 fit to Pelan & Berrington (1995), A&AS 110, 209 (valid 1e3-1e7 K; values below 1000 K here are an extrapolation of that fit)",
+  "normalised": "physics of the ism and igm table 17 1 fit to pelan & berrington 1995 a&as 110 209 valid 1e3 1e7 k values below 1000 k here are an extrapolation of that fit",
+  "uses": [
+   {
+    "id": "prodimo/ArII_Draine_Lamda.dat/collisions/e#2",
+    "database": "prodimo",
+    "file": "ArII_Draine_Lamda.dat",
+    "role": "collisions",
+    "partner": "e",
+    "named": null,
+    "text": "Draine (2011), Physics of the ISM and IGM, Table 17.1 fit to Pelan & Berrington (1995), A&AS 110, 209 (valid 1e3-1e7 K; values below 1000 K here are an extrapolation of that fit)"
+   },
+   {
+    "id": "prodimo/ArII_Draine_Lamda_plusH.dat/collisions/e#2",
+    "database": "prodimo",
+    "file": "ArII_Draine_Lamda_plusH.dat",
+    "role": "collisions",
+    "partner": "e",
+    "named": null,
+    "text": "Draine (2011), Physics of the ISM and IGM, Table 17.1 fit to Pelan & Berrington (1995), A&AS 110, 209 (valid 1e3-1e7 K; values below 1000 K here are an extrapolation of that fit)"
+   }
+  ],
+  "first_author": "Pelan",
+  "authors": [
+   "Berrington"
+  ],
+  "year": 1995,
+  "bibstem": "A&A",
+  "volume": "110",
+  "page": "209",
+  "hints": [],
+  "query": "author:\"^Pelan\" year:1995",
+  "candidates": [
+   {
+    "bibcode": "1995A&AS..110..209P",
+    "score": 1.2,
+    "why": "volume, page, journal, first author, co-authors Berrington, Ar+ in title, partner in title, journal article",
+    "title": "Atomic data from the IRON Project. IX. Electron excitation of the ^2^P^0^_3/2_-^2^P^0^_1/2_ fine-structure transition in",
+    "authors": "Pelan, J.; Berrington, K. A.",
+    "pub": "Astronomy and Astrophysics Supplement Series 110, 209",
+    "doi": null
+   }
+  ],
+  "proposal": "1995A&AS..110..209P",
+  "proposal_reason": "volume and page match",
+  "decision": "1995A&AS..110..209P",
+  "comment": ""
+ },
+ {
+  "key": "Ar+|draine 2011",
+  "molecule": "Ar+",
+  "segment": "Draine (2011)",
+  "normalised": "draine 2011",
+  "uses": [
+   {
+    "id": "prodimo/ArII_Draine_Lamda.dat/collisions/e#1",
+    "database": "prodimo",
+    "file": "ArII_Draine_Lamda.dat",
+    "role": "collisions",
+    "partner": "e",
+    "named": null,
+    "text": "Draine (2011), Physics of the ISM and IGM, Table 17.1 fit to Pelan & Berrington (1995), A&AS 110, 209 (valid 1e3-1e7 K; values below 1000 K here are an extrapolation of that fit)"
+   },
+   {
+    "id": "prodimo/ArII_Draine_Lamda_plusH.dat/collisions/e#1",
+    "database": "prodimo",
+    "file": "ArII_Draine_Lamda_plusH.dat",
+    "role": "collisions",
+    "partner": "e",
+    "named": null,
+    "text": "Draine (2011), Physics of the ISM and IGM, Table 17.1 fit to Pelan & Berrington (1995), A&AS 110, 209 (valid 1e3-1e7 K; values below 1000 K here are an extrapolation of that fit)"
+   }
+  ],
+  "first_author": "Draine",
+  "authors": [],
+  "year": 2011,
+  "bibstem": null,
+  "volume": null,
+  "page": null,
+  "hints": [],
+  "query": "author:\"^Draine\" year:2011",
+  "candidates": [
+   {
+    "bibcode": "2011ApJ...732..100D",
+    "score": 0.15,
+    "why": "first author, journal article",
+    "title": "On Radiation Pressure in Static, Dusty H II Regions",
+    "authors": "Draine, B. T.",
+    "pub": "The Astrophysical Journal 732, 100",
+    "doi": "10.1088/0004-637X/732/2/100"
+   },
+   {
+    "bibcode": "2011piim.book.....D",
+    "score": 0.1,
+    "why": "first author",
+    "title": "Physics of the Interstellar and Intergalactic Medium",
+    "authors": "Draine, Bruce T.",
+    "pub": "Physics of the Interstellar and Intergalactic Medium by Bruce T. Draine. Published by Princeton University Press , ",
+    "doi": null
+   },
+   {
+    "bibcode": "2011EAS....46...29D",
+    "score": 0.1,
+    "why": "first author",
+    "title": "Astronomical Models of PAHs and Dust",
+    "authors": "Draine, B. T.",
+    "pub": "EAS Publications Series 46, 29",
+    "doi": "10.1051/eas/1146003"
+   },
+   {
+    "bibcode": "2011adap.prop..184D",
+    "score": 0.1,
+    "why": "first author",
+    "title": "Using WISE to Measure the Diffuse Galactic Light",
+    "authors": "Draine, Bruce",
+    "pub": "NASA ADAP Proposal , 11-ADAP11-184",
+    "doi": null
+   }
+  ],
+  "proposal": null,
+  "proposal_reason": "",
+  "decision": "2011piim.book.....D",
+  "comment": ""
  }
 ]
