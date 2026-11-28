@@ -147,6 +147,12 @@ a homepage (``https://physics.nist.gov/...``) does not. A paper has an identifie
   wherever it is: ``pylamda fix --add-refs`` appends the links at the end of the text;
 - a DOI or arXiv ID follows the paper, before the next paper.
 
+Line 1 can hold a reference for the whole file, after the header label:
+``!MOLECULE - you have to cite Bruderer et al. (2015, A&A 575, A94)``. F03 checks it
+like the other references (line 1); a link for it goes on line 1 (``--ref file=ID``,
+``--add-refs``). If the NLEV line and line 2 have no reference, this one counts for the
+levels and lines too.
+
 F03 reports the papers without an identifier that are not in the reference catalogue
 (:doc:`references`; ``--no-catalogue`` leaves the catalogue out). If some papers of a
 text have one, the message names the others: ``1 of 2 papers only as free text: 'Faure

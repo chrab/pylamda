@@ -45,7 +45,7 @@ from .catalogue import load_catalogue, normalise, reference_segments
 from .issues import LamdaReadError
 from .model import PARTNER_IDS, PYLAMDA_NOTE, LamdaData, SourceMap, partner_name, pylamda_note
 from .reader import read_string
-from .references import find_identifiers, level_reference_text
+from .references import file_reference_text, find_identifiers, level_reference_text
 from .verify import HC_K, column_mismatches, line_columns
 from .writer import write
 
@@ -465,13 +465,28 @@ def _add_reference(data: LamdaData, doc: _Doc | None, target: str, identifier: s
     if target == "levels":
         _append_to_levels(data, doc, key, text, log)
         return
+    if target == "file":
+        _append_to_file(data, doc, key, text, log)
+        return
     name = partner_name(target) or target
     blocks = [b for b, c in enumerate(data.collisions) if c.partner == name]
     if not blocks:
-        raise FixError(f"no collision partner {target!r} (targets: levels, dataset, or a partner name)")
+        raise FixError(f"no collision partner {target!r} (targets: file, levels, dataset, or a partner name)")
     if len(blocks) > 1:
         raise FixError(f"several blocks have partner {name}; the reference target is ambiguous")
     _append_to_block(data, doc, blocks[0], key, text, log)
+
+
+def _append_to_file(
+    data: LamdaData, doc: _Doc | None, key: str, text: str, log: list[FixRecord], how: str = ""
+) -> None:
+    """Append an identifier (as ``text``) to the file reference on line 1, unless it is there."""
+    if key in (i.lower() for i in find_identifiers(data.file_reference)):
+        return
+    data.file_reference = f"{data.file_reference} {text}".strip()
+    if doc is not None:
+        doc.lines[0] = f"{doc.lines[0].rstrip()} {text}"
+    log.append(FixRecord("F03", f"file reference (line 1): {text} added{how}"))
 
 
 def _append_to_levels(
@@ -505,8 +520,10 @@ def _append_to_block(
 
 
 # ------------------------------------------------------------------- identifiers from the catalogue
-def _free_papers(data: LamdaData) -> list[tuple[int | None, str, str | None, str]]:
-    """(block or None for the levels, role, partner, paper) of cited papers without an identifier.
+def _free_papers(data: LamdaData) -> list[tuple[int | str | None, str, str | None, str]]:
+    """(target, role, partner, paper) of cited papers without an identifier.
+
+    The target is ``"file"`` (line 1), None (the levels) or the collision block.
 
     The papers of each reference text (:func:`~pylamda.catalogue.reference_segments`);
     for the levels, identifiers in comment lines and the notes also count.
@@ -515,7 +532,11 @@ def _free_papers(data: LamdaData) -> list[tuple[int | None, str, str | None, str
 
     refs = collect_references(data)
     level_ids = [i for r in refs if r.role in ("comments", "dataset") for i in r.identifiers]
-    out: list[tuple[int | None, str, str | None, str]] = []
+    out: list[tuple[int | str | None, str, str | None, str]] = []
+    whole = file_reference_text(data)
+    for seg, has_id in reference_segments(whole) if whole else []:
+        if not has_id:
+            out.append(("file", "file", None, seg))
     levels, _ = level_reference_text(data)  # the NLEV line, else line 2 if it looks like a reference
     for seg, has_id in reference_segments(levels, level_ids) if levels else []:
         if not has_id:
@@ -527,7 +548,7 @@ def _free_papers(data: LamdaData) -> list[tuple[int | None, str, str | None, str
     return out
 
 
-def _catalogue_refs(data: LamdaData, fname: str | None) -> list[tuple[int | None, str]]:
+def _catalogue_refs(data: LamdaData, fname: str | None) -> list[tuple[int | str | None, str]]:
     """(block or None, bibcode) of the papers the shipped catalogue knows (by place or molecule)."""
     cat = load_catalogue()
     out = []
@@ -538,7 +559,7 @@ def _catalogue_refs(data: LamdaData, fname: str | None) -> list[tuple[int | None
     return out
 
 
-def _review_refs(data: LamdaData, fname: str | None, review: Path) -> list[tuple[int | None, str]]:
+def _review_refs(data: LamdaData, fname: str | None, review: Path) -> list[tuple[int | str | None, str]]:
     """(block or None, bibcode) of the papers decided in a review file for this file."""
     from .refsearch import load
 
@@ -570,8 +591,9 @@ def add_reference(
     data : LamdaData
         The data (not changed).
     target : str
-        ``"levels"`` (the level reference), ``"dataset"`` (the dataset DOI, only a DOI) or
-        a partner name (``"p-H2"``, any spelling).
+        ``"file"`` (the file reference on line 1), ``"levels"`` (the level reference),
+        ``"dataset"`` (the dataset DOI, only a DOI) or a partner name (``"p-H2"``, any
+        spelling).
     doi, bibcode, arxiv : str or None
         The identifier; exactly one must be given.
 
@@ -668,7 +690,9 @@ def _run(
         how = " (review file)" if review else " (reference catalogue)"
         for b, bibcode in found:
             ident, text = _identifier_text(bibcode)
-            if b is None:
+            if b == "file":
+                _append_to_file(data, doc, ident.lower(), text, log, how)
+            elif b is None:
                 _append_to_levels(data, doc, ident.lower(), text, log, how)
             else:
                 _append_to_block(data, doc, b, ident.lower(), text, log, how)

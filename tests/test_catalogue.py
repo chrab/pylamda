@@ -382,3 +382,47 @@ def test_mixed_reference(tmp_path):
     fixed = tmp_path / "fixed.dat"
     fixed.write_text(text)
     assert verify(fixed, select=["F"], catalogue=False) == []
+
+
+# ------------------------------------------------------------------- the file reference on line 1
+BRUDERER = "you have to cite Bruderer et al. (2015, A&A 575, A94)"
+
+
+def test_file_reference(tmp_path):
+    """A reference on line 1 is for the whole file: read, checked, searched, linked on line 1, written."""
+    from pylamda.refsearch import Group, collect, save
+
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda(molecule="HCN").replace("!MOLECULE", f"!MOLECULE - {BRUDERER}", 1))
+    data = pylamda.read(path)
+    assert data.file_reference == BRUDERER
+    issues = verify(path, select=["F"], catalogue=False)
+    assert [(i.code, i.line) for i in issues] == [("F03", 1)]
+    assert issues[0].message == f"the file reference (line 1) only as free text: {BRUDERER!r}"
+    groups, _ = collect([path], "user")
+    assert [(g.segment, g.uses[0].role, g.uses[0].id) for g in groups] == [(BRUDERER, "file", "user/x.dat/file")]
+    review = tmp_path / "review.json"
+    g = groups[0]
+    save([Group(g.key, "HCN", g.segment, g.normalised, g.uses, decision="2015A&A...575A..94B")], review)
+    text, log = pylamda.patch(path, add_refs=review, sort_levels=False, missing_columns=False)
+    assert [r.message for r in log] == [
+        "file reference (line 1): https://scixplorer.org/abs/2015A%26A...575A..94B added (review file)"
+    ]
+    assert text.splitlines()[0] == f"!MOLECULE - {BRUDERER} https://scixplorer.org/abs/2015A%26A...575A..94B"
+    fixed = tmp_path / "fixed.dat"
+    fixed.write_text(text)
+    assert verify(fixed, select=["F"], catalogue=False) == []
+    # the normalised writer keeps line 1; --ref file=ID appends to it
+    normalised = tmp_path / "normalised.dat"
+    pylamda.write(pylamda.read(fixed), normalised)
+    assert normalised.read_text().splitlines()[0] == text.splitlines()[0]
+    text, _ = pylamda.patch(path, refs=["file=2015A&A...575A..94B"], sort_levels=False, missing_columns=False)
+    assert text.splitlines()[0].endswith("https://scixplorer.org/abs/2015A%26A...575A..94B")
+
+
+def test_file_reference_not_a_reference(tmp_path):
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda().replace("!MOLECULE", "!MOLECULE - rotation-inversion spectrum up to 300 cm-1", 1))
+    data = pylamda.read(path)
+    assert data.file_reference == "rotation-inversion spectrum up to 300 cm-1"
+    assert verify(path, select=["F"], catalogue=False) == []

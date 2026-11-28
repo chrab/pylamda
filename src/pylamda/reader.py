@@ -279,6 +279,17 @@ def read_string(text: str, name: str = "<string>", strict: bool = False) -> Lamd
     return _parse(text.splitlines(), name, strict)
 
 
+# the header label of line 1: "!MOLECULE", "!ION", "!ATOM" (also "!MOLECULE NAME")
+_LINE1_LABEL = re.compile(r"^\s*!\s*(?:(?:MOLECULE|ION|ATOM)(?:\s+NAME)?\b)?[\s\-:!]*", re.I)
+
+
+def _file_reference(line: str) -> str:
+    """The text on line 1 after the header label (``!MOLECULE - text``); "" if none."""
+    if not line.lstrip().startswith("!"):
+        return ""
+    return _LINE1_LABEL.sub("", line, count=1).strip()
+
+
 def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
     """Read the lines of a LAMDA file (see :func:`read`)."""
     reader = _Reader(path, lines)
@@ -290,6 +301,7 @@ def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
     if m:
         name_line = name_line[: m.start()]
     molecule, title = ([*name_line.split(None, 1), ""])[:2]  # any whitespace (tabs too), as Fortran reads
+    file_reference = _file_reference(reader.raw[0]) if smap.molecule > 1 else ""
     if _NUMBER.fullmatch(molecule):
         reader.not_lamda(f"the molecule name {molecule!r} is a number", smap.molecule)
     smap.mass, text = reader.line("the molecular weight")
@@ -467,6 +479,7 @@ def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
         dataset_doi=dataset_doi,
         level_type=level_type,
         level_reference=level_reference,
+        file_reference=file_reference,
         source=source,
         notes=notes,
         source_map=smap,

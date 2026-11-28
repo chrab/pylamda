@@ -157,3 +157,27 @@ def level_reference_text(data: LamdaData) -> tuple[str, str]:
     if title and REFERENCE_LIKE.search(title):
         return title, "line 2"
     return "", ""
+
+
+def file_reference_text(data: LamdaData) -> str:
+    """The reference for the whole file on line 1, if there is one.
+
+    The text after the header label of line 1 (``data.file_reference``:
+    ``!MOLECULE - you have to cite Bruderer et al. (2015, A&A 575, A94)``), when it holds
+    an identifier or looks like a reference (:data:`REFERENCE_LIKE`: "et al", a year, a
+    database name). An identifier for it is added to line 1 (:func:`pylamda.fix`).
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    str
+        The reference text, or ``""``.
+    """
+    text = data.file_reference.strip()
+    if text and (find_identifiers(text) or REFERENCE_LIKE.search(text)):
+        return text
+    return ""

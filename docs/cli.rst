@@ -193,8 +193,8 @@ Fixes:
 ``--recompute``
    R04/R05: also replace frequencies and E_up values that differ from the energies.
 ``--ref TARGET=ID``
-   Append a DOI, bibcode or arXiv ID to a reference (TARGET: ``levels``, ``dataset`` or
-   a partner); repeatable.
+   Append a DOI, bibcode or arXiv ID to a reference (TARGET: ``file`` for line 1,
+   ``levels``, ``dataset`` or a partner); repeatable.
 ``--add-refs``
    Append the SciX links of all free-text references from the reference catalogue.
 ``--add-refs-from REVIEW``

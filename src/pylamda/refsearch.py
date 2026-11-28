@@ -286,7 +286,7 @@ def collect(
         # identifiers of the levels outside the level reference: comment lines, notes, dataset DOI
         level_ids = [i for r in refs if r.role in ("comments", "dataset") for i in r.identifiers]
         for ref in refs:
-            if ref.role not in ("levels", "collisions"):
+            if ref.role not in ("file", "levels", "collisions"):
                 continue
             segments = reference_segments(ref.text, level_ids if ref.role == "levels" else None)
             for k, (seg, has_id) in enumerate(segments, 1):

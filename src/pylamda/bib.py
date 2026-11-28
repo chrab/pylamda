@@ -35,7 +35,7 @@ from pathlib import Path
 from .catalogue import load_catalogue
 from .model import PYLAMDA_NOTE, LamdaData
 from .reader import read
-from .references import find_identifiers, level_reference_text
+from .references import file_reference_text, find_identifiers, level_reference_text
 
 #: Base URL of the SciX API (the same API as ADS).
 SCIX_API = "https://api.scixplorer.org/v1"
@@ -103,7 +103,12 @@ _DATABASE_NOTES = {
     "Endres2016": "CDMS database",
     "Pickett1998": "JPL database",
 }
-_ROLE_TEXT = {"dataset": "dataset", "levels": "levels and radiative data", "comments": "named in a comment"}
+_ROLE_TEXT = {
+    "dataset": "dataset",
+    "file": "the whole file (line 1)",
+    "levels": "levels and radiative data",
+    "comments": "named in a comment",
+}
 _SEARCH_CHUNK = 900  # characters of a SciX query (the limit is 1000)
 _EXPORT_CHUNK = 200  # bibcodes per SciX export request
 
@@ -161,7 +166,8 @@ def collect_references(data: LamdaData) -> list[Reference]:
     Returns
     -------
     list of Reference
-        Dataset DOI, level reference and partner references (with or without
+        Dataset DOI, file reference (line 1, if it holds an identifier or looks like a
+        reference), level reference and partner references (with or without
         identifiers), then the comment lines, line 2 and notes that hold an identifier.
         The level reference is that of the NLEV line, or line 2 if the NLEV line has
         none (:func:`~pylamda.references.level_reference_text`).
@@ -171,6 +177,9 @@ def collect_references(data: LamdaData) -> list[Reference]:
     refs = []
     if data.dataset_doi:
         refs.append(Reference(path, mol, "dataset", None, data.dataset_doi, [f"doi:{data.dataset_doi}"]))
+    whole = file_reference_text(data)
+    if whole:
+        refs.append(Reference(path, mol, "file", None, whole, find_identifiers(whole)))
     levels, where = level_reference_text(data)  # the NLEV line, else line 2 if it looks like a reference
     if levels:
         refs.append(Reference(path, mol, "levels", None, levels, find_identifiers(levels)))
@@ -178,7 +187,10 @@ def collect_references(data: LamdaData) -> list[Reference]:
         if c.reference.strip():
             text = c.reference.strip()
             refs.append(Reference(path, mol, "collisions", c.label, text, find_identifiers(text)))
+    line1 = data.source_map.raw[0] if data.source_map is not None and data.source_map.raw else None
     for text in _comment_texts(data):
+        if whole and text == line1:  # line 1 is the file reference already
+            continue
         ids = find_identifiers(text)
         if ids and not (where == "line 2" and text == data.title):  # line 2 is the level reference already
             refs.append(Reference(path, mol, "comments", None, text.strip().lstrip("!").strip(), ids))
@@ -803,7 +815,7 @@ def bibtex(
     for d in datas:
         fname = Path(d.source_map.path).name if d.source_map else None
         for ref in collect_references(d):
-            if not ref.identifiers and ref.role in ("levels", "collisions"):
+            if not ref.identifiers and ref.role in ("file", "levels", "collisions"):
                 unresolved = _from_catalogue(cat, d, fname, ref, works, result) if cat else [ref.text]
                 if unresolved:
                     text = "; ".join(unresolved)

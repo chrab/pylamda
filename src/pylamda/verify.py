@@ -29,7 +29,7 @@ from .formula import formula_mass
 from .issues import CODES, Issue, make_issue, match_codes
 from .model import PARTNERS, PYLAMDA_NOTE, BlockSource, CollisionSet, LamdaData, SourceMap, partner_name
 from .reader import read
-from .references import REFERENCE_LIKE, find_dois, find_identifiers, level_reference_text
+from .references import REFERENCE_LIKE, file_reference_text, find_dois, find_identifiers, level_reference_text
 
 #: Speed of light [GHz cm]: frequency [GHz] = energy difference [cm-1] * C_GHZ_CM.
 C_GHZ_CM = 29.9792458
@@ -586,9 +586,12 @@ def _check_references(data: LamdaData, add: _Collector, cat: Catalogue | None = 
         )
     else:
         level_text = level_reference_text(data)[0]
+        whole = file_reference_text(data)
         others = [i for t in texts if t != level_text for i in find_identifiers(t)]
         if level_text:
             free, n = _free_papers(cat, data, "levels", None, level_text, others)
+        elif whole:  # the reference on line 1 is for the whole file: F03 below, if at all
+            free, n = [], 1
         else:  # a reference only in a comment or the notes
             free, n = ([] if others else [""]), 1
         if free:
@@ -600,6 +603,12 @@ def _check_references(data: LamdaData, add: _Collector, cat: Catalogue | None = 
                 nlev_line,
                 fixable=True,
             )
+    whole = file_reference_text(data)
+    if whole:
+        free, n = _free_papers(cat, data, "file", None, whole)
+        if free:
+            part = f": {len(free)} of {n} papers" if len(free) < n else ""
+            add("F03", f"the file reference (line 1){part} only as free text: {'; '.join(free)!r}", 1, fixable=True)
     for b, c in enumerate(data.collisions):
         src = _block_source(data, b)
         line = src.partner if src else None

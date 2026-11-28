@@ -23,6 +23,8 @@ What is collected
 From each file (:func:`pylamda.collect_references`):
 
 - the dataset DOI (EMAA: ``-- EMAA_DATASET_DOI:`` on line 2);
+- the reference for the whole file on line 1, after the header label, when it looks like
+  a reference (``!MOLECULE - you have to cite Bruderer et al. (2015, A&A 575, A94)``);
 - the reference of the levels (EMAA: ``Ref:`` on the NLEV line); if the NLEV line has
   none, line 2 when it looks like a reference ("et al.", a year or a database name, as
   in ``CN v=0 from constants of Klisch et al. 1995``);

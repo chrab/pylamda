@@ -994,6 +994,7 @@ def compare(
         ("dataset_doi", "dataset DOI"),
         ("level_type", "level type"),
         ("level_reference", "level reference"),
+        ("file_reference", "file reference (line 1)"),
     ):
         va, vb = getattr(a, attr), getattr(b, attr)
         if va != vb:

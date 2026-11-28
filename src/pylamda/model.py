@@ -332,6 +332,9 @@ class LamdaData:
         Type of the level set given on the NLEV line (EMAA: ``"ROTATION"``, ...).
     level_reference : str
         Reference of the levels and radiative data (EMAA: ``Ref:`` on the NLEV line).
+    file_reference : str
+        Text on line 1 after the header label (``!MOLECULE - you have to cite Bruderer et al.
+        (2015, A&A 575, A94)``): a reference for the whole file.
     source : str
         Where the data come from (written as ``!SOURCE:`` comment line).
     notes : list of str
@@ -356,6 +359,7 @@ class LamdaData:
     dataset_doi: str | None = None
     level_type: str = ""
     level_reference: str = ""
+    file_reference: str = ""
     source: str = ""
     notes: list[str] = field(default_factory=list)
     source_map: SourceMap | None = field(default=None, repr=False, compare=False)
@@ -432,13 +436,18 @@ class LamdaData:
         -------
         list of dict
             One dict per reference with ``role``: ``"dataset"`` (dataset DOI),
-            ``"levels"`` (levels and radiative data) or ``"collisions"`` (one entry per
+            ``"file"`` (line 1, the whole file), ``"levels"`` (levels and radiative
+            data) or ``"collisions"`` (one entry per
             partner with a reference text); ``partner`` (name or None); ``text`` (the
             reference text); ``dois`` (list of DOIs found in it).
         """
         refs = []
         if self.dataset_doi:
             refs.append({"role": "dataset", "partner": None, "text": "", "dois": [self.dataset_doi]})
+        if self.file_reference:
+            refs.append(
+                {"role": "file", "partner": None, "text": self.file_reference, "dois": find_dois(self.file_reference)}
+            )
         if self.level_reference:
             refs.append(
                 {

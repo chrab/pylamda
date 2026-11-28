@@ -111,7 +111,7 @@ def write(data: LamdaData, path: str | os.PathLike) -> None:
     for c in data.collisions:
         _check_level_numbers(data.n_levels, c.up, c.low, f"{c.label} collisional transitions")
 
-    out = ["!MOLECULE"]
+    out = ["!MOLECULE" + (f" - {data.file_reference}" if data.file_reference else "")]
     line2 = data.molecule + (f" {data.title}" if data.title else "")
     if data.dataset_doi:
         key = "EMAA_DATASET_DOI" if data.dataset_doi.startswith("10.17178/EMAA") else "DATASET_DOI"
