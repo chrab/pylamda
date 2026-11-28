@@ -4310,6 +4310,451 @@
    "comment": ""
   },
   {
+   "key": "Ar++|chianti 11 0 2 filename ar_3 splups theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
+   "molecule": "Ar++",
+   "segment": "CHIANTI 11.0.2: filename: ar_3.splups; Theoretical energies: No theoretical energies available - observed energies from .elvlc file used instead.; Upsilons: Galavis, M.E., Mendoza, C., Zeippen, C.J., 1995, A&AS, 111, 347",
+   "normalised": "chianti 11 0 2 filename ar_3 splups theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
+   "uses": [
+    {
+     "id": "prodimo/ArIII_Chianti_Lamda.dat/collisions/e#1",
+     "database": "prodimo",
+     "file": "ArIII_Chianti_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ar_3.splups; Theoretical energies: No theoretical energies available - observed energies from .elvlc file used instead.; Upsilons: Galavis, M.E., Mendoza, C., Zeippen, C.J., 1995, A&AS, 111, 347; comment: The original upsilons were tabulated over the range 10^3 - 10^5 K. The CHIANTI fits reproduce the data to within 0.28 %.; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young  -  5-Jun-2006"
+    },
+    {
+     "id": "prodimo/ArIII_Chianti_Lamda_plusH.dat/collisions/e#1",
+     "database": "prodimo",
+     "file": "ArIII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ar_3.splups; Theoretical energies: No theoretical energies available - observed energies from .elvlc file used instead.; Upsilons: Galavis, M.E., Mendoza, C., Zeippen, C.J., 1995, A&AS, 111, 347; comment: The original upsilons were tabulated over the range 10^3 - 10^5 K. The CHIANTI fits reproduce the data to within 0.28 %.; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young  -  5-Jun-2006"
+    }
+   ],
+   "first_author": "Galavis",
+   "authors": [
+    "Mendoza",
+    "Zeippen"
+   ],
+   "year": 1995,
+   "bibstem": "A&A",
+   "volume": "111",
+   "page": "347",
+   "hints": [],
+   "query": "author:\"^Galavis\" year:1995",
+   "candidates": [
+    {
+     "bibcode": "1995A&AS..111..347G",
+     "score": 1.05,
+     "why": "volume, page, journal, first author, co-authors Mendoza, Zeippen, journal article",
+     "title": "Atomic data from the IRON Project. X. Effective collision strengths for infrared transitions in silicon- and sulphur-lik",
+     "authors": "Galavis, M. E.; Mendoza, C.; Zeippen, C. J.",
+     "pub": "Astronomy and Astrophysics Supplement Series 111, 347",
+     "doi": null
+    }
+   ],
+   "proposal": "1995A&AS..111..347G",
+   "proposal_reason": "volume and page match",
+   "decision": "1995A&AS..111..347G",
+   "comment": ""
+  },
+  {
+   "key": "CO2|you have to cite bosman et al 2017 a&a 601 a36",
+   "molecule": "CO2",
+   "segment": "you have to cite Bosman et al. (2017, A&A 601, A36)",
+   "normalised": "you have to cite bosman et al 2017 a&a 601 a36",
+   "uses": [
+    {
+     "id": "prodimo/CO2_rovib_Bosman2017.dat/file",
+     "database": "prodimo",
+     "file": "CO2_rovib_Bosman2017.dat",
+     "role": "file",
+     "partner": null,
+     "named": null,
+     "text": "you have to cite Bosman et al. (2017, A&A 601, A36)"
+    }
+   ],
+   "first_author": "Bosman",
+   "authors": [],
+   "year": 2017,
+   "bibstem": "A&A",
+   "volume": "601",
+   "page": "A36",
+   "hints": [],
+   "query": "author:\"^Bosman\" year:2017",
+   "candidates": [
+    {
+     "bibcode": "2017A&A...601A..36B",
+     "score": 1.0,
+     "why": "volume, page, journal, first author, CO2 in title, journal article",
+     "title": "CO<SUB>2</SUB> infrared emission as a diagnostic of planet-forming regions of disks",
+     "authors": "Bosman, Arthur D.; Bruderer, Simon; van Dishoeck, Ewine F.",
+     "pub": "Astronomy and Astrophysics 601, A36",
+     "doi": "10.1051/0004-6361/201629946"
+    },
+    {
+     "bibcode": "2017npjQI...3...46B",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Multi-mode ultra-strong coupling in circuit quantum electrodynamics",
+     "authors": "Bosman, Sal J.; Gely, Mario F.; Singh, Vibhor; Bruno, Alessandro et al.",
+     "pub": "npj Quantum Information 3, 46",
+     "doi": "10.1038/s41534-017-0046-y"
+    },
+    {
+     "bibcode": "2017MNRAS.470.1919B",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "A deep search for metals near redshift 7: the line of sight towards ULAS J1120+0641",
+     "authors": "Bosman, Sarah E. I.; Becker, George D.; Haehnelt, Martin G.; Hewett, Paul C. et al.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 470, 1919",
+     "doi": "10.1093/mnras/stx1305"
+    },
+    {
+     "bibcode": "2017PhRvB..95v4515B",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Approaching ultrastrong coupling in transmon circuit QED using a high-impedance resonator",
+     "authors": "Bosman, Sal J.; Gely, Mario F.; Singh, Vibhor; Bothner, Daniel et al.",
+     "pub": "Physical Review B 95, 224515",
+     "doi": "10.1103/PhysRevB.95.224515"
+    },
+    {
+     "bibcode": "2017InfFu..33...41B",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Spatial anomaly detection in sensor networks using neighborhood information",
+     "authors": "Bosman, Hedde HWJ; Iacca, Giovanni; Tejada, Arturo; Wörtche, Heinrich J. et al.",
+     "pub": "Information Fusion 33, 41",
+     "doi": "10.1016/j.inffus.2016.04.007"
+    }
+   ],
+   "proposal": "2017A&A...601A..36B",
+   "proposal_reason": "volume and page match",
+   "decision": "2017A&A...601A..36B",
+   "comment": ""
+  },
+  {
+   "key": "o-H2O|from faure & josselin 2008 a&a 492 257",
+   "molecule": "o-H2O",
+   "segment": "from Faure & Josselin (2008) A&A 492 257",
+   "normalised": "from faure & josselin 2008 a&a 492 257",
+   "uses": [
+    {
+     "id": "prodimo/H2O_ortho_rovib_Lamda.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "H2O_ortho_rovib_Lamda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": null,
+     "text": "from Faure & Josselin (2008) A&A 492 257"
+    },
+    {
+     "id": "prodimo/H2O_ortho_rovib_Lamda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "H2O_ortho_rovib_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "from Faure & Josselin (2008) A&A 492 257"
+    }
+   ],
+   "first_author": "Faure",
+   "authors": [
+    "Josselin"
+   ],
+   "year": 2008,
+   "bibstem": "A&A",
+   "volume": "492",
+   "page": "257",
+   "hints": [],
+   "query": "author:\"^Faure\" year:2008",
+   "candidates": [
+    {
+     "bibcode": "2008A&A...492..257F",
+     "score": 0.95,
+     "why": "volume, page, journal, first author, co-authors Josselin, journal article",
+     "title": "Collisional excitation of water in warm astrophysical media. I. Rate coefficients for rovibrationally excited states",
+     "authors": "Faure, A.; Josselin, E.",
+     "pub": "Astronomy and Astrophysics 492, 257",
+     "doi": "10.1051/0004-6361:200810717"
+    },
+    {
+     "bibcode": "2008ITPS...36.1751F",
+     "score": 0.25,
+     "why": "first author, partner in title, journal article",
+     "title": "Experiments and Simulations of the Colliding Pulse Injection of Electrons in Plasma Wakefields",
+     "authors": "Faure, Jerome; Rechatin, Clement; Lifschitz, Agustin F.; Davoine, Xavier et al.",
+     "pub": "IEEE Transactions on Plasma Science 36, 1751",
+     "doi": "10.1109/TPS.2008.927430"
+    },
+    {
+     "bibcode": "2008IAUS..251..137F",
+     "score": 0.2,
+     "why": "first author, co-authors Josselin",
+     "title": "Collisional excitation of complex organic molecules",
+     "authors": "Faure, Alexandre; Josselin, Eric; Wiesenfeld, Laurent; Ceccarelli, Cecilia",
+     "pub": "Organic Matter in Space 251, 137",
+     "doi": "10.1017/S1743921308021376"
+    },
+    {
+     "bibcode": "2008yCat..34920257F",
+     "score": 0.2,
+     "why": "first author, co-authors Josselin",
+     "title": "VizieR Online Data Catalog: Collisional excitation of water in warm media (Faure+, 2008)",
+     "authors": "Faure, A.; Josselin, E.",
+     "pub": "VizieR Online Data Catalog 349, J/A+A/492/257",
+     "doi": null
+    },
+    {
+     "bibcode": "2008ApJS..176...19F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "First Catalog of Strong Lens Candidates in the COSMOS Field",
+     "authors": "Faure, Cecile; Kneib, Jean-Paul; Covone, Giovanni; Tasca, Lidia et al.",
+     "pub": "The Astrophysical Journal Supplement Series 176, 19",
+     "doi": "10.1086/526426"
+    }
+   ],
+   "proposal": "2008A&A...492..257F",
+   "proposal_reason": "volume and page match",
+   "decision": "2008A&A...492..257F",
+   "comment": ""
+  },
+  {
+   "key": "p-H2O|from faure & josselin 2008 a&a 492 257",
+   "molecule": "p-H2O",
+   "segment": "from Faure & Josselin (2008) A&A 492 257",
+   "normalised": "from faure & josselin 2008 a&a 492 257",
+   "uses": [
+    {
+     "id": "prodimo/H2O_para_rovib_Lamda.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "H2O_para_rovib_Lamda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": null,
+     "text": "from Faure & Josselin (2008) A&A 492 257"
+    },
+    {
+     "id": "prodimo/H2O_para_rovib_Lamda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "H2O_para_rovib_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "from Faure & Josselin (2008) A&A 492 257"
+    }
+   ],
+   "first_author": "Faure",
+   "authors": [
+    "Josselin"
+   ],
+   "year": 2008,
+   "bibstem": "A&A",
+   "volume": "492",
+   "page": "257",
+   "hints": [],
+   "query": "author:\"^Faure\" year:2008",
+   "candidates": [
+    {
+     "bibcode": "2008A&A...492..257F",
+     "score": 0.95,
+     "why": "volume, page, journal, first author, co-authors Josselin, journal article",
+     "title": "Collisional excitation of water in warm astrophysical media. I. Rate coefficients for rovibrationally excited states",
+     "authors": "Faure, A.; Josselin, E.",
+     "pub": "Astronomy and Astrophysics 492, 257",
+     "doi": "10.1051/0004-6361:200810717"
+    },
+    {
+     "bibcode": "2008ITPS...36.1751F",
+     "score": 0.25,
+     "why": "first author, partner in title, journal article",
+     "title": "Experiments and Simulations of the Colliding Pulse Injection of Electrons in Plasma Wakefields",
+     "authors": "Faure, Jerome; Rechatin, Clement; Lifschitz, Agustin F.; Davoine, Xavier et al.",
+     "pub": "IEEE Transactions on Plasma Science 36, 1751",
+     "doi": "10.1109/TPS.2008.927430"
+    },
+    {
+     "bibcode": "2008IAUS..251..137F",
+     "score": 0.2,
+     "why": "first author, co-authors Josselin",
+     "title": "Collisional excitation of complex organic molecules",
+     "authors": "Faure, Alexandre; Josselin, Eric; Wiesenfeld, Laurent; Ceccarelli, Cecilia",
+     "pub": "Organic Matter in Space 251, 137",
+     "doi": "10.1017/S1743921308021376"
+    },
+    {
+     "bibcode": "2008yCat..34920257F",
+     "score": 0.2,
+     "why": "first author, co-authors Josselin",
+     "title": "VizieR Online Data Catalog: Collisional excitation of water in warm media (Faure+, 2008)",
+     "authors": "Faure, A.; Josselin, E.",
+     "pub": "VizieR Online Data Catalog 349, J/A+A/492/257",
+     "doi": null
+    },
+    {
+     "bibcode": "2008ApJS..176...19F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "First Catalog of Strong Lens Candidates in the COSMOS Field",
+     "authors": "Faure, Cecile; Kneib, Jean-Paul; Covone, Giovanni; Tasca, Lidia et al.",
+     "pub": "The Astrophysical Journal Supplement Series 176, 19",
+     "doi": "10.1086/526426"
+    }
+   ],
+   "proposal": "2008A&A...492..257F",
+   "proposal_reason": "volume and page match",
+   "decision": "2008A&A...492..257F",
+   "comment": ""
+  },
+  {
+   "key": "HCN|you have to cite bruderer et al 2015 a&a 575 a94",
+   "molecule": "HCN",
+   "segment": "you have to cite Bruderer et al. (2015, A&A 575, A94)",
+   "normalised": "you have to cite bruderer et al 2015 a&a 575 a94",
+   "uses": [
+    {
+     "id": "prodimo/HCN_rovib_Bruderer2015.dat/file",
+     "database": "prodimo",
+     "file": "HCN_rovib_Bruderer2015.dat",
+     "role": "file",
+     "partner": null,
+     "named": null,
+     "text": "you have to cite Bruderer et al. (2015, A&A 575, A94)"
+    }
+   ],
+   "first_author": "Bruderer",
+   "authors": [],
+   "year": 2015,
+   "bibstem": "A&A",
+   "volume": "575",
+   "page": "A94",
+   "hints": [],
+   "query": "author:\"^Bruderer\" year:2015",
+   "candidates": [
+    {
+     "bibcode": "2015A&A...575A..94B",
+     "score": 1.0,
+     "why": "volume, page, journal, first author, HCN in title, journal article",
+     "title": "Ro-vibrational excitation of an organic molecule (HCN) in protoplanetary disks",
+     "authors": "Bruderer, Simon; Harsono, Daniel; van Dishoeck, Ewine F.",
+     "pub": "Astronomy and Astrophysics 575, A94",
+     "doi": "10.1051/0004-6361/201425009"
+    },
+    {
+     "bibcode": "2015PNAS..11213531B",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Sensorimotor influences on speech perception in infancy",
+     "authors": "Bruderer, Alison G.; Danielson, D. Kyle; Kandhadai, Padmapriya; Werker, Janet F.",
+     "pub": "Proceedings of the National Academy of Science 112, 13531",
+     "doi": "10.1073/pnas.1508631112"
+    },
+    {
+     "bibcode": "2015isit.conf...73B",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Deconvolution of weakly-sparse signals and dynamical-system identification by Gaussian message passing",
+     "authors": "Bruderer, Lukas; Malmberg, Hampus; Loeliger, Hans-Andrea",
+     "pub": "2015 IEEE International Symposium on Information Theory (ISIT) , 73",
+     "doi": "10.1109/ISIT.2015.7282470"
+    }
+   ],
+   "proposal": "2015A&A...575A..94B",
+   "proposal_reason": "volume and page match",
+   "decision": "2015A&A...575A..94B",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|effective collision strengths within the ground configuration mclaughlin b m bell k l 2000 j phys b 33 597",
+   "molecule": "Ne++",
+   "segment": "effective collision strengths within the ground configuration: McLaughlin B.M., Bell K.L., 2000, J.Phys.B, 33, 597",
+   "normalised": "effective collision strengths within the ground configuration mclaughlin b m bell k l 2000 j phys b 33 597",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/collisions/e#2",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.splups; oscillator strengths: Landi & Bhatia 2005, ADNDT, 89, 139; effective collision strengths within the ground configuration: McLaughlin B.M., Bell K.L., 2000, J.Phys.B, 33, 597; Collision strengths: Landi & Bhatia 2005, ADNDT, 89, 139; comment: effective collision strengths are provided in the temperature range 3.0 < Log T < 6.0; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Nov 2003"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/collisions/e#2",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.splups; oscillator strengths: Landi & Bhatia 2005, ADNDT, 89, 139; effective collision strengths within the ground configuration: McLaughlin B.M., Bell K.L., 2000, J.Phys.B, 33, 597; Collision strengths: Landi & Bhatia 2005, ADNDT, 89, 139; comment: effective collision strengths are provided in the temperature range 3.0 < Log T < 6.0; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Nov 2003"
+    }
+   ],
+   "first_author": "Bell",
+   "authors": [],
+   "year": 2000,
+   "bibstem": "JPhB",
+   "volume": "33",
+   "page": "597",
+   "hints": [],
+   "query": "author:\"^Bell\" year:2000",
+   "candidates": [
+    {
+     "bibcode": "2000JPhB...33..597M",
+     "score": 1.0,
+     "why": "volume, page, journal, Ne++ in title, partner in title, journal article",
+     "title": "Electron collisional excitation of Ne III: (1s<SUP>2</SUP>2s<SUP>2</SUP>2p<SUP>4</SUP> <SUP>3</SUP>P<SUB>2,1,0</SUB>,<SU",
+     "authors": "McLaughlin, Brendan M.; Bell, Kenneth L.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 33, 597",
+     "doi": "10.1088/0953-4075/33/4/301"
+    },
+    {
+     "bibcode": "2000MaMol..33..597S",
+     "score": 0.65,
+     "why": "volume, page, journal article",
+     "title": "Using Atom Transfer Radical Polymerization To Amplify Monolayers of Initiators Patterned by Microcontact Printing into P",
+     "authors": "Shah, Rahul R.; Merreceyes, David; Husemann, Marc; Rees, Ian et al.",
+     "pub": "Macromolecules 33, 597",
+     "doi": "10.1021/ma991264c"
+    },
+    {
+     "bibcode": "2000JApCr..33..597G",
+     "score": 0.65,
+     "why": "volume, page, journal article",
+     "title": "Fractal structure of basic silica gels with low Ca content",
+     "authors": "Gaboriaud, F.; Chaumont, D.; Nonat, A.; Craievich, A.",
+     "pub": "Journal of Applied Crystallography 33, 597",
+     "doi": "10.1107/S0021889899013448"
+    },
+    {
+     "bibcode": "2000BAMS...81....1B",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Climate Assessment for 1999",
+     "authors": "Bell, Gerald D.; Halpert, Michael S.; Schnell, Russell C.; Higgins, R. Wayne et al.",
+     "pub": "Bulletin of the American Meteorological Society 81, s1",
+     "doi": "10.1175/1520-0477(2000)81[s1:CAF]2.0.CO;2"
+    },
+    {
+     "bibcode": "2000MNRAS.312..497B",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "The stellar populations of spiral galaxies",
+     "authors": "Bell, Eric F.; de Jong, Roelof S.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 312, 497",
+     "doi": "10.1046/j.1365-8711.2000.03138.x"
+    }
+   ],
+   "proposal": "2000JPhB...33..597M",
+   "proposal_reason": "volume and page match",
+   "decision": "2000JPhB...33..597M",
+   "comment": ""
+  },
+  {
    "key": "13CO|from flower 2001",
    "molecule": "13CO",
    "segment": "from Flower (2001)",
@@ -6111,6 +6556,501 @@
    "proposal": "2007yCat..34721029F",
    "proposal_reason": "best candidate: species in the title, clear lead (check it)",
    "decision": "2007A&A...472.1029F",
+   "comment": ""
+  },
+  {
+   "key": "o-H2O|from daniel et al 2011 assuming thermal o p for h2",
+   "molecule": "o-H2O",
+   "segment": "from Daniel et al. (2011), assuming thermal o/p for H2",
+   "normalised": "from daniel et al 2011 assuming thermal o p for h2",
+   "uses": [
+    {
+     "id": "prodimo/H2O_ortho_rot_Daniel2011_Lamda.dat/collisions/o-H2",
+     "database": "prodimo",
+     "file": "H2O_ortho_rot_Daniel2011_Lamda.dat",
+     "role": "collisions",
+     "partner": "o-H2",
+     "named": null,
+     "text": "from Daniel et al. (2011), assuming thermal o/p for H2"
+    }
+   ],
+   "first_author": "Daniel",
+   "authors": [],
+   "year": 2011,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Daniel\" year:2011",
+   "candidates": [
+    {
+     "bibcode": "2011A&A...536A..76D",
+     "score": 0.4,
+     "why": "first author, o-H2O in title, partner in title, journal article",
+     "title": "Rotational excitation of 45 levels of ortho/para-H<SUB>2</SUB>O by excited ortho/para-H<SUB>2</SUB> from 5 K to 1500 K: ",
+     "authors": "Daniel, F.; Dubernet, M.-L.; Grosjean, A.",
+     "pub": "Astronomy and Astrophysics 536, A76",
+     "doi": "10.1051/0004-6361/201118049"
+    },
+    {
+     "bibcode": "2011OHJ.....5...26D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Watershed Modeling and its Applications: A State-of-the-Art Review",
+     "authors": "Daniel, Edsel B.",
+     "pub": "The Open Hydrology Journal 5, 26",
+     "doi": "10.2174/1874378101105010026"
+    },
+    {
+     "bibcode": "2011OcDyn..61.1509D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "The Wave Glider: enabling a new approach to persistent ocean observation and research",
+     "authors": "Daniel, Tom; Manley, Justin; Trenaman, Neil",
+     "pub": "Ocean Dynamics 61, 1509",
+     "doi": "10.1007/s10236-011-0408-5"
+    },
+    {
+     "bibcode": "2011AJ....142..203D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Classification of Stellar Spectra with Local Linear Embedding",
+     "authors": "Daniel, Scott F.; Connolly, Andrew; Schneider, Jeff; Vanderplas, Jake et al.",
+     "pub": "The Astronomical Journal 142, 203",
+     "doi": "10.1088/0004-6256/142/6/203"
+    },
+    {
+     "bibcode": "2011ComST..71..357D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Strain-rate-dependent failure criteria for composites",
+     "authors": "Daniel, I. M.; Werner, B. T.; Fenner, J. S.",
+     "pub": "Composites Science and Technology 71, 357",
+     "doi": "10.1016/j.compscitech.2010.11.028"
+    }
+   ],
+   "proposal": "2011A&A...536A..76D",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2011A&A...536A..76D",
+   "comment": ""
+  },
+  {
+   "key": "p-H2O|from daniel et al 2011 assuming thermal o p for h2",
+   "molecule": "p-H2O",
+   "segment": "from Daniel et al. (2011), assuming thermal o/p for H2",
+   "normalised": "from daniel et al 2011 assuming thermal o p for h2",
+   "uses": [
+    {
+     "id": "prodimo/H2O_para_rot_Daniel2011_Lamda.dat/collisions/p-H2",
+     "database": "prodimo",
+     "file": "H2O_para_rot_Daniel2011_Lamda.dat",
+     "role": "collisions",
+     "partner": "p-H2",
+     "named": null,
+     "text": "from Daniel et al. (2011), assuming thermal o/p for H2"
+    },
+    {
+     "id": "prodimo/H2O_para_rot_Daniel2011_Lamda.dat/collisions/o-H2",
+     "database": "prodimo",
+     "file": "H2O_para_rot_Daniel2011_Lamda.dat",
+     "role": "collisions",
+     "partner": "o-H2",
+     "named": null,
+     "text": "from Daniel et al. (2011), assuming thermal o/p for H2"
+    }
+   ],
+   "first_author": "Daniel",
+   "authors": [],
+   "year": 2011,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Daniel\" year:2011",
+   "candidates": [
+    {
+     "bibcode": "2011A&A...536A..76D",
+     "score": 0.4,
+     "why": "first author, p-H2O in title, partner in title, journal article",
+     "title": "Rotational excitation of 45 levels of ortho/para-H<SUB>2</SUB>O by excited ortho/para-H<SUB>2</SUB> from 5 K to 1500 K: ",
+     "authors": "Daniel, F.; Dubernet, M.-L.; Grosjean, A.",
+     "pub": "Astronomy and Astrophysics 536, A76",
+     "doi": "10.1051/0004-6361/201118049"
+    },
+    {
+     "bibcode": "2011OHJ.....5...26D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Watershed Modeling and its Applications: A State-of-the-Art Review",
+     "authors": "Daniel, Edsel B.",
+     "pub": "The Open Hydrology Journal 5, 26",
+     "doi": "10.2174/1874378101105010026"
+    },
+    {
+     "bibcode": "2011OcDyn..61.1509D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "The Wave Glider: enabling a new approach to persistent ocean observation and research",
+     "authors": "Daniel, Tom; Manley, Justin; Trenaman, Neil",
+     "pub": "Ocean Dynamics 61, 1509",
+     "doi": "10.1007/s10236-011-0408-5"
+    },
+    {
+     "bibcode": "2011AJ....142..203D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Classification of Stellar Spectra with Local Linear Embedding",
+     "authors": "Daniel, Scott F.; Connolly, Andrew; Schneider, Jeff; Vanderplas, Jake et al.",
+     "pub": "The Astronomical Journal 142, 203",
+     "doi": "10.1088/0004-6256/142/6/203"
+    },
+    {
+     "bibcode": "2011ComST..71..357D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Strain-rate-dependent failure criteria for composites",
+     "authors": "Daniel, I. M.; Werner, B. T.; Fenner, J. S.",
+     "pub": "Composites Science and Technology 71, 357",
+     "doi": "10.1016/j.compscitech.2010.11.028"
+    }
+   ],
+   "proposal": "2011A&A...536A..76D",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2011A&A...536A..76D",
+   "comment": ""
+  },
+  {
+   "key": "HCN|rotational scaled 1 363 hcn he rates from dumouchel et al 2010 vibrational from measured data",
+   "molecule": "HCN",
+   "segment": "rotational scaled (*1.363) HCN-He rates from Dumouchel et al. (2010) / vibrational from measured data",
+   "normalised": "rotational scaled 1 363 hcn he rates from dumouchel et al 2010 vibrational from measured data",
+   "uses": [
+    {
+     "id": "prodimo/HCN_rovib_Bruderer2015.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "HCN_rovib_Bruderer2015.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": null,
+     "text": "rotational scaled (*1.363) HCN-He rates from Dumouchel et al. (2010) / vibrational from measured data"
+    }
+   ],
+   "first_author": "Dumouchel",
+   "authors": [],
+   "year": 2010,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Dumouchel\" year:2010",
+   "candidates": [
+    {
+     "bibcode": "2010MNRAS.406.2488D",
+     "score": 0.3,
+     "why": "first author, HCN in title, journal article",
+     "title": "The rotational excitation of HCN and HNC by He: temperature dependence of the collisional rate coefficients",
+     "authors": "Dumouchel, F.; Faure, A.; Lique, F.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 406, 2488",
+     "doi": "10.1111/j.1365-2966.2010.16826.x"
+    },
+    {
+     "bibcode": "2010MedPh..37.3902D",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Sci—Fri AM: Imaging — 04: Experimental Validation of a Two Dimensional Partial Volume Correction Strategy for PET Imagin",
+     "authors": "Dumouchel, T.; Dekemp, R.",
+     "pub": "Medical Physics 37, 3902",
+     "doi": "10.1118/1.3476183"
+    },
+    {
+     "bibcode": "2010nssm.conf..500D",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Recovery of partial volume losses in cardiac mouse PET imaging using a combined 1D/2D and a combined 1D/3D model",
+     "authors": "Dumouchel, Tyler; de Kemp, Robert A.",
+     "pub": "IEEE Nuclear Science Symposuim & Medical Imaging Conference , 500",
+     "doi": "10.1109/NSSMIC.2010.5874195"
+    }
+   ],
+   "proposal": "2010MNRAS.406.2488D",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2010MNRAS.406.2488D",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|chianti 11 0 2 filename ne_3 splups oscillator strengths landi & bhatia 2005 adndt 89 139",
+   "molecule": "Ne++",
+   "segment": "CHIANTI 11.0.2: filename: ne_3.splups; oscillator strengths: Landi & Bhatia 2005, ADNDT, 89, 139",
+   "normalised": "chianti 11 0 2 filename ne_3 splups oscillator strengths landi & bhatia 2005 adndt 89 139",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/collisions/e#1",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.splups; oscillator strengths: Landi & Bhatia 2005, ADNDT, 89, 139; effective collision strengths within the ground configuration: McLaughlin B.M., Bell K.L., 2000, J.Phys.B, 33, 597; Collision strengths: Landi & Bhatia 2005, ADNDT, 89, 139; comment: effective collision strengths are provided in the temperature range 3.0 < Log T < 6.0; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Nov 2003"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/collisions/e#1",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.splups; oscillator strengths: Landi & Bhatia 2005, ADNDT, 89, 139; effective collision strengths within the ground configuration: McLaughlin B.M., Bell K.L., 2000, J.Phys.B, 33, 597; Collision strengths: Landi & Bhatia 2005, ADNDT, 89, 139; comment: effective collision strengths are provided in the temperature range 3.0 < Log T < 6.0; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Nov 2003"
+    }
+   ],
+   "first_author": "Landi",
+   "authors": [
+    "Bhatia"
+   ],
+   "year": 2005,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Landi\" year:2005",
+   "candidates": [
+    {
+     "bibcode": "2005ADNDT..89..195L",
+     "score": 0.4,
+     "why": "first author, co-authors Bhatia, Ne++ in title, journal article",
+     "title": "Atomic data and spectral line intensities for Ne III",
+     "authors": "Landi, E.; Bhatia, A. K.",
+     "pub": "Atomic Data and Nuclear Data Tables 89, 195",
+     "doi": "10.1016/j.adt.2005.02.003"
+    },
+    {
+     "bibcode": "2005ADNDT..90..177L",
+     "score": 0.25,
+     "why": "first author, co-authors Bhatia, journal article",
+     "title": "Atomic data and spectral line intensities for Ca XIV",
+     "authors": "Landi, E.; Bhatia, A. K.",
+     "pub": "Atomic Data and Nuclear Data Tables 90, 177",
+     "doi": "10.1016/j.adt.2005.07.001"
+    },
+    {
+     "bibcode": "2005A&A...444..305L",
+     "score": 0.25,
+     "why": "first author, co-authors Bhatia, journal article",
+     "title": "Atomic data and spectral line intensities for Ca XIII",
+     "authors": "Landi, E.; Bhatia, A. K.",
+     "pub": "Astronomy and Astrophysics 444, 305",
+     "doi": "10.1051/0004-6361:20053290"
+    },
+    {
+     "bibcode": "2005AIPC..774..173L",
+     "score": 0.2,
+     "why": "first author, partner in title",
+     "title": "Dielectronic Satellites Near the 1s<SUP>2</SUP> - 1snp (n &gt; 2) Lines of He-like Ions in Solar X-ray Spectra",
+     "authors": "Landi, E.; Phillips, K. J. H.; Sylwester, J.; Sylwester, B. et al.",
+     "pub": "X-ray Diagnostics of Astrophysical Plasmas: Theory, Experiment, and Observation 774, 173",
+     "doi": "10.1063/1.1960926"
+    },
+    {
+     "bibcode": "2005SEMSC..87..733L",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "CdSe quantum dot-single wall carbon nanotube complexes for polymeric solar cells",
+     "authors": "Landi, B. J.; Castro, S. L.; Ruf, H. J.; Evans, C. M. et al.",
+     "pub": "Solar Energy Materials and Solar Cells 87, 733",
+     "doi": "10.1016/j.solmat.2004.07.047"
+    }
+   ],
+   "proposal": "2005ADNDT..89..195L",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2005ADNDT..89..195L",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|collision strengths landi & bhatia 2005 adndt 89 139",
+   "molecule": "Ne++",
+   "segment": "Collision strengths: Landi & Bhatia 2005, ADNDT, 89, 139",
+   "normalised": "collision strengths landi & bhatia 2005 adndt 89 139",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/collisions/e#3",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.splups; oscillator strengths: Landi & Bhatia 2005, ADNDT, 89, 139; effective collision strengths within the ground configuration: McLaughlin B.M., Bell K.L., 2000, J.Phys.B, 33, 597; Collision strengths: Landi & Bhatia 2005, ADNDT, 89, 139; comment: effective collision strengths are provided in the temperature range 3.0 < Log T < 6.0; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Nov 2003"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/collisions/e#3",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.splups; oscillator strengths: Landi & Bhatia 2005, ADNDT, 89, 139; effective collision strengths within the ground configuration: McLaughlin B.M., Bell K.L., 2000, J.Phys.B, 33, 597; Collision strengths: Landi & Bhatia 2005, ADNDT, 89, 139; comment: effective collision strengths are provided in the temperature range 3.0 < Log T < 6.0; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Nov 2003"
+    }
+   ],
+   "first_author": "Landi",
+   "authors": [
+    "Bhatia"
+   ],
+   "year": 2005,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Landi\" year:2005",
+   "candidates": [
+    {
+     "bibcode": "2005ADNDT..89..195L",
+     "score": 0.4,
+     "why": "first author, co-authors Bhatia, Ne++ in title, journal article",
+     "title": "Atomic data and spectral line intensities for Ne III",
+     "authors": "Landi, E.; Bhatia, A. K.",
+     "pub": "Atomic Data and Nuclear Data Tables 89, 195",
+     "doi": "10.1016/j.adt.2005.02.003"
+    },
+    {
+     "bibcode": "2005ADNDT..90..177L",
+     "score": 0.25,
+     "why": "first author, co-authors Bhatia, journal article",
+     "title": "Atomic data and spectral line intensities for Ca XIV",
+     "authors": "Landi, E.; Bhatia, A. K.",
+     "pub": "Atomic Data and Nuclear Data Tables 90, 177",
+     "doi": "10.1016/j.adt.2005.07.001"
+    },
+    {
+     "bibcode": "2005A&A...444..305L",
+     "score": 0.25,
+     "why": "first author, co-authors Bhatia, journal article",
+     "title": "Atomic data and spectral line intensities for Ca XIII",
+     "authors": "Landi, E.; Bhatia, A. K.",
+     "pub": "Astronomy and Astrophysics 444, 305",
+     "doi": "10.1051/0004-6361:20053290"
+    },
+    {
+     "bibcode": "2005AIPC..774..173L",
+     "score": 0.2,
+     "why": "first author, partner in title",
+     "title": "Dielectronic Satellites Near the 1s<SUP>2</SUP> - 1snp (n &gt; 2) Lines of He-like Ions in Solar X-ray Spectra",
+     "authors": "Landi, E.; Phillips, K. J. H.; Sylwester, J.; Sylwester, B. et al.",
+     "pub": "X-ray Diagnostics of Astrophysical Plasmas: Theory, Experiment, and Observation 774, 173",
+     "doi": "10.1063/1.1960926"
+    },
+    {
+     "bibcode": "2005SEMSC..87..733L",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "CdSe quantum dot-single wall carbon nanotube complexes for polymeric solar cells",
+     "authors": "Landi, B. J.; Castro, S. L.; Ruf, H. J.; Evans, C. M. et al.",
+     "pub": "Solar Energy Materials and Solar Cells 87, 733",
+     "doi": "10.1016/j.solmat.2004.07.047"
+    }
+   ],
+   "proposal": "2005ADNDT..89..195L",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2005ADNDT..89..195L",
+   "comment": ""
+  },
+  {
+   "key": "o-H2CO|from wiesenfeld & faure mnras 2013",
+   "molecule": "o-H2CO",
+   "segment": "- from Wiesenfeld & Faure MNRAS (2013)",
+   "normalised": "from wiesenfeld & faure mnras 2013",
+   "uses": [
+    {
+     "id": "prodimo/oh2co-h2-Wiesenfeld.dat/collisions/p-H2",
+     "database": "prodimo",
+     "file": "oh2co-h2-Wiesenfeld.dat",
+     "role": "collisions",
+     "partner": "p-H2",
+     "named": null,
+     "text": "- from Wiesenfeld & Faure MNRAS (2013)"
+    },
+    {
+     "id": "prodimo/oh2co-h2-Wiesenfeld.dat/collisions/o-H2",
+     "database": "prodimo",
+     "file": "oh2co-h2-Wiesenfeld.dat",
+     "role": "collisions",
+     "partner": "o-H2",
+     "named": null,
+     "text": "- from Wiesenfeld & Faure MNRAS (2013)"
+    }
+   ],
+   "first_author": "Wiesenfeld",
+   "authors": [
+    "Faure"
+   ],
+   "year": 2013,
+   "bibstem": "MNRAS",
+   "volume": "201",
+   "page": "3",
+   "hints": [],
+   "query": "author:\"^Wiesenfeld\" year:2013",
+   "candidates": [
+    {
+     "bibcode": "2013MNRAS.432.2573W",
+     "score": 0.6,
+     "why": "journal, first author, co-authors Faure, o-H2CO in title, partner in title, journal article",
+     "title": "Rotational quenching of H<SUB>2</SUB>CO by molecular hydrogen: cross-sections, rates and pressure broadening",
+     "authors": "Wiesenfeld, L.; Faure, A.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 432, 2573",
+     "doi": "10.1093/mnras/stt616"
+    }
+   ],
+   "proposal": "2013MNRAS.432.2573W",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2013MNRAS.432.2573W",
+   "comment": ""
+  },
+  {
+   "key": "p-H2CO|from wiesenfeld & faure mnras 2013",
+   "molecule": "p-H2CO",
+   "segment": "- from Wiesenfeld & Faure MNRAS (2013)",
+   "normalised": "from wiesenfeld & faure mnras 2013",
+   "uses": [
+    {
+     "id": "prodimo/ph2co-h2-Wiesenfeld.dat/collisions/p-H2",
+     "database": "prodimo",
+     "file": "ph2co-h2-Wiesenfeld.dat",
+     "role": "collisions",
+     "partner": "p-H2",
+     "named": null,
+     "text": "- from Wiesenfeld & Faure MNRAS (2013)"
+    },
+    {
+     "id": "prodimo/ph2co-h2-Wiesenfeld.dat/collisions/o-H2",
+     "database": "prodimo",
+     "file": "ph2co-h2-Wiesenfeld.dat",
+     "role": "collisions",
+     "partner": "o-H2",
+     "named": null,
+     "text": "- from Wiesenfeld & Faure MNRAS (2013)"
+    }
+   ],
+   "first_author": "Wiesenfeld",
+   "authors": [
+    "Faure"
+   ],
+   "year": 2013,
+   "bibstem": "MNRAS",
+   "volume": "201",
+   "page": "3",
+   "hints": [],
+   "query": "author:\"^Wiesenfeld\" year:2013",
+   "candidates": [
+    {
+     "bibcode": "2013MNRAS.432.2573W",
+     "score": 0.6,
+     "why": "journal, first author, co-authors Faure, p-H2CO in title, partner in title, journal article",
+     "title": "Rotational quenching of H<SUB>2</SUB>CO by molecular hydrogen: cross-sections, rates and pressure broadening",
+     "authors": "Wiesenfeld, L.; Faure, A.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 432, 2573",
+     "doi": "10.1093/mnras/stt616"
+    }
+   ],
+   "proposal": "2013MNRAS.432.2573W",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2013MNRAS.432.2573W",
    "comment": ""
   },
   {

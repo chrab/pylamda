@@ -33,6 +33,16 @@
    "doi": "10.1046/j.1365-8711.1998.01364.x",
    "reviewed": true
   },
+  "Bosman2017": {
+   "bibcode": "2017A&A...601A..36B",
+   "doi": "10.1051/0004-6361/201629946",
+   "reviewed": true
+  },
+  "Bruderer2015": {
+   "bibcode": "2015A&A...575A..94B",
+   "doi": "10.1051/0004-6361/201425009",
+   "reviewed": true
+  },
   "CecchiPestellini2002": {
    "bibcode": "2002ApJ...571.1015C",
    "doi": "10.1086/340020",
@@ -108,6 +118,11 @@
    "doi": "10.1051/0004-6361:20077678",
    "reviewed": true
   },
+  "Faure2008": {
+   "bibcode": "2008A&A...492..257F",
+   "doi": "10.1051/0004-6361:200810717",
+   "reviewed": true
+  },
   "Flower1977": {
    "bibcode": "1977JPhB...10.3673F",
    "doi": "10.1088/0022-3700/10/18/024",
@@ -131,6 +146,11 @@
   "FroeseFischer2004": {
    "bibcode": "2004ADNDT..87....1F",
    "doi": "10.1016/j.adt.2004.02.001",
+   "reviewed": true
+  },
+  "Galavis1995": {
+   "bibcode": "1995A&AS..111..347G",
+   "doi": null,
    "reviewed": true
   },
   "Green1974": {
@@ -208,6 +228,11 @@
    "doi": "10.1086/504892",
    "reviewed": true
   },
+  "Landi2005": {
+   "bibcode": "2005ADNDT..89..195L",
+   "doi": "10.1016/j.adt.2005.02.003",
+   "reviewed": true
+  },
   "Launay1977": {
    "bibcode": "1977A&A....56..289L",
    "doi": null,
@@ -266,6 +291,11 @@
   "Marinakis2015": {
    "bibcode": "2015PCCP...1721583M",
    "doi": "10.1039/C5CP03696H",
+   "reviewed": true
+  },
+  "McLaughlin2000": {
+   "bibcode": "2000JPhB...33..597M",
+   "doi": "10.1088/0953-4075/33/4/301",
    "reviewed": true
   },
   "Millikan1963": {
@@ -346,6 +376,11 @@
   "Wernli2006": {
    "bibcode": "2006A&A...446..367W",
    "doi": "10.1051/0004-6361:20053919",
+   "reviewed": true
+  },
+  "Wiesenfeld2013": {
+   "bibcode": "2013MNRAS.432.2573W",
+   "doi": "10.1093/mnras/stt616",
    "reviewed": true
   },
   "Wiesenfeld2014": {
@@ -697,6 +732,26 @@
   },
   {
    "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 filename ar_3 splups theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
+   "key": "Galavis1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 filename ar_3 splups theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
+   "key": "Galavis1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
    "molecule": "Ar+",
    "file": "ArII_Draine_Lamda.dat",
    "role": "collisions",
@@ -1027,6 +1082,16 @@
   },
   {
    "database": "prodimo",
+   "molecule": "CO2",
+   "file": "CO2_rovib_Bosman2017.dat",
+   "role": "file",
+   "partner": null,
+   "text": "you have to cite bosman et al 2017 a&a 601 a36",
+   "key": "Bosman2017",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
    "molecule": "CO",
    "file": "CO_Lambda.dat",
    "role": "collisions",
@@ -1348,6 +1413,16 @@
   {
    "database": "prodimo",
    "molecule": "o-H2O",
+   "file": "H2O_ortho_rot_Daniel2011_Lamda.dat",
+   "role": "collisions",
+   "partner": "o-H2",
+   "text": "from daniel et al 2011 assuming thermal o p for h2",
+   "key": "Daniel2011",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "o-H2O",
    "file": "H2O_ortho_rot_Lamda.dat",
    "role": "collisions",
    "partner": "o-H2",
@@ -1363,6 +1438,66 @@
    "partner": "p-H2",
    "text": "from faure et al 2007",
    "key": "Faure2007a",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "o-H2O",
+   "file": "H2O_ortho_rovib_Lamda.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "from faure & josselin 2008 a&a 492 257",
+   "key": "Faure2008",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "o-H2O",
+   "file": "H2O_ortho_rovib_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "from faure & josselin 2008 a&a 492 257",
+   "key": "Faure2008",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "p-H2O",
+   "file": "H2O_para_rot_Daniel2011_Lamda.dat",
+   "role": "collisions",
+   "partner": "o-H2",
+   "text": "from daniel et al 2011 assuming thermal o p for h2",
+   "key": "Daniel2011",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "p-H2O",
+   "file": "H2O_para_rot_Daniel2011_Lamda.dat",
+   "role": "collisions",
+   "partner": "p-H2",
+   "text": "from daniel et al 2011 assuming thermal o p for h2",
+   "key": "Daniel2011",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "p-H2O",
+   "file": "H2O_para_rovib_Lamda.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "from faure & josselin 2008 a&a 492 257",
+   "key": "Faure2008",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "p-H2O",
+   "file": "H2O_para_rovib_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "from faure & josselin 2008 a&a 492 257",
+   "key": "Faure2008",
    "status": "found"
   },
   {
@@ -1403,6 +1538,26 @@
    "partner": "p-H2",
    "text": "faure a varambhia h n stoecklin t tennyson j m n r a s vol382 p840 848 2007",
    "key": "Faure2007",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "HCN",
+   "file": "HCN_rovib_Bruderer2015.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "rotational scaled 1 363 hcn he rates from dumouchel et al 2010 vibrational from measured data",
+   "key": "Dumouchel2010",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "HCN",
+   "file": "HCN_rovib_Bruderer2015.dat",
+   "role": "file",
+   "partner": null,
+   "text": "you have to cite bruderer et al 2015 a&a 575 a94",
+   "key": "Bruderer2015",
    "status": "found"
   },
   {
@@ -1473,6 +1628,66 @@
    "partner": "H2",
    "text": "he rates lique et al 2008 scaled 1 4",
    "key": "Lique2009",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 filename ne_3 splups oscillator strengths landi & bhatia 2005 adndt 89 139",
+   "key": "Landi2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "collision strengths landi & bhatia 2005 adndt 89 139",
+   "key": "Landi2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "effective collision strengths within the ground configuration mclaughlin b m bell k l 2000 j phys b 33 597",
+   "key": "McLaughlin2000",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 filename ne_3 splups oscillator strengths landi & bhatia 2005 adndt 89 139",
+   "key": "Landi2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "collision strengths landi & bhatia 2005 adndt 89 139",
+   "key": "Landi2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "effective collision strengths within the ground configuration mclaughlin b m bell k l 2000 j phys b 33 597",
+   "key": "McLaughlin2000",
    "status": "found"
   },
   {
@@ -1927,6 +2142,26 @@
   },
   {
    "database": "prodimo",
+   "molecule": "o-H2CO",
+   "file": "oh2co-h2-Wiesenfeld.dat",
+   "role": "collisions",
+   "partner": "o-H2",
+   "text": "from wiesenfeld & faure mnras 2013",
+   "key": "Wiesenfeld2013",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "o-H2CO",
+   "file": "oh2co-h2-Wiesenfeld.dat",
+   "role": "collisions",
+   "partner": "p-H2",
+   "text": "from wiesenfeld & faure mnras 2013",
+   "key": "Wiesenfeld2013",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
    "molecule": "p-C3H2",
    "file": "p-C3H2_Lambda.dat",
    "role": "collisions",
@@ -2003,6 +2238,26 @@
    "partner": "He",
    "text": "machin l roueff e rotational excitation and de excitation of interstellar ammonia in collisions with helium j phys b at mol opt phys vol38 p1519 1534 2005",
    "key": "Machin2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "p-H2CO",
+   "file": "ph2co-h2-Wiesenfeld.dat",
+   "role": "collisions",
+   "partner": "o-H2",
+   "text": "from wiesenfeld & faure mnras 2013",
+   "key": "Wiesenfeld2013",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "p-H2CO",
+   "file": "ph2co-h2-Wiesenfeld.dat",
+   "role": "collisions",
+   "partner": "p-H2",
+   "text": "from wiesenfeld & faure mnras 2013",
+   "key": "Wiesenfeld2013",
    "status": "found"
   }
  ]
