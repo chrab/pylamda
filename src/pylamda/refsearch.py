@@ -14,8 +14,8 @@ molecule form one :class:`Group` with one decision. For each group:
 * a ``proposal`` is pre-filled where the match is clear.
 
 Groups are kept in a review file (JSON), in sections (:data:`SECTIONS`): open groups
-with a clear proposal, with a "best candidate" proposal, with a first-pass proposal,
-without a proposal, and the decided groups. A person sets ``decision`` for each group:
+with a proposal ("best candidates"), open groups without one ("unclear"), and the
+decided groups. A person sets ``decision`` for each group:
 ``"ok"`` (the proposal), a bibcode, ``"none"`` (not in SciX) or ``"skip"`` (not a
 reference). Nothing found here is used without such a decision.
 """
@@ -490,8 +490,9 @@ def propose(group: Group) -> None:
 
 
 # ------------------------------------------------------------------- review file
-#: The sections of the review file, in order. "first pass" is only written if it has groups.
-SECTIONS = ("proposal", "best candidate", "first pass", "unclear", "decided")
+#: The sections of the review file, in order: open groups with a proposal, open groups
+#: without one, decided groups.
+SECTIONS = ("best candidates", "unclear", "decided")
 
 
 def load(path: Path) -> list[Group]:
@@ -517,27 +518,29 @@ def load(path: Path) -> list[Group]:
     return [Group.from_dict(x) for x in items]
 
 
-def _kind(group: Group) -> str:
-    """The kind of proposal: one of the sections before "decided"."""
+def _rank(group: Group) -> int:
+    """How clear the proposal is: 0 clear, 1 weaker ("best candidate"), 2 first pass, 3 none."""
     if not group.proposal:
-        return "unclear"
+        return 3
     if group.proposal_reason.startswith(FIRST_PASS):
-        return "first pass"
-    return "best candidate" if group.proposal_reason == BEST_REASON else "proposal"
+        return 2
+    return 1 if group.proposal_reason == BEST_REASON else 0
 
 
 def section(group: Group) -> str:
     """The section of the review file that a group belongs to (:data:`SECTIONS`)."""
-    return "decided" if group.decision else _kind(group)
+    if group.decision:
+        return "decided"
+    return "best candidates" if group.proposal else "unclear"
 
 
 def review_order(groups: list[Group]) -> list[Group]:
     """The groups in the order of the review file: the easy decisions first.
 
     Open groups (no decision) come first: those with a clear proposal, then the weaker
-    "best candidate" proposals, then the proposals of an assistant's first pass, then the
-    groups without a proposal. The decided groups come last, in the same classes. Within
-    each class, the order stays as it is (stable sort).
+    proposals, then the proposals of an assistant's first pass, then the groups without a
+    proposal. The decided groups come last, in the same order. Within each class, the
+    order stays as it is (stable sort).
 
     Parameters
     ----------
@@ -550,7 +553,7 @@ def review_order(groups: list[Group]) -> list[Group]:
         The same groups, sorted.
     """
 
-    return sorted(groups, key=lambda g: (bool(g.decision), SECTIONS.index(_kind(g))))
+    return sorted(groups, key=lambda g: (bool(g.decision), _rank(g)))
 
 
 def save(groups: list[Group], path: Path) -> None:
@@ -568,21 +571,17 @@ def save(groups: list[Group], path: Path) -> None:
         d = asdict(g)
         d.pop("_path", None)
         out[section(g)].append(d)
-    if not out["first pass"]:
-        del out["first pass"]
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def show(groups: list[Group], only: str | None = None) -> None:
-    """The review file in a readable form (``only``: ``"open"`` or ``"proposals"``)."""
+    """The review file in a readable form (``only``: ``"open"``, ``"best"``, ``"unclear"``, ``"first_pass"``)."""
     for g in groups:
         if only == "open" and g.decision:
             continue
-        if only == "proposals" and not (g.proposal and not g.decision):
+        if only == "best" and not (g.proposal and not g.decision):
             continue
-        if only == "best" and not (g.proposal_reason == BEST_REASON and not g.decision):
-            continue
-        if only == "no_proposal" and (g.proposal or g.decision):
+        if only == "unclear" and (g.proposal or g.decision):
             continue
         if only == "first_pass" and not (g.proposal_reason.startswith(FIRST_PASS) or g.comment.startswith(FIRST_PASS)):
             continue

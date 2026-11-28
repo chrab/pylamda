@@ -107,8 +107,8 @@ The reference catalogue (maintainers)
 
    python tools/catalogue.py search --database prodimo data/*Lambda*.dat -o review.json
    python tools/catalogue.py show review.json --open          # what still needs a decision
-   python tools/catalogue.py show review.json --proposals     # the pre-filled proposals
-   python tools/catalogue.py confirm review.json              # accept all proposals
+   python tools/catalogue.py show review.json --best          # the best candidates (proposals)
+   python tools/catalogue.py confirm review.json --include-best  # accept all best candidates
 
 ``search`` groups equal texts of the same molecule, collects hints (the file's comments,
 the LAMDA molecule page, the EMAA species page; pages cached in

@@ -589,7 +589,7 @@ package):
   author, co-authors, species and partner in the title with charge states and parent
   molecule, journal article, named by a hint); a pre-filled `proposal` if a hint names
   the paper or volume and page match, a weaker "best candidate" proposal otherwise.
-- `confirm` (`--include-best`, `--include-first-pass`), `show` filters, `build`.
+- `confirm` (`--include-best` accepts all best candidates), `show` filters, `build`.
 - `merge` (added 2026-11-23): the decided groups of other review files (`bib --search`,
   contributions) go into `tools/catalogue_review.json`; known groups keep their
   decision, a different decision is a conflict (reported, not overwritten); `"ok"` is

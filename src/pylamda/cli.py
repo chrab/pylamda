@@ -482,15 +482,19 @@ def _bib_search(args: argparse.Namespace, datas: list, token: str | None) -> int
         f"({len(merged)} groups); nothing is added before you decide there",
         file=sys.stderr,
     )
+    n_best = sum(1 for g in groups if g.proposal)
+    if groups:
+        plural = "" if n_best == 1 else "s"
+        print(f"  {n_best} best candidate{plural}, {len(groups) - n_best} unclear", file=sys.stderr)
     for g in groups:
         if g.proposal:
-            what = f"proposal {g.proposal} ({g.proposal_reason})"
+            what = f"best candidate {g.proposal} ({g.proposal_reason})"
         elif g.candidates:
             c = g.candidates[0]
-            weak = " (weak)" if c["score"] < 0.3 else ""
-            what = f"best candidate {c['bibcode']}, score {c['score']:.2f}{weak}"
+            weak = ", weak" if c["score"] < 0.3 else ""
+            what = f"unclear (top score: {c['bibcode']}, {c['score']:.2f}{weak})"
         else:
-            what = "no candidate"
+            what = "unclear (no candidate)"
         print(f"  {g.molecule}: {g.segment[:60]!r} -> {what}", file=sys.stderr)
     if groups:
         print(f"  show them: python -m pylamda.refsearch {args.review}", file=sys.stderr)

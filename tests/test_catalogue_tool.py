@@ -268,14 +268,20 @@ def test_main(tmp_path, monkeypatch, capsys):
     capsys.readouterr()
     assert cat.main(["show", str(review), "--open"]) == 0
     assert capsys.readouterr().out == ""
+    # confirm alone accepts nothing; it moves the groups with a decision to "decided"
     data[0]["decision"] = None
     review.write_text(json.dumps(data))
     assert cat.main(["confirm", str(review)]) == 0
-    assert _review_list(review)[0]["decision"] == "ok"  # named by the LAMDA page: a strong proposal
+    assert _review_list(review)[0]["decision"] is None
+    assert "1 best candidates without a decision" in capsys.readouterr().err
+    sections = json.loads(review.read_text())
+    sections["best candidates"][0]["decision"] = "2010ApJ...718.1062Y"  # decided by hand, still in the section
+    review.write_text(json.dumps(sections))
+    assert cat.main(["confirm", str(review)]) == 0
+    assert [g["decision"] for g in json.loads(review.read_text())["decided"]] == ["2010ApJ...718.1062Y"]
+    # --include-best accepts every best candidate, also a weaker one
     data[0]["proposal_reason"] = cat.BEST_REASON
     review.write_text(json.dumps(data))
-    assert cat.main(["confirm", str(review)]) == 0
-    assert _review_list(review)[0]["decision"] is None  # weak: only with --include-best
     assert cat.main(["confirm", str(review), "--include-best"]) == 0
     assert _review_list(review)[0]["decision"] == "ok"
     monkeypatch.delenv("SCIX_API_TOKEN")
@@ -450,20 +456,22 @@ def test_review_sections(tmp_path):
     review = tmp_path / "review.json"
     refsearch.save([done, unclear, best, clear], review)
     data = json.loads(review.read_text())
-    assert list(data) == ["proposal", "best candidate", "unclear", "decided"]  # no empty "first pass"
+    assert list(data) == ["best candidates", "unclear", "decided"]
+    # the clear proposal first, then the weaker one
     assert [[g["key"] for g in part] for part in data.values()] == [
-        ["CO|clear"],
-        ["CO|best"],
+        ["CO|clear", "CO|best"],
         ["CO|unclear"],
         ["CO|done"],
     ]
     # a decision set by hand counts, whatever the section; the next save moves the group
-    data["proposal"][0]["decision"] = "ok"
+    data["best candidates"][0]["decision"] = "ok"
     review.write_text(json.dumps(data))
     groups = refsearch.load(review)
     assert [g.key for g in groups if g.decision] == ["CO|clear", "CO|done"]
     refsearch.save(groups, review)
     assert [g["key"] for g in json.loads(review.read_text())["decided"]] == ["CO|clear", "CO|done"]
-    # the older format, a plain list, is still read
+    # older formats are still read: other section names, a plain list
+    review.write_text(json.dumps({"proposal": [refsearch.asdict(clear)], "best candidate": []}))
+    assert [g.key for g in refsearch.load(review)] == ["CO|clear"]
     review.write_text(json.dumps([refsearch.asdict(clear)]))
     assert [g.key for g in refsearch.load(review)] == ["CO|clear"]

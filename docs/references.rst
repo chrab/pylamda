@@ -82,9 +82,10 @@ candidates and proposals.
 The results are only **candidates**: they go into the review file, never into the
 BibTeX file or a data file. Set ``"decision"`` for each group in the review file
 (``"ok"`` for the proposal, a bibcode, ``"none"`` or ``"skip"``). Running ``--search``
-again keeps the decisions. The review file has sections, with the easy groups first:
-``"proposal"`` (a clear proposal), ``"best candidate"`` (a weaker proposal: check it),
-``"unclear"`` (no proposal) and ``"decided"``. A JSON editor can fold each section. Set
+again keeps the decisions. The review file has three sections: ``"best candidates"``
+(groups with a proposal, the clear ones first), ``"unclear"`` (no proposal) and
+``"decided"``. The ``proposal_reason`` of a group says how sure the proposal is; a reason
+that starts with "best candidate" is a weaker one: check it. A JSON editor can fold each section. Set
 the decision where the group is; the next run of a tool moves it to ``"decided"``. Only
 the decision counts, not the section. Decided groups can then be written into the files
 (:doc:`fixing`, ``--add-refs-from review.json``) and sent to the pylamda maintainers as

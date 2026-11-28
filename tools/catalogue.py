@@ -15,8 +15,9 @@ Not part of the installed package. Steps:
    * ``"none"``: the paper is not in SciX;
    * ``"skip"``: the text is not a reference.
 
-   ``show`` prints the review file; ``confirm`` sets ``"ok"`` for all proposals at once
-   (after checking them with ``show --proposals``).
+   ``show`` prints the review file; ``confirm --include-best`` sets ``"ok"`` for all best
+   candidates (proposals) at once, after checking them with ``show --best``. ``confirm``
+   alone only moves the groups with a decision to the section "decided".
 3. ``merge``: the decided groups of other review files (``pylamda bib --search``, a
    user's contribution) are added to the maintainer review file
    ``tools/catalogue_review.json``. A group the file has already keeps its decision; a
@@ -30,8 +31,8 @@ Usage::
 
     conda activate PYLAMDA        # SCIX_API_TOKEN set
     python tools/catalogue.py search --database prodimo data/CO_Lambda.dat -o review.json
-    python tools/catalogue.py show review.json [--open | --proposals]
-    python tools/catalogue.py confirm review.json
+    python tools/catalogue.py show review.json [--open | --best | --unclear]
+    python tools/catalogue.py confirm review.json [--include-best]
     python tools/catalogue.py merge review.json --database prodimo   # into tools/catalogue_review.json
     python tools/catalogue.py build tools/catalogue_review.json
 """
@@ -249,14 +250,16 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("review")
     which = v.add_mutually_exclusive_group()
     which.add_argument("--open", action="store_true", help="only groups without a decision")
-    which.add_argument("--proposals", action="store_true", help="only proposals without a decision")
-    which.add_argument("--best", action="store_true", help='only "best candidate" proposals without a decision')
-    which.add_argument("--no-proposal", action="store_true", help="only groups without a proposal and a decision")
+    which.add_argument("--best", action="store_true", help="only the best candidates (proposals) without a decision")
+    which.add_argument("--unclear", action="store_true", help="only groups without a proposal and a decision")
     which.add_argument("--first-pass", action="store_true", help="only the proposals and skips of a first pass")
-    c = sub.add_parser("confirm", help='set decision "ok" for every proposal without a decision')
+    c = sub.add_parser(
+        "confirm", help='move the groups with a decision to "decided"; --include-best: accept the best candidates'
+    )
     c.add_argument("review")
-    c.add_argument("--include-best", action="store_true", help='also the weaker "best candidate" proposals')
-    c.add_argument("--include-first-pass", action="store_true", help="also the proposals of an assistant's first pass")
+    c.add_argument(
+        "--include-best", action="store_true", help='set decision "ok" for every best candidate without a decision'
+    )
     m = sub.add_parser("merge", help="add the decided groups of review files to the maintainer review file")
     m.add_argument("reviews", nargs="+", metavar="REVIEW")
     m.add_argument("--into", default=str(REVIEW_FILE), help="default: tools/catalogue_review.json")
@@ -268,22 +271,22 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "show":
-        only = next((k for k in ("open", "proposals", "best", "no_proposal", "first_pass") if getattr(args, k)), None)
+        only = next((k for k in ("open", "best", "unclear", "first_pass") if getattr(args, k)), None)
         show(load(Path(args.review)), only)
         return 0
     if args.command == "confirm":
         groups = load(Path(args.review))
-        n = 0
-        for g in groups:
-            weak = g.proposal_reason == BEST_REASON
-            first_pass = g.proposal_reason.startswith(FIRST_PASS)
-            if not g.proposal or g.decision or (weak and not args.include_best):
-                continue
-            if first_pass and not args.include_first_pass:
-                continue
-            g.decision, n = "ok", n + 1
-        save(groups, Path(args.review))
-        print(f"{n} proposals confirmed", file=sys.stderr)
+        best = [g for g in groups if g.proposal and not g.decision]
+        if args.include_best:
+            for g in best:
+                g.decision = "ok"
+        save(groups, Path(args.review))  # the groups with a decision move to "decided"
+        decided = sum(1 for g in groups if g.decision)
+        if args.include_best:
+            print(f"{len(best)} best candidates confirmed; {decided} groups decided", file=sys.stderr)
+        else:
+            print(f"{decided} groups decided; {len(best)} best candidates without a decision "
+                  "(check them with show --best, accept them with --include-best)", file=sys.stderr)  # fmt: skip
         return 0
 
     if args.command == "merge":

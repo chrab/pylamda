@@ -270,7 +270,8 @@ def test_bib_search_command(tmp_path, monkeypatch, capsys):
     captured = capsys.readouterr()
     assert captured.out.count("@") == 1  # only Yang2010 from the catalogue: the search adds nothing
     assert "--search: 1 free-text citations searched" in captured.err
-    assert "-> proposal 1999ApJ...500..100S" in captured.err
+    assert "-> best candidate 1999ApJ...500..100S" in captured.err
+    assert "  1 best candidate, 0 unclear" in captured.err
     assert refsearch.load(review)[0].segment == "Smith 1999"
     monkeypatch.delenv("SCIX_API_TOKEN")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
