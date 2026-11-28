@@ -399,3 +399,24 @@ def test_merge_command(tmp_path, capsys):
     assert "conflict: CO|yang 2010" in capsys.readouterr().err
     assert refsearch.load(into)[0].decision == "2010ApJ...718.1062Y"
     assert cat.REVIEW_FILE.name == "catalogue_review.json" and cat.REVIEW_FILE.parent.name == "tools"
+
+
+def test_review_order(tmp_path):
+    def g(key, proposal=None, reason=""):
+        grp = _merge_group(key, None, proposal)
+        grp.proposal_reason = reason
+        return grp
+
+    groups = [
+        g("CO|none a"),
+        g("CO|first", "2010ApJ...718.1062Y", refsearch.FIRST_PASS + ": guess"),
+        g("CO|best", "2010ApJ...718.1062Y", refsearch.BEST_REASON),
+        g("CO|clear a", "2010ApJ...718.1062Y", "volume and page match"),
+        g("CO|none b"),
+        g("CO|clear b", "2010ApJ...718.1062Y", "named in a hint"),
+    ]
+    order = ["CO|clear a", "CO|clear b", "CO|best", "CO|first", "CO|none a", "CO|none b"]
+    assert [x.key for x in refsearch.review_order(groups)] == order
+    review = tmp_path / "review.json"
+    refsearch.merge_review(groups, review)
+    assert [x.key for x in refsearch.load(review)] == order

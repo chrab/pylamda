@@ -487,6 +487,34 @@ def load(path: Path) -> list[Group]:
     return [Group.from_dict(x) for x in json.loads(path.read_text(encoding="utf-8"))] if path.exists() else []
 
 
+def review_order(groups: list[Group]) -> list[Group]:
+    """The groups in the order of the review file: the easy decisions first.
+
+    Groups with a clear proposal come first, then the weaker "best candidate" proposals,
+    then the proposals of an assistant's first pass, then the groups without a proposal.
+    Within each class, the order stays as it is (stable sort).
+
+    Parameters
+    ----------
+    groups : list of Group
+        The groups of a review file.
+
+    Returns
+    -------
+    list of Group
+        The same groups, sorted.
+    """
+
+    def rank(g: Group) -> int:
+        if not g.proposal:
+            return 3
+        if g.proposal_reason.startswith(FIRST_PASS):
+            return 2
+        return 1 if g.proposal_reason == BEST_REASON else 0
+
+    return sorted(groups, key=rank)
+
+
 def save(groups: list[Group], path: Path) -> None:
     out = []
     for g in groups:
@@ -587,7 +615,7 @@ def merge_review(groups: list[Group], path: Path) -> list[Group]:
     Returns
     -------
     list of Group
-        All groups now in the file.
+        All groups now in the file, in :func:`review_order`.
     """
     old = {g.key: g for g in load(path)}
     for g in groups:
@@ -595,7 +623,7 @@ def merge_review(groups: list[Group], path: Path) -> list[Group]:
         if before is not None:
             g.decision, g.comment = before.decision, before.comment or g.comment
             g.uses += [u for u in before.uses if u.id not in {x.id for x in g.uses}]
-    merged = [*old.values(), *groups]
+    merged = review_order([*old.values(), *groups])
     save(merged, path)
     return merged
 
