@@ -186,12 +186,16 @@ a file comes from EMAA             Faure et al. 2025 (``Faure2025``) and the EMA
                                    10.17178/EMAA (``EMAA``)
 a file names CHIANTI               Dere et al. 1997, the first CHIANTI paper (``Dere1997``),
                                    and the paper of each CHIANTI version named in the file
+a file names CDMS                  the CDMS papers: Müller et al. 2001 (``Muller2001``),
+                                   Müller et al. 2005 (``Muller2005``) and Endres et al. 2016
+                                   (``Endres2016``)
 =================================  ==========================================================
 
 This follows the citation requests on the LAMDA and EMAA web pages (checked
 2026-11-18) and on the `CHIANTI referencing page
 <https://www.chiantidatabase.org/referencing.html>`_ (checked 2026-11-28); the LAMDA
-status review is added as well. LAMDA also asks to give the date when the database was
+status review is added as well. The CDMS papers are added as decided on 2026-11-28 (a
+text or a link that names CDMS, ``cdms.astro.uni-koeln.de``). LAMDA also asks to give the date when the database was
 accessed; EMAA and CHIANTI ask for an acknowledgement sentence. These requests are
 written as comments at the top of the BibTeX file. The databases also ask to cite the
 original papers of each file (CHIANTI: for detailed work on a data set): these are the

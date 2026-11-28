@@ -12,7 +12,7 @@
    (doi.org).
 4. Identifiers that are not resolved (or offline) give a ``@misc`` entry with the
    identifier and a note saying what the reference is for.
-5. The main papers of LAMDA, EMAA and CHIANTI are added from
+5. The main papers of LAMDA, EMAA, CHIANTI and CDMS are added from
    ``pylamda/data/database_refs.bib``.
 
 References given only as free text ("Flower (2001)") are not guessed: they are listed
@@ -52,6 +52,10 @@ EMAA_ACKNOWLEDGEMENT = (
     "(https://dx.doi.org/10.17178/EMAA). EMAA is supported by the Observatoire des Sciences de l'Univers "
     "de Grenoble (OSUG) (https://ror.org/03vte9x46)."
 )
+#: Keys added if a file names CDMS: the CDMS papers (decided 2026-11-28).
+CDMS_KEYS: tuple[str, ...] = ("Muller2001", "Muller2005", "Endres2016")
+#: What CDMS asks for besides the citation of its papers.
+CDMS_REQUEST = "CDMS: cite the CDMS papers and the original papers of the data of each molecule."
 #: Key of the first CHIANTI paper, cited for every CHIANTI version
 #: (https://www.chiantidatabase.org/referencing.html).
 CHIANTI_FIRST = "Dere1997"
@@ -92,6 +96,9 @@ _DATABASE_NOTES = {
     "Faure2025": "EMAA database",
     "EMAA": "EMAA database (dataset DOI)",
     CHIANTI_FIRST: "CHIANTI database (first paper)",
+    "Muller2001": "CDMS database",
+    "Muller2005": "CDMS database",
+    "Endres2016": "CDMS database",
 }
 _ROLE_TEXT = {"dataset": "dataset", "levels": "levels and radiative data", "comments": "named in a comment"}
 _SEARCH_CHUNK = 900  # characters of a SciX query (the limit is 1000)
@@ -219,6 +226,23 @@ def chianti_versions(data: LamdaData) -> list[str] | None:
             if version in CHIANTI_VERSIONS and version not in out:
                 out.append(version)
     return out
+
+
+def is_cdms(data: LamdaData) -> bool:
+    """Whether a data set names CDMS (the Cologne Database for Molecular Spectroscopy).
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    bool
+        True if "CDMS" (or a CDMS link) is in one of its texts.
+    """
+    texts = [data.level_reference, data.source, *(c.reference for c in data.collisions), *_comment_texts(data)]
+    return any(re.search(r"\bCDMS\b|cdms\.astro\.uni-koeln\.de", t or "", re.I) for t in texts)
 
 
 def is_emaa(data: LamdaData) -> bool:
@@ -577,6 +601,8 @@ class BibResult:
         Identifier -> key of every entry (for ``keys`` in the next run).
     emaa : bool
         Whether a file comes from EMAA (the export then holds EMAA's acknowledgement).
+    cdms : bool
+        Whether a file names CDMS.
     chianti : list of str or None
         None if no file names CHIANTI; else the CHIANTI versions named (the export then
         holds CHIANTI's request and acknowledgement).
@@ -589,6 +615,7 @@ class BibResult:
     warnings: list[str] = field(default_factory=list)
     keys: dict[str, str] = field(default_factory=dict)
     emaa: bool = False
+    cdms: bool = False
     chianti: list[str] | None = None
     n_files: int = 0
 
@@ -603,6 +630,8 @@ class BibResult:
             head.append(f"% {LAMDA_REQUEST}")
         if self.emaa:
             head.append(f"% EMAA asks for this acknowledgement: {EMAA_ACKNOWLEDGEMENT}")
+        if self.cdms:
+            head.append(f"% {CDMS_REQUEST}")
         if self.chianti is not None:
             head.append(f"% {CHIANTI_REQUEST}")
             head.append(f"% CHIANTI asks for this acknowledgement: {CHIANTI_ACKNOWLEDGEMENT}")
@@ -666,7 +695,7 @@ def _from_catalogue(
 
 
 def database_entries() -> dict[str, str]:
-    """The shipped BibTeX entries of the LAMDA, EMAA and CHIANTI papers, by key.
+    """The shipped BibTeX entries of the LAMDA, EMAA, CHIANTI and CDMS papers, by key.
 
     Returns
     -------
@@ -702,7 +731,7 @@ def bibtex(
     database_refs : bool, optional
         Add the main papers of LAMDA (always), EMAA (if a file comes from EMAA) and
         CHIANTI (if a file names CHIANTI: the first paper and the paper of each version
-        named). Default: True.
+        named) and CDMS (if a file names CDMS). Default: True.
     keys : dict of str to str or None, optional
         Identifier -> key from an earlier run, to keep keys stable.
     cache : bool, str or os.PathLike, optional
@@ -728,7 +757,7 @@ def bibtex(
         If SciX rejects the token.
     """
     datas = [s if isinstance(s, LamdaData) else read(s) for s in sources]
-    result = BibResult(n_files=len(datas), emaa=any(is_emaa(d) for d in datas))
+    result = BibResult(n_files=len(datas), emaa=any(is_emaa(d) for d in datas), cdms=any(is_cdms(d) for d in datas))
     for d in datas:
         versions = chianti_versions(d)
         if versions is None:
@@ -798,7 +827,7 @@ def bibtex(
     used_keys: set[str] = set()
     if database_refs:
         db = database_entries()
-        wanted = [*LAMDA_KEYS, *(EMAA_KEYS if result.emaa else ())]
+        wanted = [*LAMDA_KEYS, *(EMAA_KEYS if result.emaa else ()), *(CDMS_KEYS if result.cdms else ())]
         if result.chianti is not None:
             for key in (CHIANTI_FIRST, *(CHIANTI_VERSIONS[v] for v in result.chianti)):
                 if key not in wanted:

@@ -12,6 +12,8 @@ from helpers import EMAA_CO, LAMDA, make_lamda
 import pylamda
 from pylamda import bibtex, collect_references, read
 from pylamda.bib import (
+    CDMS_KEYS,
+    CDMS_REQUEST,
     CHIANTI_ACKNOWLEDGEMENT,
     CHIANTI_FIRST,
     CHIANTI_VERSIONS,
@@ -21,6 +23,7 @@ from pylamda.bib import (
     entry_field,
     entry_key,
     identifier_context,
+    is_cdms,
     is_emaa,
     key_from_entry,
     key_from_text,
@@ -52,7 +55,7 @@ CROSSREF = (
 
 def _make(**kw) -> str:
     """A LAMDA file whose level reference has no identifier (no BibTeX entry of its own)."""
-    kw.setdefault("nlev", "3 - ROTATION - Ref: CDMS")
+    kw.setdefault("nlev", "3 - ROTATION - Ref: JPL")
     return make_lamda(**kw)
 
 
@@ -158,7 +161,8 @@ def test_database_entries():
     db = database_entries()
     assert {"Schoier2005", "vanderTak2020", "Faure2025", "EMAA"} <= set(db)
     assert set(CHIANTI_VERSIONS.values()) <= set(db) and CHIANTI_FIRST in db
-    assert len(db) == 4 + len(set(CHIANTI_VERSIONS.values()))
+    assert set(CDMS_KEYS) <= set(db)
+    assert len(db) == 4 + len(set(CHIANTI_VERSIONS.values())) + len(CDMS_KEYS)
     assert entry_field(db["Dufresne2024"], "doi") == "10.3847/1538-4357/ad6765"
     assert entry_field(db["Schoier2005"], "doi") == "10.1051/0004-6361:20041729"
     assert entry_field(db["EMAA"], "doi") == "10.17178/EMAA"
@@ -199,6 +203,27 @@ def test_chianti_database_papers(tmp_path):
     assert [e.key for e in result.entries if e.source == "database"] == ["Schoier2005", "vanderTak2020", "Dere1997"]
     assert "CHIANTI without a version" in result.warnings[0]
     assert all(e.source != "database" for e in bibtex([path], catalogue=False, database_refs=False).entries)
+
+
+def test_cdms_database_papers(tmp_path):
+    path = tmp_path / "x.dat"
+    for nlev, cdms in [
+        ("3 - Ref: CDMS (Oct. 2000)", True),
+        ("3 - Ref: https://cdms.astro.uni-koeln.de/classic/entries/c028503.cat", True),
+        ("3 - Ref: JPL", False),
+    ]:
+        path.write_text(_make(nlev=nlev))
+        assert is_cdms(read(path)) is cdms
+    path.write_text(_make(nlev="3 - Ref: CDMS"))
+    result = bibtex([path], catalogue=False)
+    database = [e.key for e in result.entries if e.source == "database"]
+    assert database == ["Schoier2005", "vanderTak2020", "Muller2001", "Muller2005", "Endres2016"]
+    assert result.cdms and f"% {CDMS_REQUEST}" in result.text()
+    # a file that cites a CDMS paper itself: one entry, with the file's use
+    path.write_text(_make(nlev="3 - Ref: CDMS, doi:10.1016/j.molstruc.2005.01.027"))
+    result = bibtex([path], catalogue=False)
+    muller = [e for e in result.entries if e.key == "Muller2005"]
+    assert len(muller) == 1 and muller[0].note.startswith("CDMS database; X: levels")
 
 
 # ------------------------------------------------------------------- offline
