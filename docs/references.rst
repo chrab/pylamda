@@ -189,13 +189,15 @@ a file names CHIANTI               Dere et al. 1997, the first CHIANTI paper (``
 a file names CDMS                  the CDMS papers: Müller et al. 2001 (``Muller2001``),
                                    Müller et al. 2005 (``Muller2005``) and Endres et al. 2016
                                    (``Endres2016``)
+a file names JPL                   Pickett et al. 1998 (``Pickett1998``), the JPL catalogue
+                                   paper
 =================================  ==========================================================
 
 This follows the citation requests on the LAMDA and EMAA web pages (checked
 2026-11-18) and on the `CHIANTI referencing page
 <https://www.chiantidatabase.org/referencing.html>`_ (checked 2026-11-28); the LAMDA
-status review is added as well. The CDMS papers are added as decided on 2026-11-28 (a
-text or a link that names CDMS, ``cdms.astro.uni-koeln.de``). LAMDA also asks to give the date when the database was
+status review is added as well. The CDMS and JPL papers are added as decided on 2026-11-28
+(a text or a link that names them: ``cdms.astro.uni-koeln.de``, ``spec.jpl.nasa.gov``). LAMDA also asks to give the date when the database was
 accessed; EMAA and CHIANTI ask for an acknowledgement sentence. These requests are
 written as comments at the top of the BibTeX file. The databases also ask to cite the
 original papers of each file (CHIANTI: for detailed work on a data set): these are the

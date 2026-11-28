@@ -17,6 +17,7 @@ from pylamda.bib import (
     CHIANTI_ACKNOWLEDGEMENT,
     CHIANTI_FIRST,
     CHIANTI_VERSIONS,
+    JPL_KEYS,
     BibError,
     chianti_versions,
     database_entries,
@@ -25,6 +26,7 @@ from pylamda.bib import (
     identifier_context,
     is_cdms,
     is_emaa,
+    is_jpl,
     key_from_entry,
     key_from_text,
     scix_token,
@@ -55,7 +57,7 @@ CROSSREF = (
 
 def _make(**kw) -> str:
     """A LAMDA file whose level reference has no identifier (no BibTeX entry of its own)."""
-    kw.setdefault("nlev", "3 - ROTATION - Ref: JPL")
+    kw.setdefault("nlev", "3 - ROTATION - Ref: HITRAN")
     return make_lamda(**kw)
 
 
@@ -162,7 +164,8 @@ def test_database_entries():
     assert {"Schoier2005", "vanderTak2020", "Faure2025", "EMAA"} <= set(db)
     assert set(CHIANTI_VERSIONS.values()) <= set(db) and CHIANTI_FIRST in db
     assert set(CDMS_KEYS) <= set(db)
-    assert len(db) == 4 + len(set(CHIANTI_VERSIONS.values())) + len(CDMS_KEYS)
+    assert set(JPL_KEYS) <= set(db)
+    assert len(db) == 4 + len(set(CHIANTI_VERSIONS.values())) + len(CDMS_KEYS) + len(JPL_KEYS)
     assert entry_field(db["Dufresne2024"], "doi") == "10.3847/1538-4357/ad6765"
     assert entry_field(db["Schoier2005"], "doi") == "10.1051/0004-6361:20041729"
     assert entry_field(db["EMAA"], "doi") == "10.17178/EMAA"
@@ -224,6 +227,21 @@ def test_cdms_database_papers(tmp_path):
     result = bibtex([path], catalogue=False)
     muller = [e for e in result.entries if e.key == "Muller2005"]
     assert len(muller) == 1 and muller[0].note.startswith("CDMS database; X: levels")
+
+
+def test_jpl_database_paper(tmp_path):
+    path = tmp_path / "x.dat"
+    for nlev, jpl in [
+        ("3 - Ref: JPL catalogue (c028001)", True),
+        ("3 - Ref: https://spec.jpl.nasa.gov/ftp/pub/catalog/c028001.cat", True),
+        ("3 - Ref: CDMS", False),
+    ]:
+        path.write_text(_make(nlev=nlev))
+        assert is_jpl(read(path)) is jpl
+    path.write_text(_make(nlev="3 - Ref: JPL"))
+    result = bibtex([path], catalogue=False)
+    assert [e.key for e in result.entries if e.source == "database"] == ["Schoier2005", "vanderTak2020", "Pickett1998"]
+    assert result.jpl and not result.cdms
 
 
 # ------------------------------------------------------------------- offline

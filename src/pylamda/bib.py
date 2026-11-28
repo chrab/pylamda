@@ -12,7 +12,7 @@
    (doi.org).
 4. Identifiers that are not resolved (or offline) give a ``@misc`` entry with the
    identifier and a note saying what the reference is for.
-5. The main papers of LAMDA, EMAA, CHIANTI and CDMS are added from
+5. The main papers of LAMDA, EMAA, CHIANTI, CDMS and JPL are added from
    ``pylamda/data/database_refs.bib``.
 
 References given only as free text ("Flower (2001)") are not guessed: they are listed
@@ -56,6 +56,8 @@ EMAA_ACKNOWLEDGEMENT = (
 CDMS_KEYS: tuple[str, ...] = ("Muller2001", "Muller2005", "Endres2016")
 #: What CDMS asks for besides the citation of its papers.
 CDMS_REQUEST = "CDMS: cite the CDMS papers and the original papers of the data of each molecule."
+#: Keys added if a file names JPL: the JPL catalogue paper (decided 2026-11-28).
+JPL_KEYS: tuple[str, ...] = ("Pickett1998",)
 #: Key of the first CHIANTI paper, cited for every CHIANTI version
 #: (https://www.chiantidatabase.org/referencing.html).
 CHIANTI_FIRST = "Dere1997"
@@ -99,6 +101,7 @@ _DATABASE_NOTES = {
     "Muller2001": "CDMS database",
     "Muller2005": "CDMS database",
     "Endres2016": "CDMS database",
+    "Pickett1998": "JPL database",
 }
 _ROLE_TEXT = {"dataset": "dataset", "levels": "levels and radiative data", "comments": "named in a comment"}
 _SEARCH_CHUNK = 900  # characters of a SciX query (the limit is 1000)
@@ -243,6 +246,23 @@ def is_cdms(data: LamdaData) -> bool:
     """
     texts = [data.level_reference, data.source, *(c.reference for c in data.collisions), *_comment_texts(data)]
     return any(re.search(r"\bCDMS\b|cdms\.astro\.uni-koeln\.de", t or "", re.I) for t in texts)
+
+
+def is_jpl(data: LamdaData) -> bool:
+    """Whether a data set names the JPL catalogue (JPL Molecular Spectroscopy).
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    bool
+        True if "JPL" (or a link to ``spec.jpl.nasa.gov``) is in one of its texts.
+    """
+    texts = [data.level_reference, data.source, *(c.reference for c in data.collisions), *_comment_texts(data)]
+    return any(re.search(r"\bJPL\b|spec\.jpl\.nasa\.gov", t or "", re.I) for t in texts)
 
 
 def is_emaa(data: LamdaData) -> bool:
@@ -603,6 +623,8 @@ class BibResult:
         Whether a file comes from EMAA (the export then holds EMAA's acknowledgement).
     cdms : bool
         Whether a file names CDMS.
+    jpl : bool
+        Whether a file names JPL.
     chianti : list of str or None
         None if no file names CHIANTI; else the CHIANTI versions named (the export then
         holds CHIANTI's request and acknowledgement).
@@ -616,6 +638,7 @@ class BibResult:
     keys: dict[str, str] = field(default_factory=dict)
     emaa: bool = False
     cdms: bool = False
+    jpl: bool = False
     chianti: list[str] | None = None
     n_files: int = 0
 
@@ -695,7 +718,7 @@ def _from_catalogue(
 
 
 def database_entries() -> dict[str, str]:
-    """The shipped BibTeX entries of the LAMDA, EMAA, CHIANTI and CDMS papers, by key.
+    """The shipped BibTeX entries of the database papers (LAMDA, EMAA, CHIANTI, CDMS, JPL), by key.
 
     Returns
     -------
@@ -731,7 +754,7 @@ def bibtex(
     database_refs : bool, optional
         Add the main papers of LAMDA (always), EMAA (if a file comes from EMAA) and
         CHIANTI (if a file names CHIANTI: the first paper and the paper of each version
-        named) and CDMS (if a file names CDMS). Default: True.
+        named), CDMS (if a file names CDMS) and JPL (if a file names JPL). Default: True.
     keys : dict of str to str or None, optional
         Identifier -> key from an earlier run, to keep keys stable.
     cache : bool, str or os.PathLike, optional
@@ -757,7 +780,12 @@ def bibtex(
         If SciX rejects the token.
     """
     datas = [s if isinstance(s, LamdaData) else read(s) for s in sources]
-    result = BibResult(n_files=len(datas), emaa=any(is_emaa(d) for d in datas), cdms=any(is_cdms(d) for d in datas))
+    result = BibResult(
+        n_files=len(datas),
+        emaa=any(is_emaa(d) for d in datas),
+        cdms=any(is_cdms(d) for d in datas),
+        jpl=any(is_jpl(d) for d in datas),
+    )
     for d in datas:
         versions = chianti_versions(d)
         if versions is None:
@@ -827,7 +855,12 @@ def bibtex(
     used_keys: set[str] = set()
     if database_refs:
         db = database_entries()
-        wanted = [*LAMDA_KEYS, *(EMAA_KEYS if result.emaa else ()), *(CDMS_KEYS if result.cdms else ())]
+        wanted = [
+            *LAMDA_KEYS,
+            *(EMAA_KEYS if result.emaa else ()),
+            *(CDMS_KEYS if result.cdms else ()),
+            *(JPL_KEYS if result.jpl else ()),
+        ]
         if result.chianti is not None:
             for key in (CHIANTI_FIRST, *(CHIANTI_VERSIONS[v] for v in result.chianti)):
                 if key not in wanted:
