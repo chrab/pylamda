@@ -1,7 +1,7 @@
 {
  "description": "Reviewed free-text references of LAMDA files (pylamda design document, section 10.1). entries: key -> bibcode, DOI. lookup: one row per place a reference text occurs (text normalised: lower case, punctuation as blanks); key null = reviewed, not in SciX. Built by tools/catalogue.py.",
  "version": 1,
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "entries": {
   "Abrahamsson2007": {
    "bibcode": "2007ApJ...654.1171A",
@@ -56,6 +56,11 @@
   "Chandra2000": {
    "bibcode": "2000A&AS..142..113C",
    "doi": "10.1051/aas:2000142",
+   "reviewed": true
+  },
+  "Cheng1979": {
+   "bibcode": "1979ADNDT..24..111C",
+   "doi": "10.1016/0092-640X(79)90006-8",
    "reviewed": true
   },
   "Dagdigian2018": {
@@ -143,6 +148,11 @@
    "doi": "10.1088/0953-4075/34/13/315",
    "reviewed": true
   },
+  "Foster1994": {
+   "bibcode": "1994ADNDT..58..227F",
+   "doi": "10.1006/adnd.1994.1029",
+   "reviewed": true
+  },
   "FroeseFischer2004": {
    "bibcode": "2004ADNDT..87....1F",
    "doi": "10.1016/j.adt.2004.02.001",
@@ -188,6 +198,11 @@
    "doi": "10.1086/192216",
    "reviewed": true
   },
+  "Griffin2001": {
+   "bibcode": "2001JPhB...34.4401G",
+   "doi": "10.1088/0953-4075/34/22/310",
+   "reviewed": true
+  },
   "Hammami2009": {
    "bibcode": "2009A&A...507.1083H",
    "doi": "10.1051/0004-6361/200912663",
@@ -218,9 +233,19 @@
    "doi": "10.1093/mnras/220.3.571",
    "reviewed": true
   },
+  "Kelleher1999": {
+   "bibcode": "1999PhST...83..158K",
+   "doi": "10.1238/Physica.Topical.083a00158",
+   "reviewed": true
+  },
   "Klos2007": {
    "bibcode": "2007CPL...445...12K",
    "doi": "10.1016/j.cplett.2007.07.035",
+   "reviewed": true
+  },
+  "Kramida2012": {
+   "bibcode": "2012APS..DMP.D1004K",
+   "doi": null,
    "reviewed": true
   },
   "Krems2006": {
@@ -308,6 +333,11 @@
    "doi": "10.1086/174230",
    "reviewed": true
   },
+  "Niedenhoff1995": {
+   "bibcode": "1995JMoSp.174..151N",
+   "doi": "10.1006/jmsp.1995.1277",
+   "reviewed": true
+  },
   "Offer1994": {
    "bibcode": "1994JChPh.100..362O",
    "doi": "10.1063/1.466950",
@@ -358,6 +388,11 @@
    "doi": "10.1086/309251",
    "reviewed": true
   },
+  "Tennyson2001": {
+   "bibcode": "2001JPCRD..30..735T",
+   "doi": "10.1063/1.1364517",
+   "reviewed": true
+  },
   "Turner1992": {
    "bibcode": "1992ApJ...399..114T",
    "doi": "10.1086/171908",
@@ -396,6 +431,11 @@
   "Yan2023": {
    "bibcode": "2023MNRAS.522.1265Y",
    "doi": "10.1093/mnras/stad1050",
+   "reviewed": true
+  },
+  "Yan2024": {
+   "bibcode": "2024ApJ...961...43Y",
+   "doi": "10.3847/1538-4357/ad0e77",
    "reviewed": true
   },
   "Yang2010": {
@@ -745,6 +785,16 @@
    "molecule": "Ar++",
    "file": "ArIII_Chianti_Lamda_plusH.dat",
    "role": "collisions",
+   "partner": "H",
+   "text": "yan & babb 2023",
+   "key": "Yan2024",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
    "partner": "e",
    "text": "chianti 11 0 2 filename ar_3 splups theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
    "key": "Galavis1995",
@@ -768,6 +818,16 @@
    "partner": "e",
    "text": "physics of the ism and igm table 17 1 fit to pelan & berrington 1995 a&as 110 209 valid 1e3 1e7 k values below 1000 k here are an extrapolation of that fit",
    "key": "Pelan1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar+",
+   "file": "ArII_Draine_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "H",
+   "text": "yan & babb 2023",
+   "key": "Yan2024",
    "status": "found"
   },
   {
@@ -1009,6 +1069,16 @@
    "text": "rates based on c2h he rates spielfiedel et al 2012 basecol multiplied by 1 36",
    "key": "Spielfiedel2012",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "C2H",
+   "file": "C2H_H2_e_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "c2h electron born approximation + ios recoupling faure 2014",
+   "key": null,
+   "status": "not in SciX"
   },
   {
    "database": "prodimo",
@@ -1423,6 +1493,16 @@
   {
    "database": "prodimo",
    "molecule": "o-H2O",
+   "file": "H2O_ortho_rot_Daniel2011_Lamda.dat",
+   "role": "collisions",
+   "partner": "p-H2",
+   "text": "from dubernet et al 2009 assuming thermal o p for h2",
+   "key": "Dubernet2009",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "o-H2O",
    "file": "H2O_ortho_rot_Lamda.dat",
    "role": "collisions",
    "partner": "o-H2",
@@ -1458,6 +1538,26 @@
    "partner": "e",
    "text": "from faure & josselin 2008 a&a 492 257",
    "key": "Faure2008",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "o-H2O",
+   "file": "H2O_ortho_rovib_Lamda.dat",
+   "role": "file",
+   "partner": null,
+   "text": "energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087",
+   "key": "Tennyson2001",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "o-H2O",
+   "file": "H2O_ortho_rovib_Lamda_extended.dat",
+   "role": "file",
+   "partner": null,
+   "text": "energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087 extended by p woitke with hitran data see bp tau paper",
+   "key": "Tennyson2001",
    "status": "found"
   },
   {
@@ -1498,6 +1598,26 @@
    "partner": "e",
    "text": "from faure & josselin 2008 a&a 492 257",
    "key": "Faure2008",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "p-H2O",
+   "file": "H2O_para_rovib_Lamda.dat",
+   "role": "file",
+   "partner": null,
+   "text": "energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087",
+   "key": "Tennyson2001",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "p-H2O",
+   "file": "H2O_para_rovib_Lamda_extended.dat",
+   "role": "file",
+   "partner": null,
+   "text": "energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087 extended by p woitke with hitran data see bp tau paper",
+   "key": "Tennyson2001",
    "status": "found"
   },
   {
@@ -1602,6 +1722,16 @@
   },
   {
    "database": "prodimo",
+   "molecule": "HNCO",
+   "file": "HNCO_Lambda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "mean levels from constants of niedenhoff et al 1995",
+   "key": "Niedenhoff1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
    "molecule": "N2D+",
    "file": "N2D+_Lambda.dat",
    "role": "collisions",
@@ -1663,6 +1793,46 @@
   {
    "database": "prodimo",
    "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "energy levels chianti 11 0 2 filename ne_3 elvlc observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0",
+   "key": "Kelleher1999",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "march 1999 nist physical reference data",
+   "key": "Kelleher1999",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "theoretical energy levels bhatia & landi 2005 adndt 89 139",
+   "key": "Landi2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "H",
+   "text": "yan & babb 2023",
+   "key": "Yan2024",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
    "file": "NeIII_Chianti_Lamda_plusH.dat",
    "role": "collisions",
    "partner": "e",
@@ -1688,6 +1858,176 @@
    "partner": "e",
    "text": "effective collision strengths within the ground configuration mclaughlin b m bell k l 2000 j phys b 33 597",
    "key": "McLaughlin2000",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "energy levels chianti 11 0 2 filename ne_3 elvlc observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0",
+   "key": "Kelleher1999",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "march 1999 nist physical reference data",
+   "key": "Kelleher1999",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "theoretical energy levels bhatia & landi 2005 adndt 89 139",
+   "key": "Landi2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 data from from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "key": "Griffin2001",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 data from from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "key": "Griffin2001",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "chianti 11 0 2 observed energies kramida a ralchenko yu reader j and nist asd team 2012 nist atomic spectra database ver 5 0 online available http physics nist gov asd 2013 may 3 national institute of standards and technology gaithersburg md",
+   "key": "Kramida2012",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "theoretical adjusted energies from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "key": "Griffin2001",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "theoretical adjusted energies gf and a values a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "key": "FroeseFischer2004",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "theoretical adjusted energies gf and a values a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "key": "FroeseFischer2004",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "H+",
+   "text": "chianti 11 0 2 rates foster v j keenan f p reid r h g 1994 adndt 58 227",
+   "key": "Foster1994",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "H+",
+   "text": "energies cheng k t kim y k desclaux j p 1979 adndt 24 111",
+   "key": "Cheng1979",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 data from from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "key": "Griffin2001",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 data from from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "key": "Griffin2001",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "chianti 11 0 2 observed energies kramida a ralchenko yu reader j and nist asd team 2012 nist atomic spectra database ver 5 0 online available http physics nist gov asd 2013 may 3 national institute of standards and technology gaithersburg md",
+   "key": "Kramida2012",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "theoretical adjusted energies from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "key": "Griffin2001",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "theoretical adjusted energies gf and a values a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "key": "FroeseFischer2004",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "theoretical adjusted energies gf and a values a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "key": "FroeseFischer2004",
    "status": "found"
   },
   {
@@ -1776,9 +2116,29 @@
    "file": "OHplus_Lambda.dat",
    "role": "collisions",
    "partner": "H2",
+   "text": "from coulomb born + recoupling faure 2012",
+   "key": null,
+   "status": "not in SciX"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "OH+",
+   "file": "OHplus_Lambda.dat",
+   "role": "collisions",
+   "partner": "H2",
    "text": "van der tak et al 2013",
    "key": "vanderTak2013",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "OH+",
+   "file": "OHplus_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "from coulomb born + recoupling faure 2012",
+   "key": null,
+   "status": "not in SciX"
   },
   {
    "database": "prodimo",

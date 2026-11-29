@@ -1,189 +1,6 @@
 {
  "best candidates": [],
- "unclear": [
-  {
-   "key": "C2H|c2h electron born approximation + ios recoupling faure 2014",
-   "molecule": "C2H",
-   "segment": "C2H-electron Born approximation + IOS recoupling (Faure 2014)",
-   "normalised": "c2h electron born approximation + ios recoupling faure 2014",
-   "uses": [
-    {
-     "id": "prodimo/C2H_H2_e_Lambda.dat/collisions/e",
-     "database": "prodimo",
-     "file": "C2H_H2_e_Lambda.dat",
-     "role": "collisions",
-     "partner": "e",
-     "named": null,
-     "text": "C2H-electron Born approximation + IOS recoupling (Faure 2014)"
-    }
-   ],
-   "first_author": "Faure",
-   "authors": [],
-   "year": 2014,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "author:\"^Faure\" year:2014",
-   "candidates": [
-    {
-     "bibcode": "2014JAESc..79..260F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "The South China block-Indochina collision: Where, when, and how?",
-     "authors": "Faure, Michel; Lepvrier, Claude; Nguyen, Vuong Van; Vu, Tich Van et al.",
-     "pub": "Journal of Asian Earth Sciences 79, 260",
-     "doi": "10.1016/j.jseaes.2013.09.022"
-    },
-    {
-     "bibcode": "2014MNRAS.440.2564F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Radial and vertical flows induced by galactic spiral arms: likely contributors to our `wobbly Galaxy'",
-     "authors": "Faure, Carole; Siebert, Arnaud; Famaey, Benoit",
-     "pub": "Monthly Notices of the Royal Astronomical Society 440, 2564",
-     "doi": "10.1093/mnras/stu428"
-    },
-    {
-     "bibcode": "2014A&A...564A..22F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Thermodynamics of the dead-zone inner edge in protoplanetary disks",
-     "authors": "Faure, Julien; Fromang, Sébastien; Latter, Henrik",
-     "pub": "Astronomy and Astrophysics 564, A22",
-     "doi": "10.1051/0004-6361/201321911"
-    },
-    {
-     "bibcode": "2014ApJ...783...72F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Weak Maser Emission of Methyl Formate toward Sagittarius B2(N) in the Green Bank Telescope PRIMOS Survey",
-     "authors": "Faure, A.; Remijan, A. J.; Szalewicz, K.; Wiesenfeld, L.",
-     "pub": "The Astrophysical Journal 783, 72",
-     "doi": "10.1088/0004-637X/783/2/72"
-    },
-    {
-     "bibcode": "2014IJEaS.103.1533F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Variscan orogeny in Corsica: new structural and geochronological insights, and its place in the Variscan geodynamic fram",
-     "authors": "Faure, Michel; Rossi, Philippe; Gaché, Julien; Melleton, Jérémie et al.",
-     "pub": "International Journal of Earth Sciences 103, 1533",
-     "doi": "10.1007/s00531-014-1031-8"
-    }
-   ],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": null,
-   "comment": "first pass (Claude): Faure 2014 for C2H + e not found in SciX (probably unpublished); decide none or a bibcode"
-  },
-  {
-   "key": "HNCO|collision rates from s green adiabatically corrected sudden",
-   "molecule": "HNCO",
-   "segment": "collision rates from S. Green, ADIABATICALLY-CORRECTED-SUDDEN",
-   "normalised": "collision rates from s green adiabatically corrected sudden",
-   "uses": [
-    {
-     "id": "prodimo/HNCO_Lambda.dat/collisions/H2",
-     "database": "prodimo",
-     "file": "HNCO_Lambda.dat",
-     "role": "collisions",
-     "partner": "H2",
-     "named": "He",
-     "text": "collision rates from S. Green, ADIABATICALLY-CORRECTED-SUDDEN"
-    }
-   ],
-   "first_author": "Green",
-   "authors": [],
-   "year": null,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "",
-   "candidates": [],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": null,
-   "comment": "first pass (Claude): S. Green's HNCO rates not found in SciX (probably unpublished); decide none or a bibcode"
-  },
-  {
-   "key": "OH+|from coulomb born + recoupling faure 2012",
-   "molecule": "OH+",
-   "segment": "from Coulomb-Born + recoupling (Faure 2012",
-   "normalised": "from coulomb born + recoupling faure 2012",
-   "uses": [
-    {
-     "id": "prodimo/OHplus_Lambda.dat/collisions/H2#1",
-     "database": "prodimo",
-     "file": "OHplus_Lambda.dat",
-     "role": "collisions",
-     "partner": "H2",
-     "named": "e",
-     "text": "from Coulomb-Born + recoupling (Faure 2012; Van der Tak et al 2013)"
-    }
-   ],
-   "first_author": "Faure",
-   "authors": [],
-   "year": 2012,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "author:\"^Faure\" year:2012",
-   "candidates": [
-    {
-     "bibcode": "2012PNAS..109.8328F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Mutation at the circadian clock gene EARLY MATURITY 8 adapts domesticated barley (Hordeum vulgare) to short growing seas",
-     "authors": "Faure, Sebastien; Turner, Adrian S.; Gruszka, Damian; Christodoulou, Vangelis et al.",
-     "pub": "Proceedings of the National Academy of Science 109, 8328",
-     "doi": "10.1073/pnas.1120496109"
-    },
-    {
-     "bibcode": "2012TeNov..24..456F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Is the Jurassic (Yanshanian) intraplate tectonics of North China due to westward indentation of the North China block?",
-     "authors": "Faure, Michel; Lin, Wei; Chen, Yan",
-     "pub": "Terra Nova 24, 456",
-     "doi": "10.1111/ter.12002"
-    },
-    {
-     "bibcode": "2012MNRAS.425..740F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "The impact of collisional rate coefficients on molecular hyperfine selective excitation",
-     "authors": "Faure, A.; Lique, F.",
-     "pub": "Monthly Notices of the Royal Astronomical Society 425, 740",
-     "doi": "10.1111/j.1365-2966.2012.21601.x"
-    },
-    {
-     "bibcode": "2012RScI...83d3109F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Full characterization and optimization of a femtosecond ultraviolet laser source for time and angle-resolved photoemissi",
-     "authors": "Faure, J.; Mauchain, J.; Papalazarou, E.; Yan, W. et al.",
-     "pub": "Review of Scientific Instruments 83, 043109-043109-7",
-     "doi": "10.1063/1.3700190"
-    },
-    {
-     "bibcode": "2012MNRAS.420..699F",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Rotational excitation of mono- and doubly-deuterated water by hydrogen molecules",
-     "authors": "Faure, A.; Wiesenfeld, L.; Scribano, Y.; Ceccarelli, C.",
-     "pub": "Monthly Notices of the Royal Astronomical Society 420, 699",
-     "doi": "10.1111/j.1365-2966.2011.20081.x"
-    }
-   ],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": null,
-   "comment": "first pass (Claude): Faure 2012 for OH+ + e not found in SciX (probably computed for Van der Tak et al. 2013, unpublished); decide none or 2013A&A...560A..95V"
-  }
- ],
+ "unclear": [],
  "decided": [
   {
    "key": "A-CH3OH|from rabli & flower 2010",
@@ -4755,6 +4572,468 @@
    "comment": ""
   },
   {
+   "key": "o-H2O|energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087",
+   "molecule": "o-H2O",
+   "segment": "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087)",
+   "normalised": "energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087",
+   "uses": [
+    {
+     "id": "prodimo/H2O_ortho_rovib_Lamda.dat/file",
+     "database": "prodimo",
+     "file": "H2O_ortho_rovib_Lamda.dat",
+     "role": "file",
+     "partner": null,
+     "named": null,
+     "text": "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087)"
+    }
+   ],
+   "first_author": "Tennyson",
+   "authors": [],
+   "year": 2001,
+   "bibstem": "JPCRD",
+   "volume": "30",
+   "page": "735",
+   "hints": [],
+   "query": "author:\"^Tennyson\" year:2001",
+   "candidates": [
+    {
+     "bibcode": "2001JPCRD..30..735T",
+     "score": 0.95,
+     "why": "volume, page, journal, first author, refereed, journal article",
+     "title": "Experimental Energy Levels of the Water Molecule",
+     "authors": "Tennyson, Jonathan; Zobov, Nikolai F.; Williamson, Ross; Polyansky, Oleg L. et al.",
+     "pub": "Journal of Physical and Chemical Reference Data 30, 735",
+     "doi": "10.1063/1.1364517"
+    },
+    {
+     "bibcode": "2001SMaS...10..560T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Structural health monitoring of innovative bridges in Canada with fiber optic sensors",
+     "authors": "Tennyson, R. C.; Mufti, A. A.; Rizkalla, S.; Tadros, G. et al.",
+     "pub": "Smart Material Structures 10, 560",
+     "doi": "10.1088/0964-1726/10/3/320"
+    },
+    {
+     "bibcode": "2001AcSpA..57..661T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Spectroscopy of H3+ and its impact on astrophysics",
+     "authors": "Tennyson, Jonathan; Miller, Steven",
+     "pub": "Spectrochimica Acta Part A: Molecular Spectroscopy 57, 661",
+     "doi": "10.1016/S1386-1425(00)00435-2"
+    },
+    {
+     "bibcode": "2001SPIE.4337..203T",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Fiber optic sensing for civil infrastructure",
+     "authors": "Tennyson, Rod C.; Mufti, Aftab A.; Neale, Kenneth",
+     "pub": "Health Monitoring and Management of Civil Infrastructure Systems 4337, 203",
+     "doi": "10.1117/12.435594"
+    },
+    {
+     "bibcode": "2001MsT.........19T",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Studies in asymmetric β-lactone synthesis: extensions of the chiral nucleophile catalyzed aldol-lactonization (NCAL) rea",
+     "authors": "Tennyson, Reginald L.",
+     "pub": "Masters Thesis , 19",
+     "doi": null
+    }
+   ],
+   "proposal": "2001JPCRD..30..735T",
+   "proposal_reason": "volume and page match",
+   "decision": "2001JPCRD..30..735T",
+   "comment": ""
+  },
+  {
+   "key": "o-H2O|energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087 extended by p woitke with hitran data see bp tau paper",
+   "molecule": "o-H2O",
+   "segment": "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087) extended by P.Woitke with HITRAN data, see BP Tau paper",
+   "normalised": "energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087 extended by p woitke with hitran data see bp tau paper",
+   "uses": [
+    {
+     "id": "prodimo/H2O_ortho_rovib_Lamda_extended.dat/file",
+     "database": "prodimo",
+     "file": "H2O_ortho_rovib_Lamda_extended.dat",
+     "role": "file",
+     "partner": null,
+     "named": null,
+     "text": "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087) extended by P.Woitke with HITRAN data, see BP Tau paper"
+    }
+   ],
+   "first_author": "Tennyson",
+   "authors": [],
+   "year": 2001,
+   "bibstem": "JPCRD",
+   "volume": "30",
+   "page": "735",
+   "hints": [],
+   "query": "author:\"^Tennyson\" year:2001",
+   "candidates": [
+    {
+     "bibcode": "2001JPCRD..30..735T",
+     "score": 0.95,
+     "why": "volume, page, journal, first author, refereed, journal article",
+     "title": "Experimental Energy Levels of the Water Molecule",
+     "authors": "Tennyson, Jonathan; Zobov, Nikolai F.; Williamson, Ross; Polyansky, Oleg L. et al.",
+     "pub": "Journal of Physical and Chemical Reference Data 30, 735",
+     "doi": "10.1063/1.1364517"
+    },
+    {
+     "bibcode": "2001SMaS...10..560T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Structural health monitoring of innovative bridges in Canada with fiber optic sensors",
+     "authors": "Tennyson, R. C.; Mufti, A. A.; Rizkalla, S.; Tadros, G. et al.",
+     "pub": "Smart Material Structures 10, 560",
+     "doi": "10.1088/0964-1726/10/3/320"
+    },
+    {
+     "bibcode": "2001AcSpA..57..661T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Spectroscopy of H3+ and its impact on astrophysics",
+     "authors": "Tennyson, Jonathan; Miller, Steven",
+     "pub": "Spectrochimica Acta Part A: Molecular Spectroscopy 57, 661",
+     "doi": "10.1016/S1386-1425(00)00435-2"
+    },
+    {
+     "bibcode": "2001SPIE.4337..203T",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Fiber optic sensing for civil infrastructure",
+     "authors": "Tennyson, Rod C.; Mufti, Aftab A.; Neale, Kenneth",
+     "pub": "Health Monitoring and Management of Civil Infrastructure Systems 4337, 203",
+     "doi": "10.1117/12.435594"
+    },
+    {
+     "bibcode": "2001MsT.........19T",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Studies in asymmetric β-lactone synthesis: extensions of the chiral nucleophile catalyzed aldol-lactonization (NCAL) rea",
+     "authors": "Tennyson, Reginald L.",
+     "pub": "Masters Thesis , 19",
+     "doi": null
+    }
+   ],
+   "proposal": "2001JPCRD..30..735T",
+   "proposal_reason": "volume and page match",
+   "decision": "2001JPCRD..30..735T",
+   "comment": ""
+  },
+  {
+   "key": "p-H2O|energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087",
+   "molecule": "p-H2O",
+   "segment": "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087)",
+   "normalised": "energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087",
+   "uses": [
+    {
+     "id": "prodimo/H2O_para_rovib_Lamda.dat/file",
+     "database": "prodimo",
+     "file": "H2O_para_rovib_Lamda.dat",
+     "role": "file",
+     "partner": null,
+     "named": null,
+     "text": "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087)"
+    }
+   ],
+   "first_author": "Tennyson",
+   "authors": [],
+   "year": 2001,
+   "bibstem": "JPCRD",
+   "volume": "30",
+   "page": "735",
+   "hints": [],
+   "query": "author:\"^Tennyson\" year:2001",
+   "candidates": [
+    {
+     "bibcode": "2001JPCRD..30..735T",
+     "score": 0.95,
+     "why": "volume, page, journal, first author, refereed, journal article",
+     "title": "Experimental Energy Levels of the Water Molecule",
+     "authors": "Tennyson, Jonathan; Zobov, Nikolai F.; Williamson, Ross; Polyansky, Oleg L. et al.",
+     "pub": "Journal of Physical and Chemical Reference Data 30, 735",
+     "doi": "10.1063/1.1364517"
+    },
+    {
+     "bibcode": "2001SMaS...10..560T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Structural health monitoring of innovative bridges in Canada with fiber optic sensors",
+     "authors": "Tennyson, R. C.; Mufti, A. A.; Rizkalla, S.; Tadros, G. et al.",
+     "pub": "Smart Material Structures 10, 560",
+     "doi": "10.1088/0964-1726/10/3/320"
+    },
+    {
+     "bibcode": "2001AcSpA..57..661T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Spectroscopy of H3+ and its impact on astrophysics",
+     "authors": "Tennyson, Jonathan; Miller, Steven",
+     "pub": "Spectrochimica Acta Part A: Molecular Spectroscopy 57, 661",
+     "doi": "10.1016/S1386-1425(00)00435-2"
+    },
+    {
+     "bibcode": "2001SPIE.4337..203T",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Fiber optic sensing for civil infrastructure",
+     "authors": "Tennyson, Rod C.; Mufti, Aftab A.; Neale, Kenneth",
+     "pub": "Health Monitoring and Management of Civil Infrastructure Systems 4337, 203",
+     "doi": "10.1117/12.435594"
+    },
+    {
+     "bibcode": "2001MsT.........19T",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Studies in asymmetric β-lactone synthesis: extensions of the chiral nucleophile catalyzed aldol-lactonization (NCAL) rea",
+     "authors": "Tennyson, Reginald L.",
+     "pub": "Masters Thesis , 19",
+     "doi": null
+    }
+   ],
+   "proposal": "2001JPCRD..30..735T",
+   "proposal_reason": "volume and page match",
+   "decision": "2001JPCRD..30..735T",
+   "comment": ""
+  },
+  {
+   "key": "p-H2O|energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087 extended by p woitke with hitran data see bp tau paper",
+   "molecule": "p-H2O",
+   "segment": "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087) extended by P.Woitke with HITRAN data, see BP Tau paper",
+   "normalised": "energy levels from tennyson et al 2001 j phys chem ref data 30 735 radiative rates from the bt2 line list barber et al 2006 mnras 368 1087 extended by p woitke with hitran data see bp tau paper",
+   "uses": [
+    {
+     "id": "prodimo/H2O_para_rovib_Lamda_extended.dat/file",
+     "database": "prodimo",
+     "file": "H2O_para_rovib_Lamda_extended.dat",
+     "role": "file",
+     "partner": null,
+     "named": null,
+     "text": "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087) extended by P.Woitke with HITRAN data, see BP Tau paper"
+    }
+   ],
+   "first_author": "Tennyson",
+   "authors": [],
+   "year": 2001,
+   "bibstem": "JPCRD",
+   "volume": "30",
+   "page": "735",
+   "hints": [],
+   "query": "author:\"^Tennyson\" year:2001",
+   "candidates": [
+    {
+     "bibcode": "2001JPCRD..30..735T",
+     "score": 0.95,
+     "why": "volume, page, journal, first author, refereed, journal article",
+     "title": "Experimental Energy Levels of the Water Molecule",
+     "authors": "Tennyson, Jonathan; Zobov, Nikolai F.; Williamson, Ross; Polyansky, Oleg L. et al.",
+     "pub": "Journal of Physical and Chemical Reference Data 30, 735",
+     "doi": "10.1063/1.1364517"
+    },
+    {
+     "bibcode": "2001SMaS...10..560T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Structural health monitoring of innovative bridges in Canada with fiber optic sensors",
+     "authors": "Tennyson, R. C.; Mufti, A. A.; Rizkalla, S.; Tadros, G. et al.",
+     "pub": "Smart Material Structures 10, 560",
+     "doi": "10.1088/0964-1726/10/3/320"
+    },
+    {
+     "bibcode": "2001AcSpA..57..661T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Spectroscopy of H3+ and its impact on astrophysics",
+     "authors": "Tennyson, Jonathan; Miller, Steven",
+     "pub": "Spectrochimica Acta Part A: Molecular Spectroscopy 57, 661",
+     "doi": "10.1016/S1386-1425(00)00435-2"
+    },
+    {
+     "bibcode": "2001SPIE.4337..203T",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Fiber optic sensing for civil infrastructure",
+     "authors": "Tennyson, Rod C.; Mufti, Aftab A.; Neale, Kenneth",
+     "pub": "Health Monitoring and Management of Civil Infrastructure Systems 4337, 203",
+     "doi": "10.1117/12.435594"
+    },
+    {
+     "bibcode": "2001MsT.........19T",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Studies in asymmetric β-lactone synthesis: extensions of the chiral nucleophile catalyzed aldol-lactonization (NCAL) rea",
+     "authors": "Tennyson, Reginald L.",
+     "pub": "Masters Thesis , 19",
+     "doi": null
+    }
+   ],
+   "proposal": "2001JPCRD..30..735T",
+   "proposal_reason": "volume and page match",
+   "decision": "2001JPCRD..30..735T",
+   "comment": ""
+  },
+  {
+   "key": "Ne+|chianti 11 0 2 rates foster v j keenan f p reid r h g 1994 adndt 58 227",
+   "molecule": "Ne+",
+   "segment": "CHIANTI 11.0.2: rates: Foster V.J., Keenan F.P., Reid R.H.G., 1994, ADNDT 58, 227",
+   "normalised": "chianti 11 0 2 rates foster v j keenan f p reid r h g 1994 adndt 58 227",
+   "uses": [
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/collisions/H+#1",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "H+",
+     "named": null,
+     "text": "CHIANTI 11.0.2: rates: Foster V.J., Keenan F.P., Reid R.H.G., 1994, ADNDT 58, 227; energies: Cheng K.T., Kim Y.-K., Desclaux J.P., 1979, ADNDT 24, 111; comment: Fit valid for temperatures 5.5e3 to 2e5.; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young   16-May-2001"
+    }
+   ],
+   "first_author": "Foster",
+   "authors": [
+    "Keenan",
+    "Reid"
+   ],
+   "year": 1994,
+   "bibstem": "ADNDT",
+   "volume": "58",
+   "page": "227",
+   "hints": [],
+   "query": "author:\"^Foster\" year:1994",
+   "candidates": [
+    {
+     "bibcode": "1994ADNDT..58..227F",
+     "score": 1.15,
+     "why": "volume, page, journal, first author, co-authors Keenan, Reid, refereed, journal article",
+     "title": "Cross Sections and Excitation Rate Coefficients for the 2s<SUP>2</SUP>2p<SUP>5</SUP><SUP>2</SUP>P<SUB>3/2</SUB>-2s<SUP>2",
+     "authors": "Foster, V. J.; Keenan, F. P.; Reid, R. H. G.",
+     "pub": "Atomic Data and Nuclear Data Tables 58, 227",
+     "doi": "10.1006/adnd.1994.1029"
+    },
+    {
+     "bibcode": "1994PhRvA..49.3092F",
+     "score": 0.45,
+     "why": "first author, co-authors Keenan, Reid, refereed, journal article",
+     "title": "Heavy-particle excitation of fluorinelike Fe xviii",
+     "authors": "Foster, V. J.; Keenan, F. P.; Reid, R. H. G.",
+     "pub": "Physical Review A 49, 3092",
+     "doi": "10.1103/PhysRevA.49.3092"
+    },
+    {
+     "bibcode": "1994NIMPA.338..254F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "The design and construction of the ZEUS central tracking detector",
+     "authors": "Foster, B.; Malos, J.; Saxon, D. H.; Clark, D. E. et al.",
+     "pub": "Nuclear Instruments and Methods in Physics Research A 338, 254",
+     "doi": "10.1016/0168-9002(94)91313-7"
+    },
+    {
+     "bibcode": "1994Natur.372..525F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Campomelic dysplasia and autosomal sex reversal caused by mutations in an SRY-related gene",
+     "authors": "Foster, Jamie W.; Dominguez-Steglich, Marina A.; Guioli, Silvana; Kwok, Cheni et al.",
+     "pub": "Nature 372, 525",
+     "doi": "10.1038/372525a0"
+    },
+    {
+     "bibcode": "1994JGR....9911429F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Coordinated stable auroral red arc observations: Relationship to plasma convection",
+     "authors": "Foster, J. C.; Buonsanto, M. J.; Mendillo, M.; Nottingham, D. et al.",
+     "pub": "Journal of Geophysical Research 99, 11429",
+     "doi": "10.1029/93JA03140"
+    }
+   ],
+   "proposal": "1994ADNDT..58..227F",
+   "proposal_reason": "volume and page match",
+   "decision": "1994ADNDT..58..227F",
+   "comment": ""
+  },
+  {
+   "key": "Ne+|energies cheng k t kim y k desclaux j p 1979 adndt 24 111",
+   "molecule": "Ne+",
+   "segment": "energies: Cheng K.T., Kim Y.-K., Desclaux J.P., 1979, ADNDT 24, 111",
+   "normalised": "energies cheng k t kim y k desclaux j p 1979 adndt 24 111",
+   "uses": [
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/collisions/H+#2",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "H+",
+     "named": null,
+     "text": "CHIANTI 11.0.2: rates: Foster V.J., Keenan F.P., Reid R.H.G., 1994, ADNDT 58, 227; energies: Cheng K.T., Kim Y.-K., Desclaux J.P., 1979, ADNDT 24, 111; comment: Fit valid for temperatures 5.5e3 to 2e5.; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young   16-May-2001"
+    }
+   ],
+   "first_author": "Cheng",
+   "authors": [
+    "Kim",
+    "Desclaux"
+   ],
+   "year": 1979,
+   "bibstem": "ADNDT",
+   "volume": "24",
+   "page": "111",
+   "hints": [],
+   "query": "author:\"^Cheng\" year:1979",
+   "candidates": [
+    {
+     "bibcode": "1979ADNDT..24..111C",
+     "score": 1.15,
+     "why": "volume, page, journal, first author, co-authors Kim, Desclaux, refereed, journal article",
+     "title": "Electric Dipole, Quadrupole, and Magnetic Dipole Transition Probabilities of Ions Isoelectronic to the First-Row Atoms, ",
+     "authors": "Cheng, K. T.; Kim, Y. K.; Desclaux, J. P.",
+     "pub": "Atomic Data and Nuclear Data Tables 24, 111",
+     "doi": "10.1016/0092-640X(79)90006-8"
+    },
+    {
+     "bibcode": "1979ITAC...24..641C",
+     "score": 0.55,
+     "why": "volume, first author, refereed, journal article",
+     "title": "A direct way to stabilize continuous-time and discrete-time linear time-varying systems",
+     "authors": "Cheng, V.",
+     "pub": "IEEE Transactions on Automatic Control 24, 641",
+     "doi": "10.1109/TAC.1979.1102101"
+    },
+    {
+     "bibcode": "1979JOSA...69..125C",
+     "score": 0.35,
+     "why": "first author, co-authors Kim, refereed, journal article",
+     "title": "Excitation energies and oscillator strengths in the silver isoelectronic sequence",
+     "authors": "Cheng, Kwok-tsang; Kim, Yong-Ki",
+     "pub": "Journal of the Optical Society of America (1917-1983) 69, 125",
+     "doi": "10.1364/JOSA.69.000125"
+    },
+    {
+     "bibcode": "1979JAP....50.2962C",
+     "score": 0.35,
+     "why": "first author, co-authors Kim, refereed, journal article",
+     "title": "Positron lifetimes in GaAs",
+     "authors": "Cheng, L. J.; Karins, J. P.; Corbett, J. W.; Kimerling, L. C.",
+     "pub": "Journal of Applied Physics 50, 2962",
+     "doi": "10.1063/1.326174"
+    },
+    {
+     "bibcode": "1979ApJ...229..348C",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "A theory of subpulse polarization patterns from radio pulsars.",
+     "authors": "Cheng, A. F.; Ruderman, M. A.",
+     "pub": "The Astrophysical Journal 229, 348",
+     "doi": "10.1086/156959"
+    }
+   ],
+   "proposal": "1979ADNDT..24..111C",
+   "proposal_reason": "volume and page match",
+   "decision": "1979ADNDT..24..111C",
+   "comment": ""
+  },
+  {
    "key": "13CO|from flower 2001",
    "molecule": "13CO",
    "segment": "from Flower (2001)",
@@ -7052,6 +7331,365 @@
    "proposal_reason": "best candidate: species in the title, clear lead (check it)",
    "decision": "2013MNRAS.432.2573W",
    "comment": ""
+  },
+  {
+   "key": "Ar+|yan & babb 2023",
+   "molecule": "Ar+",
+   "segment": "Yan & Babb (2023)",
+   "normalised": "yan & babb 2023",
+   "uses": [
+    {
+     "id": "prodimo/ArII_Draine_Lamda_plusH.dat/collisions/H",
+     "database": "prodimo",
+     "file": "ArII_Draine_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "H",
+     "named": null,
+     "text": "Yan & Babb (2023)"
+    }
+   ],
+   "first_author": "Yan",
+   "authors": [
+    "Babb"
+   ],
+   "year": 2023,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Yan\" year:2023",
+   "candidates": [
+    {
+     "bibcode": "2024ApJ...961...43Y",
+     "score": 0.55,
+     "why": "first author, co-authors Babb, Ar+ in title, partner in title, refereed, journal article, year + 1",
+     "title": "Fine-structure Transitions of Ne<SUP>+</SUP>, Ar<SUP>+</SUP>, Ne<SUP>2+</SUP>, and Ar<SUP>2+</SUP> Induced by Collisions",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "The Astrophysical Journal 961, 43",
+     "doi": "10.3847/1538-4357/ad0e77"
+    },
+    {
+     "bibcode": "2023MNRAS.522.1265Y",
+     "score": 0.4,
+     "why": "first author, co-authors Babb, partner in title, refereed, journal article",
+     "title": "Fine-structure transitions of Si and S induced by collisions with atomic hydrogen",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 522, 1265",
+     "doi": "10.1093/mnras/stad1050"
+    },
+    {
+     "bibcode": "2023MNRAS.518.6004Y",
+     "score": 0.4,
+     "why": "first author, co-authors Babb, partner in title, refereed, journal article",
+     "title": "Fine-structure transitions of the carbon isoelectronic sequence C, N<SUP>+</SUP>, and O<SUP>2 +</SUP> induced by collisi",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 518, 6004",
+     "doi": "10.1093/mnras/stac3471"
+    },
+    {
+     "bibcode": "2024APS..DMPK00018Y",
+     "score": 0.4,
+     "why": "first author, co-authors Babb, Ar+ in title, partner in title, year + 1",
+     "title": "Fine-structure transitions of Ne<SUP>+</SUP>, Ar<SUP>+</SUP>, Ne2<SUP>+</SUP>, and Ar2<SUP>+</SUP> induced by collisions",
+     "authors": "Yan, Peigen; Babb, James",
+     "pub": "APS Division of Atomic, Molecular and Optical Physics Meeting Abstracts 2024, K00.018",
+     "doi": null
+    },
+    {
+     "bibcode": "2023BuEnv.23610299Y",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Emission rate of carbon dioxide by older adults while sleeping",
+     "authors": "Yan, Yan; Lan, Li; Kang, Mengyuan; Zhang, Haodong et al.",
+     "pub": "Building and Environment 236, 110299",
+     "doi": "10.1016/j.buildenv.2023.110299"
+    }
+   ],
+   "proposal": "2024ApJ...961...43Y",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2024ApJ...961...43Y",
+   "comment": ""
+  },
+  {
+   "key": "Ne+|theoretical adjusted energies from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "molecule": "Ne+",
+   "segment": "Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34",
+   "normalised": "theoretical adjusted energies from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "uses": [
+    {
+     "id": "prodimo/NeII_Chianti_Lamda.dat/levels#2",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.; Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23; Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value; were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  August 2015"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/levels#2",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.; Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23; Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value; were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  August 2015"
+    }
+   ],
+   "first_author": "Griffin",
+   "authors": [
+    "Mitnik",
+    "Badnell"
+   ],
+   "year": 2001,
+   "bibstem": "JPhB",
+   "volume": "3",
+   "page": "4",
+   "hints": [],
+   "query": "author:\"^Griffin\" year:2001",
+   "candidates": [
+    {
+     "bibcode": "2001JPhB...34.4401G",
+     "score": 0.75,
+     "why": "journal, first author, co-authors Mitnik, Badnell, Ne+ in title, refereed, journal article",
+     "title": "Electron-impact excitation of Ne<SUP>+</SUP>",
+     "authors": "Griffin, D. C.; Mitnik, D. M.; Badnell, N. R.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 4401",
+     "doi": "10.1088/0953-4075/34/22/310"
+    },
+    {
+     "bibcode": "2001APS..DMP.M5014G",
+     "score": 0.5,
+     "why": "first author, co-authors Mitnik, Badnell, Ne+ in title",
+     "title": "Electron-Impact Excitation of Ne II",
+     "authors": "Griffin, Donald; Badnell, Nigel; Mitnik, Dario",
+     "pub": "APS Division of Atomic, Molecular and Optical Physics Meeting Abstracts 46, M5.014",
+     "doi": null
+    },
+    {
+     "bibcode": "2001JPhB...34.5071B",
+     "score": 0.45,
+     "why": "journal, co-authors Mitnik, Badnell, refereed, journal article",
+     "title": "Electron-impact excitation of Fe<SUP>21+</SUP>, including n = 4 levels",
+     "authors": "Badnell, N. R.; Griffin, D. C.; Mitnik, D. M.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 5071",
+     "doi": "10.1088/0953-4075/34/24/309"
+    },
+    {
+     "bibcode": "2001JPhB...34.4455M",
+     "score": 0.45,
+     "why": "journal, co-authors Mitnik, Badnell, refereed, journal article",
+     "title": "Electron-impact excitation of Ne<SUP>5+</SUP>",
+     "authors": "Mitnik, D. M.; Griffin, D. C.; Badnell, N. R.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 4455",
+     "doi": "10.1088/0953-4075/34/22/314"
+    },
+    {
+     "bibcode": "2001PhRvA..64c2718G",
+     "score": 0.35,
+     "why": "first author, co-authors Mitnik, refereed, journal article",
+     "title": "Electron-impact excitation of lithium",
+     "authors": "Griffin, D. C.; Mitnik, D. M.; Colgan, J.; Pindzola, M. S.",
+     "pub": "Physical Review A 64, 032718",
+     "doi": "10.1103/PhysRevA.64.032718"
+    }
+   ],
+   "proposal": "2001JPhB...34.4401G",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2001JPhB...34.4401G",
+   "comment": ""
+  },
+  {
+   "key": "Ne+|chianti 11 0 2 data from from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "molecule": "Ne+",
+   "segment": "CHIANTI 11.0.2: Data from from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34",
+   "normalised": "chianti 11 0 2 data from from d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "uses": [
+    {
+     "id": "prodimo/NeII_Chianti_Lamda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: Data from from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; The maximum energy in this calculation was 6 Ry which is; high enough to generate accurate effective collision strengths up to the; maximum temperature of 4x10^5 K.; However, the  collision strengths have been extrapolated to high energies.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/collisions/e",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: Data from from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; The maximum energy in this calculation was 6 Ry which is; high enough to generate accurate effective collision strengths up to the; maximum temperature of 4x10^5 K.; However, the  collision strengths have been extrapolated to high energies.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda.dat/collisions/e#1",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: Data from from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; The maximum energy in this calculation was 6 Ry which is; high enough to generate accurate effective collision strengths up to the; maximum temperature of 4x10^5 K.; However, the  collision strengths have been extrapolated to high energies.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/collisions/e#1",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: Data from from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; The maximum energy in this calculation was 6 Ry which is; high enough to generate accurate effective collision strengths up to the; maximum temperature of 4x10^5 K.; However, the  collision strengths have been extrapolated to high energies.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23"
+    }
+   ],
+   "first_author": "Griffin",
+   "authors": [
+    "Mitnik",
+    "Badnell"
+   ],
+   "year": 2001,
+   "bibstem": "JPhB",
+   "volume": "3",
+   "page": "4",
+   "hints": [],
+   "query": "author:\"^Griffin\" year:2001",
+   "candidates": [
+    {
+     "bibcode": "2001JPhB...34.4401G",
+     "score": 0.8,
+     "why": "journal, first author, co-authors Mitnik, Badnell, Ne+ in title, partner in title, refereed, journal article",
+     "title": "Electron-impact excitation of Ne<SUP>+</SUP>",
+     "authors": "Griffin, D. C.; Mitnik, D. M.; Badnell, N. R.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 4401",
+     "doi": "10.1088/0953-4075/34/22/310"
+    },
+    {
+     "bibcode": "2001APS..DMP.M5014G",
+     "score": 0.55,
+     "why": "first author, co-authors Mitnik, Badnell, Ne+ in title, partner in title",
+     "title": "Electron-Impact Excitation of Ne II",
+     "authors": "Griffin, Donald; Badnell, Nigel; Mitnik, Dario",
+     "pub": "APS Division of Atomic, Molecular and Optical Physics Meeting Abstracts 46, M5.014",
+     "doi": null
+    },
+    {
+     "bibcode": "2001JPhB...34.5071B",
+     "score": 0.5,
+     "why": "journal, co-authors Mitnik, Badnell, partner in title, refereed, journal article",
+     "title": "Electron-impact excitation of Fe<SUP>21+</SUP>, including n = 4 levels",
+     "authors": "Badnell, N. R.; Griffin, D. C.; Mitnik, D. M.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 5071",
+     "doi": "10.1088/0953-4075/34/24/309"
+    },
+    {
+     "bibcode": "2001JPhB...34.4455M",
+     "score": 0.5,
+     "why": "journal, co-authors Mitnik, Badnell, partner in title, refereed, journal article",
+     "title": "Electron-impact excitation of Ne<SUP>5+</SUP>",
+     "authors": "Mitnik, D. M.; Griffin, D. C.; Badnell, N. R.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 4455",
+     "doi": "10.1088/0953-4075/34/22/314"
+    },
+    {
+     "bibcode": "2001PhRvA..64c2718G",
+     "score": 0.4,
+     "why": "first author, co-authors Mitnik, partner in title, refereed, journal article",
+     "title": "Electron-impact excitation of lithium",
+     "authors": "Griffin, D. C.; Mitnik, D. M.; Colgan, J.; Pindzola, M. S.",
+     "pub": "Physical Review A 64, 032718",
+     "doi": "10.1103/PhysRevA.64.032718"
+    }
+   ],
+   "proposal": "2001JPhB...34.4401G",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2001JPhB...34.4401G",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|theoretical energy levels bhatia & landi 2005 adndt 89 139",
+   "molecule": "Ne++",
+   "segment": "theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139",
+   "normalised": "theoretical energy levels bhatia & landi 2005 adndt 89 139",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/levels#3",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "! Energy levels: CHIANTI 11.0.2: filename: ne_3.elvlc; observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0; March 1999. NIST Physical Reference Data; theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: the NIST energy of level 2s2.2p3(2D).3p 3P2 has been associated to level 2s2.2p3(2D)3p 1D2; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Sept 2003"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/levels#3",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "! Energy levels: CHIANTI 11.0.2: filename: ne_3.elvlc; observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0; March 1999. NIST Physical Reference Data; theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: the NIST energy of level 2s2.2p3(2D).3p 3P2 has been associated to level 2s2.2p3(2D)3p 1D2; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Sept 2003"
+    }
+   ],
+   "first_author": "Bhatia",
+   "authors": [
+    "Landi"
+   ],
+   "year": 2005,
+   "bibstem": "ADNDT",
+   "volume": "89",
+   "page": "139",
+   "hints": [],
+   "query": "author:\"^Bhatia\" year:2005",
+   "candidates": [
+    {
+     "bibcode": "2005ADNDT..89..195L",
+     "score": 0.85,
+     "why": "volume, journal, co-authors Landi, Ne++ in title, refereed, journal article",
+     "title": "Atomic data and spectral line intensities for Ne III",
+     "authors": "Landi, E.; Bhatia, A. K.",
+     "pub": "Atomic Data and Nuclear Data Tables 89, 195",
+     "doi": "10.1016/j.adt.2005.02.003"
+    },
+    {
+     "bibcode": "2005ADNDT..89..139E",
+     "score": 0.65,
+     "why": "volume, page, journal, co-authors Landi, title about another element (Ar XII), refereed, journal article",
+     "title": "Atomic data and spectral line intensities for Ar XII",
+     "authors": "Eissner, W.; Landi, E.; Bhatia, A. K.",
+     "pub": "Atomic Data and Nuclear Data Tables 89, 139",
+     "doi": "10.1016/j.adt.2005.02.001"
+    },
+    {
+     "bibcode": "2005AtmEn..39.6976B",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Global warming potential of manure amended soils under rice-wheat system in the Indo-Gangetic plains",
+     "authors": "Bhatia, A.; Pathak, H.; Jain, N.; Singh, P. K. et al.",
+     "pub": "Atmospheric Environment 39, 6976",
+     "doi": "10.1016/j.atmosenv.2005.07.052"
+    },
+    {
+     "bibcode": "2005JEBot..56.1343B",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Detection and quantification of ligands involved in nickel detoxification in a herbaceous Ni hyperaccumulator Stackhousi",
+     "authors": "Bhatia, Naveen P.; Walsh, Kerry B.; Baker, Alan J. M.",
+     "pub": "Journal of Experimental Botany 56, 1343",
+     "doi": "10.1093/jxb/eri135"
+    },
+    {
+     "bibcode": "2005JChPh.122t4707B",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Chemisorption and diffusion of hydrogen on surface and subsurface sites of flat and stepped nickel surfaces",
+     "authors": "Bhatia, Bhawna; Sholl, David S.",
+     "pub": "Journal of Chemical Physics 122, 204707",
+     "doi": "10.1063/1.1902943"
+    }
+   ],
+   "proposal": "2005ADNDT..89..195L",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2005ADNDT..89..195L",
+   "comment": "The given citation (Argon) is most likely a typo"
   },
   {
    "key": "CH3CN|green 1986",
@@ -9746,214 +10384,913 @@
    "comment": ""
   },
   {
-   "key": "Ar++|iron project using the collision strenght at 1e4k of 3 1 and 1 3",
-   "molecule": "Ar++",
-   "segment": "IRON Project using the collision strenght at 1e4K of 3.1 and 1.3",
-   "normalised": "iron project using the collision strenght at 1e4k of 3 1 and 1 3",
+   "key": "HNCO|mean levels from constants of niedenhoff et al 1995",
+   "molecule": "HNCO",
+   "segment": "(Mean levels from constants of Niedenhoff et al. 1995)",
+   "normalised": "mean levels from constants of niedenhoff et al 1995",
    "uses": [
     {
-     "id": "prodimo/ArIII_Lambda.dat/collisions/H2",
+     "id": "prodimo/HNCO_Lambda.dat/levels",
      "database": "prodimo",
-     "file": "ArIII_Lambda.dat",
-     "role": "collisions",
-     "partner": "H2",
-     "named": "e",
-     "text": "IRON Project using the collision strenght at 1e4K of 3.1 and 1.3"
-    }
-   ],
-   "first_author": "Project",
-   "authors": [],
-   "year": null,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "",
-   "candidates": [],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "skip",
-   "comment": "first pass (Claude): not a reference: collision strengths quoted from the IRON Project"
-  },
-  {
-   "key": "Ar+|iron project using the collision strenght at 1e4k of 2 9",
-   "molecule": "Ar+",
-   "segment": "IRON Project using the collision strenght at 1e4K of 2.9",
-   "normalised": "iron project using the collision strenght at 1e4k of 2 9",
-   "uses": [
-    {
-     "id": "prodimo/ArII_Lambda.dat/collisions/H2",
-     "database": "prodimo",
-     "file": "ArII_Lambda.dat",
-     "role": "collisions",
-     "partner": "H2",
-     "named": "e",
-     "text": "IRON Project using the collision strenght at 1e4K of 2.9"
-    }
-   ],
-   "first_author": "Project",
-   "authors": [],
-   "year": null,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "",
-   "candidates": [],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "skip",
-   "comment": "first pass (Claude): not a reference: a collision strength quoted from the IRON Project"
-  },
-  {
-   "key": "CO|from eimpact program",
-   "molecule": "CO",
-   "segment": "from eimpact program",
-   "normalised": "from eimpact program",
-   "uses": [
-    {
-     "id": "prodimo/COvibrot_Lambda.dat/collisions/He",
-     "database": "prodimo",
-     "file": "COvibrot_Lambda.dat",
-     "role": "collisions",
-     "partner": "He",
-     "named": "e",
-     "text": "from eimpact program"
-    }
-   ],
-   "first_author": null,
-   "authors": [],
-   "year": null,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "",
-   "candidates": [],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "skip",
-   "comment": "first pass (Claude): not a reference: a program name"
-  },
-  {
-   "key": "N++|coll stength of 1 2",
-   "molecule": "N++",
-   "segment": "Coll stength of 1.2",
-   "normalised": "coll stength of 1 2",
-   "uses": [
-    {
-     "id": "prodimo/NIII_Lambda.dat/collisions/H2",
-     "database": "prodimo",
-     "file": "NIII_Lambda.dat",
-     "role": "collisions",
-     "partner": "H2",
-     "named": "e",
-     "text": "Coll stength of 1.2"
-    }
-   ],
-   "first_author": null,
-   "authors": [],
-   "year": null,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "",
-   "candidates": [],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "skip",
-   "comment": "first pass (Claude): not a reference: a collision strength"
-  },
-  {
-   "key": "O+|coll stength of 0 88 & 0 59 & 1 16",
-   "molecule": "O+",
-   "segment": "Coll stength of 0.88 & 0.59 & 1.16",
-   "normalised": "coll stength of 0 88 & 0 59 & 1 16",
-   "uses": [
-    {
-     "id": "prodimo/OII_Lambda.dat/collisions/H2",
-     "database": "prodimo",
-     "file": "OII_Lambda.dat",
-     "role": "collisions",
-     "partner": "H2",
-     "named": "e",
-     "text": "Coll stength of 0.88 & 0.59 & 1.16"
-    }
-   ],
-   "first_author": null,
-   "authors": [],
-   "year": null,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "",
-   "candidates": [],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "skip",
-   "comment": "first pass (Claude): not a reference: collision strengths"
-  },
-  {
-   "key": "S++|coll strength 4 0 7 9",
-   "molecule": "S++",
-   "segment": "Coll strength= 4.0, 7.9",
-   "normalised": "coll strength 4 0 7 9",
-   "uses": [
-    {
-     "id": "prodimo/SIII_Lambda.dat/collisions/H2",
-     "database": "prodimo",
-     "file": "SIII_Lambda.dat",
-     "role": "collisions",
-     "partner": "H2",
-     "named": "e",
-     "text": "Coll strength= 4.0, 7.9"
-    }
-   ],
-   "first_author": null,
-   "authors": [],
-   "year": null,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "",
-   "candidates": [],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "skip",
-   "comment": "first pass (Claude): not a reference: collision strengths"
-  },
-  {
-   "key": "O|chianti 11 0 2 observed energies downloaded from online nist database 2 feb 2010",
-   "molecule": "O",
-   "segment": "CHIANTI 11.0.2: observed energies: downloaded from online NIST database, 2-Feb-2010",
-   "normalised": "chianti 11 0 2 observed energies downloaded from online nist database 2 feb 2010",
-   "uses": [
-    {
-     "id": "chianti/16O__o_1.dat/levels#1",
-     "database": "chianti",
-     "file": "16O__o_1.dat",
+     "file": "HNCO_Lambda.dat",
      "role": "levels",
      "partner": null,
      "named": null,
-     "text": "CHIANTI 11.0.2: observed energies: downloaded from online NIST database, 2-Feb-2010; theoretical energies: Zatsarinny, O., & Tayal, S.S. 2003, ApJS, 148, 575; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young, 2-Feb-2010; A-values:  Froese Fischer, C., & Tachiev, G. 2004, ADNDT, 87, 1"
+     "text": "(Mean levels from constants of Niedenhoff et al. 1995)"
     }
    ],
-   "first_author": "Feb",
+   "first_author": "Niedenhoff",
    "authors": [],
-   "year": 2010,
+   "year": 1995,
    "bibstem": null,
    "volume": null,
    "page": null,
    "hints": [],
-   "query": "author:\"^Feb\" year:2010",
-   "candidates": [],
+   "query": "author:\"^Niedenhoff\" year:1995",
+   "candidates": [
+    {
+     "bibcode": "1995JMoSp.174..151N",
+     "score": 0.45,
+     "why": "first author, HNCO in title, refereed, journal article",
+     "title": "Pure Rotational Spectra of HNCO in the Far Infrared: Ground State Analysis",
+     "authors": "Niedenhoff, M.; Yamada, K. M. T.; Belov, S. P.; Winnewisser, G.",
+     "pub": "Journal of Molecular Spectroscopy 174, 151",
+     "doi": "10.1006/jmsp.1995.1277"
+    },
+    {
+     "bibcode": "1995JMoSt.352..423N",
+     "score": 0.45,
+     "why": "first author, HNCO in title, refereed, journal article",
+     "title": "The v<SUB>4</SUB> large-amplitude bending potential of HNCO as determined by a semirigid bender analysis of the ground s",
+     "authors": "Niedenhoff, Marion; Yamada, Koichi M. T.; Winnewisser, Gisbert; Ross, Stephen C.",
+     "pub": "Journal of Molecular Structure 352-353, 423",
+     "doi": "10.1016/0022-2860(94)08502-9"
+    },
+    {
+     "bibcode": "1996JMoSp.176..342N",
+     "score": 0.4,
+     "why": "first author, HNCO in title, refereed, journal article, year + 1",
+     "title": "Pure Rotational Spectra of HNCO in the Far Infrared: Three Excited Bending States",
+     "authors": "Niedenhoff, M.; Yamada, K. M. T.; Winnewisser, G.",
+     "pub": "Journal of Molecular Spectroscopy 176, 342",
+     "doi": "10.1006/jmsp.1996.0096"
+    },
+    {
+     "bibcode": "1995JMoSp.169..224N",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Pure Rotational Spectra of HNCS in the Far Infrared: Ground State Analysis",
+     "authors": "Niedenhoff, M.; Winnewisser, G.; Yamada, K. M. T.; Belov, S. P.",
+     "pub": "Journal of Molecular Spectroscopy 169, 224",
+     "doi": "10.1006/jmsp.1995.1018"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "1995JMoSp.174..151N",
+   "comment": ""
+  },
+  {
+   "key": "Ne+|theoretical adjusted energies gf and a values a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "molecule": "Ne+",
+   "segment": "Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002",
+   "normalised": "theoretical adjusted energies gf and a values a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "uses": [
+    {
+     "id": "prodimo/NeII_Chianti_Lamda.dat/levels#3",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.; Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23; Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value; were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  August 2015"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/levels#3",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.; Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23; Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value; were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  August 2015"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda.dat/levels#4",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.; Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23; Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value; were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  August 2015"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/levels#4",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.; Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23; Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value; were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  August 2015"
+    }
+   ],
+   "first_author": "Tachiev",
+   "authors": [
+    "Froese",
+    "Fischer",
+    "Method"
+   ],
+   "year": 2002,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Tachiev\" year:2002",
+   "candidates": [
+    {
+     "bibcode": "2002A&A...385..716T",
+     "score": 0.45,
+     "why": "first author, co-authors Froese, Fischer, refereed, journal article",
+     "title": "Breit-Pauli energy levels and transition rates for nitrogen-like and oxygen-like sequences",
+     "authors": "Tachiev, G. I.; Froese Fischer, C.",
+     "pub": "Astronomy and Astrophysics 385, 716",
+     "doi": "10.1051/0004-6361:20011816"
+    },
+    {
+     "bibcode": "2002yCat..33850716T",
+     "score": 0.3,
+     "why": "first author, co-authors Froese, Fischer",
+     "title": "VizieR Online Data Catalog: N-like and O-like Breit-Pauli energy levels (Tachiev+, 2002)",
+     "authors": "Tachiev, G. I.; Froese Fischer, C.",
+     "pub": "VizieR Online Data Catalog 338, J/A+A/385/716",
+     "doi": "10.26093/cds/vizier.33850716"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "2004ADNDT..87....1F",
+   "comment": "CHIANTI cites the MCHF web database (2002); Ne II is F-like, not in 2002A&A...385..716T (N-, O-like)"
+  },
+  {
+   "key": "Ar++|yan & babb 2023",
+   "molecule": "Ar++",
+   "segment": "Yan & Babb (2023)",
+   "normalised": "yan & babb 2023",
+   "uses": [
+    {
+     "id": "prodimo/ArIII_Chianti_Lamda_plusH.dat/collisions/H",
+     "database": "prodimo",
+     "file": "ArIII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "H",
+     "named": null,
+     "text": "Yan & Babb (2023)"
+    }
+   ],
+   "first_author": "Yan",
+   "authors": [
+    "Babb"
+   ],
+   "year": 2023,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Yan\" year:2023",
+   "candidates": [
+    {
+     "bibcode": "2023MNRAS.522.1265Y",
+     "score": 0.4,
+     "why": "first author, co-authors Babb, partner in title, refereed, journal article",
+     "title": "Fine-structure transitions of Si and S induced by collisions with atomic hydrogen",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 522, 1265",
+     "doi": "10.1093/mnras/stad1050"
+    },
+    {
+     "bibcode": "2023MNRAS.518.6004Y",
+     "score": 0.4,
+     "why": "first author, co-authors Babb, partner in title, refereed, journal article",
+     "title": "Fine-structure transitions of the carbon isoelectronic sequence C, N<SUP>+</SUP>, and O<SUP>2 +</SUP> induced by collisi",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 518, 6004",
+     "doi": "10.1093/mnras/stac3471"
+    },
+    {
+     "bibcode": "2024ApJ...961...43Y",
+     "score": 0.35,
+     "why": "first author, co-authors Babb, partner in title, refereed, journal article, year + 1",
+     "title": "Fine-structure Transitions of Ne<SUP>+</SUP>, Ar<SUP>+</SUP>, Ne<SUP>2+</SUP>, and Ar<SUP>2+</SUP> Induced by Collisions",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "The Astrophysical Journal 961, 43",
+     "doi": "10.3847/1538-4357/ad0e77"
+    },
+    {
+     "bibcode": "2023BuEnv.23610299Y",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Emission rate of carbon dioxide by older adults while sleeping",
+     "authors": "Yan, Yan; Lan, Li; Kang, Mengyuan; Zhang, Haodong et al.",
+     "pub": "Building and Environment 236, 110299",
+     "doi": "10.1016/j.buildenv.2023.110299"
+    },
+    {
+     "bibcode": "2023EnST...5712153Y",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Merits and Limitations of Radical vs. Nonradical Pathways in Persulfate-Based Advanced Oxidation Processes",
+     "authors": "Yan, Yiqi; Wei, Zongsu; Duan, Xiaoguang; Long, Mingce et al.",
+     "pub": "Environmental Science and Technology 57, 12153",
+     "doi": "10.1021/acs.est.3c05153"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "2024ApJ...961...43Y",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|yan & babb 2023",
+   "molecule": "Ne++",
+   "segment": "Yan & Babb (2023)",
+   "normalised": "yan & babb 2023",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/collisions/H",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "H",
+     "named": null,
+     "text": "Yan & Babb (2023)"
+    }
+   ],
+   "first_author": "Yan",
+   "authors": [
+    "Babb"
+   ],
+   "year": 2023,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Yan\" year:2023",
+   "candidates": [
+    {
+     "bibcode": "2023MNRAS.522.1265Y",
+     "score": 0.4,
+     "why": "first author, co-authors Babb, partner in title, refereed, journal article",
+     "title": "Fine-structure transitions of Si and S induced by collisions with atomic hydrogen",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 522, 1265",
+     "doi": "10.1093/mnras/stad1050"
+    },
+    {
+     "bibcode": "2023MNRAS.518.6004Y",
+     "score": 0.4,
+     "why": "first author, co-authors Babb, partner in title, refereed, journal article",
+     "title": "Fine-structure transitions of the carbon isoelectronic sequence C, N<SUP>+</SUP>, and O<SUP>2 +</SUP> induced by collisi",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 518, 6004",
+     "doi": "10.1093/mnras/stac3471"
+    },
+    {
+     "bibcode": "2024ApJ...961...43Y",
+     "score": 0.35,
+     "why": "first author, co-authors Babb, partner in title, refereed, journal article, year + 1",
+     "title": "Fine-structure Transitions of Ne<SUP>+</SUP>, Ar<SUP>+</SUP>, Ne<SUP>2+</SUP>, and Ar<SUP>2+</SUP> Induced by Collisions",
+     "authors": "Yan, Pei-Gen; Babb, James F.",
+     "pub": "The Astrophysical Journal 961, 43",
+     "doi": "10.3847/1538-4357/ad0e77"
+    },
+    {
+     "bibcode": "2023BuEnv.23610299Y",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Emission rate of carbon dioxide by older adults while sleeping",
+     "authors": "Yan, Yan; Lan, Li; Kang, Mengyuan; Zhang, Haodong et al.",
+     "pub": "Building and Environment 236, 110299",
+     "doi": "10.1016/j.buildenv.2023.110299"
+    },
+    {
+     "bibcode": "2023EnST...5712153Y",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Merits and Limitations of Radical vs. Nonradical Pathways in Persulfate-Based Advanced Oxidation Processes",
+     "authors": "Yan, Yiqi; Wei, Zongsu; Duan, Xiaoguang; Long, Mingce et al.",
+     "pub": "Environmental Science and Technology 57, 12153",
+     "doi": "10.1021/acs.est.3c05153"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "2024ApJ...961...43Y",
+   "comment": ""
+  },
+  {
+   "key": "Ne+|chianti 11 0 2 observed energies kramida a ralchenko yu reader j and nist asd team 2012 nist atomic spectra database ver 5 0 online available http physics nist gov asd 2013 may 3 national institute of standards and technology gaithersburg md",
+   "molecule": "Ne+",
+   "segment": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.",
+   "normalised": "chianti 11 0 2 observed energies kramida a ralchenko yu reader j and nist asd team 2012 nist atomic spectra database ver 5 0 online available http physics nist gov asd 2013 may 3 national institute of standards and technology gaithersburg md",
+   "uses": [
+    {
+     "id": "prodimo/NeII_Chianti_Lamda.dat/levels#1",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.; Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23; Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value; were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  August 2015"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/levels#1",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Observed energies: Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2012). NIST Atomic Spectra Database (ver. 5.0), [Online]. Available: http://physics.nist.gov/asd [2013, May 3]. National Institute of Standards and Technology, Gaithersburg, MD.; Theoretical (adjusted) energies from; D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23; Theoretical (adjusted) energies, gf and A-values:; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value; were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  August 2015"
+    }
+   ],
+   "first_author": "Kramida",
+   "authors": [
+    "Ralchenko",
+    "Reader",
+    "Team"
+   ],
+   "year": 2012,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Kramida\" year:2012",
+   "candidates": [
+    {
+     "bibcode": "2012PhyS...85b5303K",
+     "score": 0.35,
+     "why": "first author, co-authors Reader, refereed, journal article",
+     "title": "Extension and new level optimization of the Ne IV spectrum",
+     "authors": "Kramida, A.; Brown, C. M.; Feldman, U.; Reader, J.",
+     "pub": "Physica Scripta 85, 025303",
+     "doi": "10.1088/0031-8949/85/02/025303"
+    },
+    {
+     "bibcode": "2012APS..DMP.D1004K",
+     "score": 0.3,
+     "why": "first author, co-authors Ralchenko, Reader",
+     "title": "Current Status of Atomic Spectroscopy Databases at NIST",
+     "authors": "Kramida, Alexander; Ralchenko, Yuri; Reader, Joseph",
+     "pub": "APS Division of Atomic, Molecular and Optical Physics Meeting Abstracts 43, D1.004",
+     "doi": null
+    },
+    {
+     "bibcode": "2013APS..DMP.D1135K",
+     "score": 0.05,
+     "why": "first author, year + 1",
+     "title": "Current Status of Atomic Spectroscopy Databases at NIST",
+     "authors": "Kramida, Alexander",
+     "pub": "APS Division of Atomic, Molecular and Optical Physics Meeting Abstracts 2013, D1.135",
+     "doi": null
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "2012APS..DMP.D1004K",
+   "comment": ""
+  },
+  {
+   "key": "o-H2CO|o h2co he from green 1991",
+   "molecule": "o-H2CO",
+   "segment": "o-H2CO - He from Green (1991)",
+   "normalised": "o h2co he from green 1991",
+   "uses": [
+    {
+     "id": "prodimo/o-h2co.dat/collisions/He",
+     "database": "prodimo",
+     "file": "o-h2co.dat",
+     "role": "collisions",
+     "partner": "He",
+     "named": null,
+     "text": "o-H2CO - He from Green (1991)"
+    }
+   ],
+   "first_author": "Green",
+   "authors": [],
+   "year": 1991,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Green\" year:1991",
+   "candidates": [
+    {
+     "bibcode": "1991JChPh..94.1346G",
+     "score": 0.25,
+     "why": "first author, partner in title, journal article",
+     "title": "Calculations of H<SUB>2</SUB>O microwave line broadening in collisions with He atoms: Sensitivity to potential energy su",
+     "authors": "Green, Sheldon; Defrees, D. J.; McLean, A. D.",
+     "pub": "Journal of Chemical Physics 94, 1346",
+     "doi": "10.1063/1.459992"
+    },
+    {
+     "bibcode": "1991RSPSA.432..171G",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "A re-examination of the basic postulates of thermomechanics",
+     "authors": "Green, Albert Edward; Naghdi, P. M.",
+     "pub": "Proceedings of the Royal Society of London Series A 432, 171",
+     "doi": "10.1098/rspa.1991.0012"
+    },
+    {
+     "bibcode": "1991PASP..103..209G",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Limitations Imposed on Statistical Studies of Galactic Supernova Remnants by Observational Selection Effects",
+     "authors": "Green, D. A.",
+     "pub": "Publications of the Astronomical Society of the Pacific 103, 209",
+     "doi": "10.1086/132810"
+    },
+    {
+     "bibcode": "1991ApJS...76..979G",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Collisional Excitation of Formaldehyde in ``Hot'' Interstellar Molecular Regions",
+     "authors": "Green, Sheldon",
+     "pub": "The Astrophysical Journal Supplement Series 76, 979",
+     "doi": "10.1086/191585"
+    },
+    {
+     "bibcode": "1991Natur.354..199G",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "A three-dimensional seismic image of the crust and upper mantle beneath the Kenya rift",
+     "authors": "Green, W. V.; Meyer, Robert P.; Achauer, Ulrich",
+     "pub": "Nature 354, 199",
+     "doi": "10.1038/354199a0"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "1991ApJS...76..979G",
+   "comment": ""
+  },
+  {
+   "key": "o-H2O|from dubernet et al 2009 assuming thermal o p for h2",
+   "molecule": "o-H2O",
+   "segment": "from Dubernet et al (2009), assuming thermal o/p for H2",
+   "normalised": "from dubernet et al 2009 assuming thermal o p for h2",
+   "uses": [
+    {
+     "id": "prodimo/H2O_ortho_rot_Daniel2011_Lamda.dat/collisions/p-H2",
+     "database": "prodimo",
+     "file": "H2O_ortho_rot_Daniel2011_Lamda.dat",
+     "role": "collisions",
+     "partner": "p-H2",
+     "named": null,
+     "text": "from Dubernet et al (2009), assuming thermal o/p for H2"
+    }
+   ],
+   "first_author": "Dubernet",
+   "authors": [],
+   "year": 2009,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Dubernet\" year:2009",
+   "candidates": [
+    {
+     "bibcode": "2009A&A...497..911D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Rotational excitation of ortho-H{2}O by para-H{2} (j{2} = 0, 2, 4, 6, 8) at high temperature",
+     "authors": "Dubernet, M.-L.; Daniel, F.; Grosjean, A.; Lin, C. Y.",
+     "pub": "Astronomy and Astrophysics 497, 911",
+     "doi": "10.1051/0004-6361/200810680"
+    },
+    {
+     "bibcode": "2009EAS....34..119D",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Atomic and Molecular Databases",
+     "authors": "Dubernet, M. L.; Gerin, M.",
+     "pub": "EAS Publications Series 34, 119",
+     "doi": "10.1051/eas:0934009"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "2009A&A...497..911D",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|energy levels chianti 11 0 2 filename ne_3 elvlc observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0",
+   "molecule": "Ne++",
+   "segment": "! Energy levels: CHIANTI 11.0.2: filename: ne_3.elvlc; observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0",
+   "normalised": "energy levels chianti 11 0 2 filename ne_3 elvlc observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/levels#1",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "! Energy levels: CHIANTI 11.0.2: filename: ne_3.elvlc; observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0; March 1999. NIST Physical Reference Data; theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: the NIST energy of level 2s2.2p3(2D).3p 3P2 has been associated to level 2s2.2p3(2D)3p 1D2; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Sept 2003"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/levels#1",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "! Energy levels: CHIANTI 11.0.2: filename: ne_3.elvlc; observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0; March 1999. NIST Physical Reference Data; theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: the NIST energy of level 2s2.2p3(2D).3p 3P2 has been associated to level 2s2.2p3(2D)3p 1D2; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Sept 2003"
+    }
+   ],
+   "first_author": "Fuhr",
+   "authors": [],
+   "year": 1999,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Fuhr\" year:1999",
+   "candidates": [
+    {
+     "bibcode": "1999PhRvB..60.8343F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Adsorption of Pd on MoS<SUB>2</SUB>(1000): Ab initio electronic-structure calculations",
+     "authors": "Fuhr, J. D.; Sofo, J. O.; Saúl, Andrés",
+     "pub": "Physical Review B 60, 8343",
+     "doi": "10.1103/PhysRevB.60.8343"
+    },
+    {
+     "bibcode": "1999ApPhA..68..379F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "UV-laser ablation of sensory cells in living insects",
+     "authors": "Fuhr, G.; Ronacher, B.; Krahe, R.; Fest, S. et al.",
+     "pub": "Applied Physics A: Materials Science & Processing 68, 379",
+     "doi": "10.1007/s003390050909"
+    },
+    {
+     "bibcode": "1999ApPhA..69..611F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Processing of micro-particles by UV laser irradiation in a field cage",
+     "authors": "Fuhr, G.; Reichle, C.; Müller, T.; Kahlke, K. et al.",
+     "pub": "Applied Physics A: Materials Science & Processing 69, 611",
+     "doi": "10.1007/s003390051040"
+    },
+    {
+     "bibcode": "1999EnFue..13..336F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Analytical Considerations Related to Asphaltenes and Waxes in the Same Crudes",
+     "authors": "Fuhr, B. J.; Holloway, L. R.; Hammami, A.",
+     "pub": "Energy & Fuels 13, 336",
+     "doi": "10.1021/ef980205h"
+    },
+    {
+     "bibcode": "1999ZAACh.625.1229F",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Reaktionen von Zink- und Cadmiumhalogeniden mit Tris(trimethylsilyl)phosphan und Tris(trimethylsilyl)arsan",
+     "authors": "Fuhr, Olaf; Fenske, Dieter",
+     "pub": "Zeitschrift fur anorganische und allgemeine Chemie 625, 1229",
+     "doi": "10.1002/(SICI)1521-3749(199907)625:7<1229::AID-ZAAC1229>3.0.CO2-U"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "1999PhST...83..158K",
+   "comment": "That is the paper for NIST 2.0"
+  },
+  {
+   "key": "Ne++|march 1999 nist physical reference data",
+   "molecule": "Ne++",
+   "segment": "March 1999. NIST Physical Reference Data",
+   "normalised": "march 1999 nist physical reference data",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/levels#2",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "! Energy levels: CHIANTI 11.0.2: filename: ne_3.elvlc; observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0; March 1999. NIST Physical Reference Data; theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: the NIST energy of level 2s2.2p3(2D).3p 3P2 has been associated to level 2s2.2p3(2D)3p 1D2; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Sept 2003"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/levels#2",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "! Energy levels: CHIANTI 11.0.2: filename: ne_3.elvlc; observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0; March 1999. NIST Physical Reference Data; theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: the NIST energy of level 2s2.2p3(2D).3p 3P2 has been associated to level 2s2.2p3(2D)3p 1D2; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Sept 2003"
+    }
+   ],
+   "first_author": "March",
+   "authors": [],
+   "year": 1999,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^March\" year:1999",
+   "candidates": [
+    {
+     "bibcode": "1999JNCS..250....1M",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Local coordination, electronic correlations and relation between thermodynamic and transport properties of sp liquid met",
+     "authors": "March, N. H.",
+     "pub": "Journal of Non Crystalline Solids 250-252, 1",
+     "doi": "10.1016/S0022-3093(99)00336-1"
+    },
+    {
+     "bibcode": "1999PhRvE..60.2402M",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Generalized Stokes-Einstein relation for liquid metals near freezing",
+     "authors": "March, N. H.; Tosi, M. P.",
+     "pub": "Physical Review E 60, 2402",
+     "doi": "10.1103/PhysRevE.60.2402"
+    },
+    {
+     "bibcode": "1999Ana...124..897M",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Fluorimetric determination of phytic acid based on the activation of the oxidation of 2,2'-dipyridyl ketone hydrazone ca",
+     "authors": "March, J. G.; Simonet, B. M.; Grases, F.",
+     "pub": "The Analyst 124, 897",
+     "doi": "10.1039/a901772k"
+    },
+    {
+     "bibcode": "1999JPhB...32.2173M",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Lowest excitation energy in atoms in the adiabatic approximation related to the single-particle kinetic energy functiona",
+     "authors": "March, Norman H.; Rubio, Angel; Alonso, Julio A.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 32, 2173",
+     "doi": "10.1088/0953-4075/32/9/308"
+    },
+    {
+     "bibcode": "1999JMP....40.2671M",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Slater sum for central field problems characterized by its s-wave component alone",
+     "authors": "March, N. H.; Nieto, L. M.; Amovilli, C.; Balbás, L. C. et al.",
+     "pub": "Journal of Mathematical Physics 40, 2671",
+     "doi": "10.1063/1.532722"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "1999PhST...83..158K",
+   "comment": ""
+  },
+  {
+   "key": "O|peter young 20 sep 2011 updated fits for 2 3 and 4 5 transitions",
+   "molecule": "O",
+   "segment": "Peter Young, 20-Sep-2011; Updated fits for 2-3 and 4-5 transitions",
+   "normalised": "peter young 20 sep 2011 updated fits for 2 3 and 4 5 transitions",
+   "uses": [
+    {
+     "id": "chianti/16O__o_1.dat/collisions/e#5",
+     "database": "chianti",
+     "file": "16O__o_1.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: oscillator strengths: Froese Fischer, C., & Tachiev, G. 2004, ADNDT, 87, 1; effective collision strengths: Zatsarinny, O., & Tayal, S.S. 2003, ApJS, 148, 575; effective collision strengths (levels 1-3): Bell, K.L., Berrington, K.A., & Thomas, M.R.J., 1998, MNRAS, 293, L83; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young, 2-Feb-2010; Peter Young, 20-Sep-2011; Updated fits for 2-3 and 4-5 transitions"
+    }
+   ],
+   "first_author": "Peter",
+   "authors": [
+    "Young",
+    "Sep"
+   ],
+   "year": 2011,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Peter\" year:2011",
+   "candidates": [
+    {
+     "bibcode": "2011arXiv1109.6144P",
+     "score": 0.2,
+     "why": "first author, partner in title",
+     "title": "Yb4LiGe4 - A Yb Mixed Valent Zintl Phase with Strong Electronic Correlations",
+     "authors": "Peter, Sebastian C.; Disseler, Steven M.; Niclas Svensson, J.; Carretta, Pietro et al.",
+     "pub": "arXiv e-prints , arXiv:1109.6144",
+     "doi": "10.48550/arXiv.1109.6144"
+    },
+    {
+     "bibcode": "2011GeoJI.186..721P",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Forward and adjoint simulations of seismic wave propagation on fully unstructured hexahedral meshes",
+     "authors": "Peter, Daniel; Komatitsch, Dimitri; Luo, Yang; Martin, Roland et al.",
+     "pub": "Geophysical Journal International 186, 721",
+     "doi": "10.1111/j.1365-246X.2011.05044.x"
+    },
+    {
+     "bibcode": "2011ISMEJ...5..351P",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Function-specific response to depletion of microbial diversity",
+     "authors": "Peter, Hannes; Beier, Sara; Bertilsson, Stefan; Lindström, Eva S. et al.",
+     "pub": "The ISME Journal 5, 351",
+     "doi": "10.1038/ismej.2010.119"
+    },
+    {
+     "bibcode": "2011RSPTA.369.1840P",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Towards sustainable photovoltaics: the search for new materials",
+     "authors": "Peter, L. M.",
+     "pub": "Philosophical Transactions of the Royal Society of London Series A 369, 1840",
+     "doi": "10.1098/rsta.2010.0348"
+    },
+    {
+     "bibcode": "2011JPCL....2.1861P",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "The Grätzel Cell: Where Next?",
+     "authors": "Peter, Laurence M.",
+     "pub": "Journal of Physical Chemistry Letters 2, 1861",
+     "doi": "10.1021/jz200668q"
+    }
+   ],
    "proposal": null,
    "proposal_reason": "",
    "decision": "skip",
-   "comment": "first pass (Claude): not a reference: data from the NIST database"
+   "comment": "first pass (Claude): not a reference: a CHIANTI note"
+  },
+  {
+   "key": "C2H|c2h electron born approximation + ios recoupling faure 2014",
+   "molecule": "C2H",
+   "segment": "C2H-electron Born approximation + IOS recoupling (Faure 2014)",
+   "normalised": "c2h electron born approximation + ios recoupling faure 2014",
+   "uses": [
+    {
+     "id": "prodimo/C2H_H2_e_Lambda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "C2H_H2_e_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "C2H-electron Born approximation + IOS recoupling (Faure 2014)"
+    }
+   ],
+   "first_author": "Faure",
+   "authors": [],
+   "year": 2014,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Faure\" year:2014",
+   "candidates": [
+    {
+     "bibcode": "2014JAESc..79..260F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "The South China block-Indochina collision: Where, when, and how?",
+     "authors": "Faure, Michel; Lepvrier, Claude; Nguyen, Vuong Van; Vu, Tich Van et al.",
+     "pub": "Journal of Asian Earth Sciences 79, 260",
+     "doi": "10.1016/j.jseaes.2013.09.022"
+    },
+    {
+     "bibcode": "2014MNRAS.440.2564F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Radial and vertical flows induced by galactic spiral arms: likely contributors to our `wobbly Galaxy'",
+     "authors": "Faure, Carole; Siebert, Arnaud; Famaey, Benoit",
+     "pub": "Monthly Notices of the Royal Astronomical Society 440, 2564",
+     "doi": "10.1093/mnras/stu428"
+    },
+    {
+     "bibcode": "2014A&A...564A..22F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Thermodynamics of the dead-zone inner edge in protoplanetary disks",
+     "authors": "Faure, Julien; Fromang, Sébastien; Latter, Henrik",
+     "pub": "Astronomy and Astrophysics 564, A22",
+     "doi": "10.1051/0004-6361/201321911"
+    },
+    {
+     "bibcode": "2014ApJ...783...72F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Weak Maser Emission of Methyl Formate toward Sagittarius B2(N) in the Green Bank Telescope PRIMOS Survey",
+     "authors": "Faure, A.; Remijan, A. J.; Szalewicz, K.; Wiesenfeld, L.",
+     "pub": "The Astrophysical Journal 783, 72",
+     "doi": "10.1088/0004-637X/783/2/72"
+    },
+    {
+     "bibcode": "2014IJEaS.103.1533F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Variscan orogeny in Corsica: new structural and geochronological insights, and its place in the Variscan geodynamic fram",
+     "authors": "Faure, Michel; Rossi, Philippe; Gaché, Julien; Melleton, Jérémie et al.",
+     "pub": "International Journal of Earth Sciences 103, 1533",
+     "doi": "10.1007/s00531-014-1031-8"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "none",
+   "comment": "first pass (Claude): Faure 2014 for C2H + e not found in SciX (probably unpublished); decide none or a bibcode"
+  },
+  {
+   "key": "OH+|from coulomb born + recoupling faure 2012",
+   "molecule": "OH+",
+   "segment": "from Coulomb-Born + recoupling (Faure 2012",
+   "normalised": "from coulomb born + recoupling faure 2012",
+   "uses": [
+    {
+     "id": "prodimo/OHplus_Lambda.dat/collisions/H2#1",
+     "database": "prodimo",
+     "file": "OHplus_Lambda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": "e",
+     "text": "from Coulomb-Born + recoupling (Faure 2012; Van der Tak et al 2013)"
+    },
+    {
+     "id": "prodimo/OHplus_Lambda.dat/collisions/e#1",
+     "database": "prodimo",
+     "file": "OHplus_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "from Coulomb-Born + recoupling (Faure 2012; Van der Tak et al 2013) https://scixplorer.org/abs/2013A%26A...560A..95V"
+    }
+   ],
+   "first_author": "Faure",
+   "authors": [],
+   "year": 2012,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Faure\" year:2012",
+   "candidates": [
+    {
+     "bibcode": "2012PNAS..109.8328F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Mutation at the circadian clock gene EARLY MATURITY 8 adapts domesticated barley (Hordeum vulgare) to short growing seas",
+     "authors": "Faure, Sebastien; Turner, Adrian S.; Gruszka, Damian; Christodoulou, Vangelis et al.",
+     "pub": "Proceedings of the National Academy of Science 109, 8328",
+     "doi": "10.1073/pnas.1120496109"
+    },
+    {
+     "bibcode": "2012TeNov..24..456F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Is the Jurassic (Yanshanian) intraplate tectonics of North China due to westward indentation of the North China block?",
+     "authors": "Faure, Michel; Lin, Wei; Chen, Yan",
+     "pub": "Terra Nova 24, 456",
+     "doi": "10.1111/ter.12002"
+    },
+    {
+     "bibcode": "2012MNRAS.425..740F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "The impact of collisional rate coefficients on molecular hyperfine selective excitation",
+     "authors": "Faure, A.; Lique, F.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 425, 740",
+     "doi": "10.1111/j.1365-2966.2012.21601.x"
+    },
+    {
+     "bibcode": "2012RScI...83d3109F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Full characterization and optimization of a femtosecond ultraviolet laser source for time and angle-resolved photoemissi",
+     "authors": "Faure, J.; Mauchain, J.; Papalazarou, E.; Yan, W. et al.",
+     "pub": "Review of Scientific Instruments 83, 043109-043109-7",
+     "doi": "10.1063/1.3700190"
+    },
+    {
+     "bibcode": "2012MNRAS.420..699F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Rotational excitation of mono- and doubly-deuterated water by hydrogen molecules",
+     "authors": "Faure, A.; Wiesenfeld, L.; Scribano, Y.; Ceccarelli, C.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 420, 699",
+     "doi": "10.1111/j.1365-2966.2011.20081.x"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "none",
+   "comment": "first pass (Claude): Faure 2012 for OH+ + e not found in SciX (probably computed for Van der Tak et al. 2013, unpublished); decide none or 2013A&A...560A..95V"
   },
   {
    "key": "O|produced as part of the arcetri cambridge nrl chianti atomic data base collaboration peter young 2 feb 2010",
@@ -10044,191 +11381,6 @@
    "comment": "first pass (Claude): not a reference: a CHIANTI note (the CHIANTI papers come with the database references)"
   },
   {
-   "key": "O|peter young 20 sep 2011 updated fits for 2 3 and 4 5 transitions",
-   "molecule": "O",
-   "segment": "Peter Young, 20-Sep-2011; Updated fits for 2-3 and 4-5 transitions",
-   "normalised": "peter young 20 sep 2011 updated fits for 2 3 and 4 5 transitions",
-   "uses": [
-    {
-     "id": "chianti/16O__o_1.dat/collisions/e#5",
-     "database": "chianti",
-     "file": "16O__o_1.dat",
-     "role": "collisions",
-     "partner": "e",
-     "named": null,
-     "text": "CHIANTI 11.0.2: oscillator strengths: Froese Fischer, C., & Tachiev, G. 2004, ADNDT, 87, 1; effective collision strengths: Zatsarinny, O., & Tayal, S.S. 2003, ApJS, 148, 575; effective collision strengths (levels 1-3): Bell, K.L., Berrington, K.A., & Thomas, M.R.J., 1998, MNRAS, 293, L83; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young, 2-Feb-2010; Peter Young, 20-Sep-2011; Updated fits for 2-3 and 4-5 transitions"
-    }
-   ],
-   "first_author": "Peter",
-   "authors": [
-    "Young",
-    "Sep"
-   ],
-   "year": 2011,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "author:\"^Peter\" year:2011",
-   "candidates": [
-    {
-     "bibcode": "2011arXiv1109.6144P",
-     "score": 0.2,
-     "why": "first author, partner in title",
-     "title": "Yb4LiGe4 - A Yb Mixed Valent Zintl Phase with Strong Electronic Correlations",
-     "authors": "Peter, Sebastian C.; Disseler, Steven M.; Niclas Svensson, J.; Carretta, Pietro et al.",
-     "pub": "arXiv e-prints , arXiv:1109.6144",
-     "doi": "10.48550/arXiv.1109.6144"
-    },
-    {
-     "bibcode": "2011GeoJI.186..721P",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Forward and adjoint simulations of seismic wave propagation on fully unstructured hexahedral meshes",
-     "authors": "Peter, Daniel; Komatitsch, Dimitri; Luo, Yang; Martin, Roland et al.",
-     "pub": "Geophysical Journal International 186, 721",
-     "doi": "10.1111/j.1365-246X.2011.05044.x"
-    },
-    {
-     "bibcode": "2011ISMEJ...5..351P",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Function-specific response to depletion of microbial diversity",
-     "authors": "Peter, Hannes; Beier, Sara; Bertilsson, Stefan; Lindström, Eva S. et al.",
-     "pub": "The ISME Journal 5, 351",
-     "doi": "10.1038/ismej.2010.119"
-    },
-    {
-     "bibcode": "2011RSPTA.369.1840P",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Towards sustainable photovoltaics: the search for new materials",
-     "authors": "Peter, L. M.",
-     "pub": "Philosophical Transactions of the Royal Society of London Series A 369, 1840",
-     "doi": "10.1098/rsta.2010.0348"
-    },
-    {
-     "bibcode": "2011JPCL....2.1861P",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "The Grätzel Cell: Where Next?",
-     "authors": "Peter, Laurence M.",
-     "pub": "Journal of Physical Chemistry Letters 2, 1861",
-     "doi": "10.1021/jz200668q"
-    }
-   ],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "skip",
-   "comment": "first pass (Claude): not a reference: a CHIANTI note"
-  },
-  {
-   "key": "o-H2CO|o h2co he from green 1991",
-   "molecule": "o-H2CO",
-   "segment": "o-H2CO - He from Green (1991)",
-   "normalised": "o h2co he from green 1991",
-   "uses": [
-    {
-     "id": "prodimo/o-h2co.dat/collisions/He",
-     "database": "prodimo",
-     "file": "o-h2co.dat",
-     "role": "collisions",
-     "partner": "He",
-     "named": null,
-     "text": "o-H2CO - He from Green (1991)"
-    }
-   ],
-   "first_author": "Green",
-   "authors": [],
-   "year": 1991,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "author:\"^Green\" year:1991",
-   "candidates": [
-    {
-     "bibcode": "1991JChPh..94.1346G",
-     "score": 0.25,
-     "why": "first author, partner in title, journal article",
-     "title": "Calculations of H<SUB>2</SUB>O microwave line broadening in collisions with He atoms: Sensitivity to potential energy su",
-     "authors": "Green, Sheldon; Defrees, D. J.; McLean, A. D.",
-     "pub": "Journal of Chemical Physics 94, 1346",
-     "doi": "10.1063/1.459992"
-    },
-    {
-     "bibcode": "1991RSPSA.432..171G",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "A re-examination of the basic postulates of thermomechanics",
-     "authors": "Green, Albert Edward; Naghdi, P. M.",
-     "pub": "Proceedings of the Royal Society of London Series A 432, 171",
-     "doi": "10.1098/rspa.1991.0012"
-    },
-    {
-     "bibcode": "1991PASP..103..209G",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Limitations Imposed on Statistical Studies of Galactic Supernova Remnants by Observational Selection Effects",
-     "authors": "Green, D. A.",
-     "pub": "Publications of the Astronomical Society of the Pacific 103, 209",
-     "doi": "10.1086/132810"
-    },
-    {
-     "bibcode": "1991ApJS...76..979G",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "Collisional Excitation of Formaldehyde in ``Hot'' Interstellar Molecular Regions",
-     "authors": "Green, Sheldon",
-     "pub": "The Astrophysical Journal Supplement Series 76, 979",
-     "doi": "10.1086/191585"
-    },
-    {
-     "bibcode": "1991Natur.354..199G",
-     "score": 0.15,
-     "why": "first author, journal article",
-     "title": "A three-dimensional seismic image of the crust and upper mantle beneath the Kenya rift",
-     "authors": "Green, W. V.; Meyer, Robert P.; Achauer, Ulrich",
-     "pub": "Nature 354, 199",
-     "doi": "10.1038/354199a0"
-    }
-   ],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "1991ApJS...76..979G",
-   "comment": ""
-  },
-  {
-   "key": "p-H2CO|p h2co he from green 1991",
-   "molecule": "p-H2CO",
-   "segment": "p-H2CO - He from Green (1991)",
-   "normalised": "p h2co he from green 1991",
-   "uses": [
-    {
-     "id": "prodimo/p-h2co.dat/collisions/He",
-     "database": "prodimo",
-     "file": "p-h2co.dat",
-     "role": "collisions",
-     "partner": "He",
-     "named": null,
-     "text": "p-H2CO - He from Green (1991)"
-    }
-   ],
-   "first_author": "Green",
-   "authors": [],
-   "year": 1991,
-   "bibstem": null,
-   "volume": null,
-   "page": null,
-   "hints": [],
-   "query": "author:\"^Green\" year:1991",
-   "candidates": [],
-   "proposal": null,
-   "proposal_reason": "",
-   "decision": "1991ApJS...76..979G",
-   "comment": "the same paper as for o-H2CO (Green 1991, ApJS 76, 979: H2CO-He rates, both symmetries)"
-  },
-  {
    "key": "Ar+|draine 2011",
    "molecule": "Ar+",
    "segment": "Draine (2011)",
@@ -10303,6 +11455,639 @@
    "proposal_reason": "",
    "decision": "2011piim.book.....D",
    "comment": ""
+  },
+  {
+   "key": "HNCO|collision rates from s green adiabatically corrected sudden",
+   "molecule": "HNCO",
+   "segment": "collision rates from S. Green, ADIABATICALLY-CORRECTED-SUDDEN",
+   "normalised": "collision rates from s green adiabatically corrected sudden",
+   "uses": [
+    {
+     "id": "prodimo/HNCO_Lambda.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "HNCO_Lambda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": "He",
+     "text": "collision rates from S. Green, ADIABATICALLY-CORRECTED-SUDDEN"
+    },
+    {
+     "id": "prodimo/HNCO_Lambda.dat/collisions/He",
+     "database": "prodimo",
+     "file": "HNCO_Lambda.dat",
+     "role": "collisions",
+     "partner": "He",
+     "named": null,
+     "text": "collision rates from S. Green, ADIABATICALLY-CORRECTED-SUDDEN"
+    }
+   ],
+   "first_author": "Green",
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "first pass (Claude): S. Green's HNCO rates not found in SciX (probably unpublished); decide none or a bibcode"
+  },
+  {
+   "key": "Ar++|iron project using the collision strenght at 1e4k of 3 1 and 1 3",
+   "molecule": "Ar++",
+   "segment": "IRON Project using the collision strenght at 1e4K of 3.1 and 1.3",
+   "normalised": "iron project using the collision strenght at 1e4k of 3 1 and 1 3",
+   "uses": [
+    {
+     "id": "prodimo/ArIII_Lambda.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "ArIII_Lambda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": "e",
+     "text": "IRON Project using the collision strenght at 1e4K of 3.1 and 1.3"
+    },
+    {
+     "id": "prodimo/ArIII_Lambda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "ArIII_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "IRON Project using the collision strenght at 1e4K of 3.1 and 1.3"
+    }
+   ],
+   "first_author": "Project",
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "first pass (Claude): not a reference: collision strengths quoted from the IRON Project"
+  },
+  {
+   "key": "Ar+|iron project using the collision strenght at 1e4k of 2 9",
+   "molecule": "Ar+",
+   "segment": "IRON Project using the collision strenght at 1e4K of 2.9",
+   "normalised": "iron project using the collision strenght at 1e4k of 2 9",
+   "uses": [
+    {
+     "id": "prodimo/ArII_Lambda.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "ArII_Lambda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": "e",
+     "text": "IRON Project using the collision strenght at 1e4K of 2.9"
+    },
+    {
+     "id": "prodimo/ArII_Lambda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "ArII_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "IRON Project using the collision strenght at 1e4K of 2.9"
+    }
+   ],
+   "first_author": "Project",
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "first pass (Claude): not a reference: a collision strength quoted from the IRON Project"
+  },
+  {
+   "key": "CO|from eimpact program",
+   "molecule": "CO",
+   "segment": "from eimpact program",
+   "normalised": "from eimpact program",
+   "uses": [
+    {
+     "id": "prodimo/COvibrot_Lambda.dat/collisions/He",
+     "database": "prodimo",
+     "file": "COvibrot_Lambda.dat",
+     "role": "collisions",
+     "partner": "He",
+     "named": "e",
+     "text": "from eimpact program"
+    },
+    {
+     "id": "prodimo/COvibrot_Lambda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "COvibrot_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "from eimpact program"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "first pass (Claude): not a reference: a program name"
+  },
+  {
+   "key": "N++|coll stength of 1 2",
+   "molecule": "N++",
+   "segment": "Coll stength of 1.2",
+   "normalised": "coll stength of 1 2",
+   "uses": [
+    {
+     "id": "prodimo/NIII_Lambda.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "NIII_Lambda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": "e",
+     "text": "Coll stength of 1.2"
+    },
+    {
+     "id": "prodimo/NIII_Lambda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "NIII_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "Coll stength of 1.2"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "first pass (Claude): not a reference: a collision strength"
+  },
+  {
+   "key": "O+|coll stength of 0 88 & 0 59 & 1 16",
+   "molecule": "O+",
+   "segment": "Coll stength of 0.88 & 0.59 & 1.16",
+   "normalised": "coll stength of 0 88 & 0 59 & 1 16",
+   "uses": [
+    {
+     "id": "prodimo/OII_Lambda.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "OII_Lambda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": "e",
+     "text": "Coll stength of 0.88 & 0.59 & 1.16"
+    },
+    {
+     "id": "prodimo/OII_Lambda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "OII_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "Coll stength of 0.88 & 0.59 & 1.16"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "first pass (Claude): not a reference: collision strengths"
+  },
+  {
+   "key": "S++|coll strength 4 0 7 9",
+   "molecule": "S++",
+   "segment": "Coll strength= 4.0, 7.9",
+   "normalised": "coll strength 4 0 7 9",
+   "uses": [
+    {
+     "id": "prodimo/SIII_Lambda.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "SIII_Lambda.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": "e",
+     "text": "Coll strength= 4.0, 7.9"
+    },
+    {
+     "id": "prodimo/SIII_Lambda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "SIII_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "Coll strength= 4.0, 7.9"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "first pass (Claude): not a reference: collision strengths"
+  },
+  {
+   "key": "O|chianti 11 0 2 observed energies downloaded from online nist database 2 feb 2010",
+   "molecule": "O",
+   "segment": "CHIANTI 11.0.2: observed energies: downloaded from online NIST database, 2-Feb-2010",
+   "normalised": "chianti 11 0 2 observed energies downloaded from online nist database 2 feb 2010",
+   "uses": [
+    {
+     "id": "chianti/16O__o_1.dat/levels#1",
+     "database": "chianti",
+     "file": "16O__o_1.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: observed energies: downloaded from online NIST database, 2-Feb-2010; theoretical energies: Zatsarinny, O., & Tayal, S.S. 2003, ApJS, 148, 575; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young, 2-Feb-2010; A-values:  Froese Fischer, C., & Tachiev, G. 2004, ADNDT, 87, 1"
+    }
+   ],
+   "first_author": "Feb",
+   "authors": [],
+   "year": 2010,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Feb\" year:2010",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "first pass (Claude): not a reference: data from the NIST database"
+  },
+  {
+   "key": "p-H2CO|p h2co he from green 1991",
+   "molecule": "p-H2CO",
+   "segment": "p-H2CO - He from Green (1991)",
+   "normalised": "p h2co he from green 1991",
+   "uses": [
+    {
+     "id": "prodimo/p-h2co.dat/collisions/He",
+     "database": "prodimo",
+     "file": "p-h2co.dat",
+     "role": "collisions",
+     "partner": "He",
+     "named": null,
+     "text": "p-H2CO - He from Green (1991)"
+    }
+   ],
+   "first_author": "Green",
+   "authors": [],
+   "year": 1991,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Green\" year:1991",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "1991ApJS...76..979G",
+   "comment": "the same paper as for o-H2CO (Green 1991, ApJS 76, 979: H2CO-He rates, both symmetries)"
+  },
+  {
+   "key": "CO|34 13 1 4641e 18 1 2799e 18 1 3021e 18 1 4984e 18 1 9361e 18 2 7438e 18 4 0896e 18 6 2294e 18 9 6887e 18 1 5609e 17 1 4610e 15 1 2269e 14 8 1509e 14 2 0704e 13 4 6832e 13 1 0014e 12 1 5475e 12 2 0492e 12 2 4897e 12",
+   "molecule": "CO",
+   "segment": "34     13    1.4641e-18  1.2799e-18  1.3021e-18  1.4984e-18  1.9361e-18  2.7438e-18  4.0896e-18  6.2294e-18  9.6887e-18  1.5609e-17  1.4610e-15  1.2269e-14  8.1509e-14  2.0704e-13  4.6832e-13  1.0014e-12  1.5475e-12  2.0492e-12  2.4897e-12",
+   "normalised": "34 13 1 4641e 18 1 2799e 18 1 3021e 18 1 4984e 18 1 9361e 18 2 7438e 18 4 0896e 18 6 2294e 18 9 6887e 18 1 5609e 17 1 4610e 15 1 2269e 14 8 1509e 14 2 0704e 13 4 6832e 13 1 0014e 12 1 5475e 12 2 0492e 12 2 4897e 12",
+   "uses": [
+    {
+     "id": "prodimo/H-CO_lamda_LeiSong_ro-vibration.dat/collisions/ID 13",
+     "database": "prodimo",
+     "file": "H-CO_lamda_LeiSong_ro-vibration.dat",
+     "role": "collisions",
+     "partner": "ID 13",
+     "named": null,
+     "text": "34     13    1.4641e-18  1.2799e-18  1.3021e-18  1.4984e-18  1.9361e-18  2.7438e-18  4.0896e-18  6.2294e-18  9.6887e-18  1.5609e-17  1.4610e-15  1.2269e-14  8.1509e-14  2.0704e-13  4.6832e-13  1.0014e-12  1.5475e-12  2.0492e-12  2.4897e-12"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "no author or year found in the text: search by hand"
+  },
+  {
+   "key": "CF+|spectroscopy from cdms version 2 of feb 2010",
+   "molecule": "CF+",
+   "segment": "spectroscopy from CDMS version 2 of Feb 2010",
+   "normalised": "spectroscopy from cdms version 2 of feb 2010",
+   "uses": [
+    {
+     "id": "prodimo/CF+_Lambda.dat/levels",
+     "database": "prodimo",
+     "file": "CF+_Lambda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "spectroscopy from CDMS version 2 of Feb 2010"
+    }
+   ],
+   "first_author": "Feb",
+   "authors": [],
+   "year": 2010,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Feb\" year:2010",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "SciX found nothing for first author and year"
+  },
+  {
+   "key": "CH|spin rotation spectrum up to 1000 cm 1 above ground without hyperfine structure based on cdms v3 june 2015",
+   "molecule": "CH",
+   "segment": "! spin-rotation spectrum up to 1000 cm^-1 above ground without hyperfine structure; based on CDMS v3 (June 2015)",
+   "normalised": "spin rotation spectrum up to 1000 cm 1 above ground without hyperfine structure based on cdms v3 june 2015",
+   "uses": [
+    {
+     "id": "prodimo/CH_Lambda.dat/levels",
+     "database": "prodimo",
+     "file": "CH_Lambda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "! spin-rotation spectrum up to 1000 cm^-1 above ground without hyperfine structure; based on CDMS v3 (June 2015)"
+    }
+   ],
+   "first_author": "June",
+   "authors": [],
+   "year": 2015,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^June\" year:2015",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "SciX found nothing for first author and year"
+  },
+  {
+   "key": "CO2|co2 h2",
+   "molecule": "CO2",
+   "segment": "CO2-H2",
+   "normalised": "co2 h2",
+   "uses": [
+    {
+     "id": "prodimo/CO2_rovib_Bosman2017.dat/collisions/H2",
+     "database": "prodimo",
+     "file": "CO2_rovib_Bosman2017.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": null,
+     "text": "CO2-H2"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "no author or year found in the text: search by hand"
+  },
+  {
+   "key": "CO|34 4 1 4167e 17 9 5163e 18 7 6790e 18 7 0813e 18 7 4900e 18 9 0974e 18 1 2195e 17 1 7109e 17 2 4378e 17 3 5149e 17 1 5472e 15 1 1218e 14 6 5806e 14 1 5551e 13 3 1948e 13 6 0592e 13 8 8003e 13 1 1384e 12 1 3802e 12",
+   "molecule": "CO",
+   "segment": "34      4    1.4167e-17  9.5163e-18  7.6790e-18  7.0813e-18  7.4900e-18  9.0974e-18  1.2195e-17  1.7109e-17  2.4378e-17  3.5149e-17  1.5472e-15  1.1218e-14  6.5806e-14  1.5551e-13  3.1948e-13  6.0592e-13  8.8003e-13  1.1384e-12  1.3802e-12",
+   "normalised": "34 4 1 4167e 17 9 5163e 18 7 6790e 18 7 0813e 18 7 4900e 18 9 0974e 18 1 2195e 17 1 7109e 17 2 4378e 17 3 5149e 17 1 5472e 15 1 1218e 14 6 5806e 14 1 5551e 13 3 1948e 13 6 0592e 13 8 8003e 13 1 1384e 12 1 3802e 12",
+   "uses": [
+    {
+     "id": "prodimo/H-CO_lamda_LeiSong_ro-vibration.dat/collisions/e",
+     "database": "prodimo",
+     "file": "H-CO_lamda_LeiSong_ro-vibration.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "34      4    1.4167e-17  9.5163e-18  7.6790e-18  7.0813e-18  7.4900e-18  9.0974e-18  1.2195e-17  1.7109e-17  2.4378e-17  3.5149e-17  1.5472e-15  1.1218e-14  6.5806e-14  1.5551e-13  3.1948e-13  6.0592e-13  8.8003e-13  1.1384e-12  1.3802e-12"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": 1948,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "no author or year found in the text: search by hand"
+  },
+  {
+   "key": "CO|35 3 6 6166e 17 3 2961e 17 2 2571e 17 1 8453e 17 1 7507e 17 1 9048e 17 2 2972e 17 2 9363e 17 3 8644e 17 5 2000e 17 1 7641e 15 1 2877e 14 7 8380e 14 1 8354e 13 3 6116e 13 6 4361e 13 8 9855e 13 1 1312e 12 1 3437e 12",
+   "molecule": "CO",
+   "segment": "35      3    6.6166e-17  3.2961e-17  2.2571e-17  1.8453e-17  1.7507e-17  1.9048e-17  2.2972e-17  2.9363e-17  3.8644e-17  5.2000e-17  1.7641e-15  1.2877e-14  7.8380e-14  1.8354e-13  3.6116e-13  6.4361e-13  8.9855e-13  1.1312e-12  1.3437e-12",
+   "normalised": "35 3 6 6166e 17 3 2961e 17 2 2571e 17 1 8453e 17 1 7507e 17 1 9048e 17 2 2972e 17 2 9363e 17 3 8644e 17 5 2000e 17 1 7641e 15 1 2877e 14 7 8380e 14 1 8354e 13 3 6116e 13 6 4361e 13 8 9855e 13 1 1312e 12 1 3437e 12",
+   "uses": [
+    {
+     "id": "prodimo/H-CO_lamda_LeiSong_ro-vibration.dat/collisions/ID 31",
+     "database": "prodimo",
+     "file": "H-CO_lamda_LeiSong_ro-vibration.dat",
+     "role": "collisions",
+     "partner": "ID 31",
+     "named": null,
+     "text": "35      3    6.6166e-17  3.2961e-17  2.2571e-17  1.8453e-17  1.7507e-17  1.9048e-17  2.2972e-17  2.9363e-17  3.8644e-17  5.2000e-17  1.7641e-15  1.2877e-14  7.8380e-14  1.8354e-13  3.6116e-13  6.4361e-13  8.9855e-13  1.1312e-12  1.3437e-12"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": 2000,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "no author or year found in the text: search by hand"
+  },
+  {
+   "key": "HF|pure rot from jpl vib rot from hitran",
+   "molecule": "HF",
+   "segment": "pure-rot from JPL, vib-rot from HITRAN",
+   "normalised": "pure rot from jpl vib rot from hitran",
+   "uses": [
+    {
+     "id": "prodimo/HF_Lambda.dat/file",
+     "database": "prodimo",
+     "file": "HF_Lambda.dat",
+     "role": "file",
+     "partner": null,
+     "named": null,
+     "text": "pure-rot from JPL, vib-rot from HITRAN"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "no author or year found in the text: search by hand"
+  },
+  {
+   "key": "O2|from the 2010 update of the combined jpl+cdms databases",
+   "molecule": "O2",
+   "segment": "from the 2010 update of the combined JPL+CDMS databases",
+   "normalised": "from the 2010 update of the combined jpl+cdms databases",
+   "uses": [
+    {
+     "id": "prodimo/O2_Lambda.dat/levels",
+     "database": "prodimo",
+     "file": "O2_Lambda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "from the 2010 update of the combined JPL+CDMS databases"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": 2010,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "no author or year found in the text: search by hand"
+  },
+  {
+   "key": "'OH|exomol yousefi bernath revised data v max 13 in x state",
+   "molecule": "'OH",
+   "segment": "ExoMol/Yousefi-Bernath revised data; v(max)=13 in X state '",
+   "normalised": "exomol yousefi bernath revised data v max 13 in x state",
+   "uses": [
+    {
+     "id": "prodimo/OH_zeno_Lambda.dat/levels",
+     "database": "prodimo",
+     "file": "OH_zeno_Lambda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "ExoMol/Yousefi-Bernath revised data; v(max)=13 in X state '"
+    }
+   ],
+   "first_author": "Yousefi-Bernath",
+   "authors": [],
+   "year": null,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "no author or year found in the text: search by hand"
+  },
+  {
+   "key": "Si+|chianti version not stated file from 2011",
+   "molecule": "Si+",
+   "segment": "CHIANTI (version not stated, file from 2011)",
+   "normalised": "chianti version not stated file from 2011",
+   "uses": [
+    {
+     "id": "prodimo/SiII_CHIANTI_Lambda.dat/collisions/e#1",
+     "database": "prodimo",
+     "file": "SiII_CHIANTI_Lambda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI (version not stated, file from 2011), Dere et al. (1997) A&AS 125, 149 https://scixplorer.org/abs/1997A%26AS..125..149D"
+    }
+   ],
+   "first_author": null,
+   "authors": [],
+   "year": 2011,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "",
+   "candidates": [],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "skip",
+   "comment": "no author or year found in the text: search by hand"
   }
  ]
 }
