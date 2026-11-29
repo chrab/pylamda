@@ -44,6 +44,11 @@ Options:
 ``--format text|json``
    Output format. JSON is a list with one entry per file: ``path``, ``readable``,
    ``error`` and ``issues``.
+``--stdin-filename PATH``
+   Read the file from standard input and use ``PATH`` as its name, in the messages and
+   for the reference catalogue (F03). Editors use it to check text that is not saved
+   (``pylamda check --format json --stdin-filename CO.dat < CO.dat``). The file name ``-``
+   also reads standard input (with the name ``-`` if this option is not given).
 ``--statistics``
    Show the number of issues and files per code instead of each issue.
 ``--list-codes``

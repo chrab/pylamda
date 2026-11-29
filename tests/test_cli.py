@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import subprocess
 import sys
@@ -127,6 +128,33 @@ def test_json_output(files, capsys):
     ]
     assert out[0]["issues"][0]["code"] == "C02" and out[0]["issues"][0]["line"] == 19
     assert out[1]["issues"][0]["code"] == "S06" and out[2]["issues"] == []
+
+
+def _stdin(monkeypatch, text: str) -> None:
+    """Make ``text`` the standard input (with a byte buffer, as a real stdin has)."""
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(text.encode("utf-8")), encoding="utf-8"))
+
+
+def test_stdin(files, capsys, monkeypatch):
+    # --stdin-filename alone reads standard input; the issues are the same as for the file
+    _stdin(monkeypatch, files["warning"].read_text())
+    assert main(["check", "--format", "json", "--stdin-filename", "edited.dat"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert main(["check", "--format", "json", str(files["warning"])]) == 0
+    from_file = json.loads(capsys.readouterr().out)
+    assert out[0]["path"] == "edited.dat"
+    assert out[0]["issues"] == from_file[0]["issues"]
+    # "-" without a name, together with a file
+    _stdin(monkeypatch, files["error"].read_text())
+    assert main(["check", "-", str(files["clean"])]) == 1
+    assert capsys.readouterr().out.startswith("-:")
+    # text that does not read
+    _stdin(monkeypatch, files["broken"].read_text())
+    assert main(["check", "--stdin-filename", "b.dat"]) == 2
+    assert "b.dat: not readable" in capsys.readouterr().out
+    # standard input only once
+    assert main(["check", "-", "-"]) == 2
+    assert "only once" in capsys.readouterr().err
 
 
 def test_statistics(files, capsys):

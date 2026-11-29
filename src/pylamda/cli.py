@@ -62,7 +62,13 @@ def _parser() -> argparse.ArgumentParser:
         description="Check LAMDA files against the standard. Exit code: 0 = no errors, 1 = errors, "
         "2 = a file cannot be read.",
     )
-    check.add_argument("files", nargs="*", metavar="FILE", help="LAMDA files")
+    check.add_argument("files", nargs="*", metavar="FILE", help="LAMDA files ('-' reads standard input)")
+    check.add_argument(
+        "--stdin-filename",
+        metavar="PATH",
+        help="read the file from standard input and use PATH as its name (messages, reference catalogue); "
+        "for editors that check unsaved text",
+    )
     check.add_argument(
         "--select", action="append", metavar="CODES", help="report only these codes (comma-separated prefixes: C,F01)"
     )
@@ -350,16 +356,25 @@ def _check(args: argparse.Namespace) -> int:
     if args.list_codes:
         _list_codes()
         return 0
-    if not args.files:
+    files = args.files or (["-"] if args.stdin_filename else [])
+    if not files:
         print("pylamda check: no files given", file=sys.stderr)
+        return 2
+    if files.count("-") > 1:
+        print("pylamda check: standard input ('-') can be given only once", file=sys.stderr)
         return 2
     stream = args.format == "text" and not args.statistics  # text: each file as soon as it is checked
     results = []  # (path, readable, error text, issues)
     skipped = 0  # files that are not LAMDA files, with --skip-non-lamda
-    for path in args.files:
+    for path in files:
+        source: str | LamdaData = path
         try:
+            if path == "-":
+                path = args.stdin_filename or "-"
+                text = sys.stdin.buffer.read().decode("utf-8", errors="replace")  # as read() opens files
+                source = read_string(text, path)
             issues = verify(
-                path,
+                source,
                 physics=True if args.physics else False if args.no_physics else None,
                 select=_codes(args.select) or None,
                 ignore=_codes(args.ignore),
