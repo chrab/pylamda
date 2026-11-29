@@ -34,8 +34,8 @@ from pathlib import Path
 
 from .bib import HttpClient, reference_papers
 from .catalogue import YEAR as _YEAR
-from .catalogue import Catalogue, normalise, parse
-from .model import LamdaData, partner_name
+from .catalogue import Catalogue, CatalogueHit, normalise, parse, reference_segments
+from .model import LamdaData, partner_name, split_partner_line
 from .reader import read
 from .references import find_bibcodes, find_dois
 
@@ -691,6 +691,155 @@ def search_references(
             g.hints = [h for h in file_hints(datas[g._path], "comment in the file") if hint_matches(g, h)]  # noqa: SLF001
     search(groups, client)
     return groups
+
+
+def line_reference(line: str, partner: str | None = None) -> str:
+    """The reference text of a file line: of a partner line (with ``partner``), or of a comment line.
+
+    Parameters
+    ----------
+    line : str
+        The line.
+    partner : str or None, optional
+        The partner of the block, if the line is a partner line.
+
+    Returns
+    -------
+    str
+        The reference text (a partner line: after ``Ref:`` or ``!``, see
+        :func:`~pylamda.model.split_partner_line`; a comment line: without the ``!``).
+    """
+    stripped = line.strip()
+    if partner and stripped[:1].isdigit():
+        return split_partner_line(stripped)[1]
+    return stripped.lstrip("!").strip()
+
+
+def _text_segments(text: str, line: str | None, partner: str | None) -> list[tuple[str, bool]]:
+    """The papers of ``text``; with ``line``, each one replaced by the paper of the line's reference that holds it."""
+    own = reference_segments(text) or ([(text.strip(), False)] if text.strip() else [])
+    if not line:
+        return own
+    full = reference_segments(line_reference(line, partner))
+    out: list[tuple[str, bool]] = []
+    for seg, has_id in own:
+        norm = normalise(seg)
+        match = [f for f in full if norm and (norm in normalise(f[0]) or normalise(f[0]) in norm)]
+        for m in match[:1] or [(seg, has_id)]:
+            if m not in out:
+                out.append(m)
+    return out
+
+
+@dataclass
+class TextResult:
+    """The result of :func:`search_text` for one cited paper of the text.
+
+    Attributes
+    ----------
+    group : Group
+        The parsed citation, with the SciX candidates and the proposal (empty if the
+        catalogue knows the paper or the text names it with an identifier).
+    has_id : bool
+        The text names the paper with an identifier (DOI, SciX/ADS link, arXiv ID).
+    catalogue : CatalogueHit or None
+        The paper in the reference catalogue, if there.
+    """
+
+    group: Group
+    has_id: bool = False
+    catalogue: CatalogueHit | None = None
+
+    def as_dict(self) -> dict:
+        """The result as a JSON-compatible dict (for ``pylamda ref-search --format json``)."""
+        g = self.group
+        hit = self.catalogue
+        return {
+            "segment": g.segment,
+            "first_author": g.first_author,
+            "year": g.year,
+            "has_id": self.has_id,
+            "catalogue": None
+            if hit is None
+            else {"key": hit.key, "bibcode": hit.bibcode, "doi": hit.doi, "match": hit.match},
+            "query": g.query,
+            "proposal": g.proposal,
+            "proposal_reason": g.proposal_reason,
+            "candidates": g.candidates,
+            "comment": g.comment,
+        }
+
+
+def search_text(
+    text: str,
+    molecule: str,
+    *,
+    client: HttpClient | None,
+    partner: str | None = None,
+    file: str | None = None,
+    catalogue: Catalogue | None = None,
+    line: str | None = None,
+) -> list[TextResult]:
+    """SciX candidates for a reference text given directly (e.g. selected in an editor).
+
+    The text is split into the papers it cites (:func:`~pylamda.catalogue.reference_segments`).
+    With ``line`` (the file line the text is part of), the papers are those of the line's
+    reference text that contain the text: "Flower (2001)" selected in
+    ``2 CO + p-H2 ! from Flower (2001) & Wernli et al. (2006)`` is the paper
+    "from Flower (2001)", as the catalogue knows it. For each paper: the catalogue is
+    asked first; only a paper that is not there and has no identifier is searched in SciX
+    (:func:`search`, without web hints). Nothing is written.
+
+    Parameters
+    ----------
+    text : str
+        The reference text, e.g. ``"Flower (2001)"`` or a whole partner reference.
+    molecule : str
+        The molecule of the file (for the scores and the catalogue).
+    client : HttpClient or None
+        The HTTP client with the user's SciX token; None: no SciX search (catalogue only).
+    partner : str or None, optional
+        The collision partner by ID (``"p-H2"``) if the text is a partner reference; else
+        the text is taken as the level reference.
+    file : str or None, optional
+        The file name (for the catalogue lookup by place).
+    catalogue : Catalogue or None, optional
+        The reference catalogue; None: not used.
+    line : str or None, optional
+        The whole file line the text is part of: a partner line (with ``partner``) or a
+        comment line.
+
+    Returns
+    -------
+    list of TextResult
+        One result per cited paper, in text order.
+    """
+    role = "collisions" if partner else "levels"
+    name = Path(file).name if file else None
+    out = []
+    for segment, has_id in _text_segments(text, line, partner):
+        norm = normalise(segment)
+        group = Group(key=f"{molecule}|{norm}", molecule=molecule, segment=segment, normalised=norm)
+        for k, v in parse(segment).items():
+            setattr(group, k, v)
+        group.uses.append(
+            Use(id=f"user/{name or '-'}/{role}" + (f"/{partner}" if partner else ""), database="user",
+                file=name or "", role=role, partner=partner, named=None, text=text)
+        )  # fmt: skip
+        hit = None
+        if catalogue is not None:
+            hit = catalogue.find(segment, molecule=molecule, file=name, role=role, partner=partner)
+        result = TextResult(group, has_id, hit)
+        if has_id:
+            group.comment = "the text names this paper with an identifier"
+        elif hit is not None:
+            group.comment = "in the reference catalogue" if hit.key else "reviewed for the catalogue: not in SciX"
+        elif client is None:
+            group.comment = "not in the reference catalogue; no SciX token for a search"
+        else:
+            search([group], client)
+        out.append(result)
+    return out
 
 
 def merge_review(groups: list[Group], path: Path) -> list[Group]:
