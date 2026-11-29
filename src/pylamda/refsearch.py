@@ -48,6 +48,10 @@ ELEMENTS = {
     "S": "sulfur", "Cl": "chlorine", "Ar": "argon", "K": "potassium", "Ca": "calcium", "Fe": "iron",
 }  # fmt: skip
 _ROMAN = ["i", "ii", "iii", "iv", "v", "vi"]
+# element symbols up to Kr: an ion in spectroscopic notation in a title ("Ar XII")
+_SYMBOLS = ("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr").split()
+_ION_NOTATION = re.compile(rf"(?<![A-Za-z0-9])({'|'.join(sorted(_SYMBOLS, key=len, reverse=True))}) "
+                           r"(X{0,3}(?:IX|IV|V?I{0,3}))(?![A-Za-z0-9])")  # fmt: skip
 # words in a title that name a collision partner
 _PARTNER_WORDS = {
     "H2": ("h2", "molecular hydrogen"),
@@ -63,6 +67,9 @@ _SCORE_FOR_PROPOSAL = ("volume", "page")
 YEAR_AFTER_PENALTY = 0.05
 # a "best candidate" proposal: species in the title, a minimum score and a clear lead
 BEST_MIN_SCORE = 0.3
+# an atom or ion: the title names an ion of another element ("Ar XII" for Ne++), e.g.
+# for a wrong page in the citation; more than volume + page of the wrong paper lead by
+OTHER_ELEMENT_PENALTY = 0.3
 BEST_MARGIN = 0.15
 BEST_REASON = "best candidate: species in the title, clear lead (check it)"
 # proposals and skips entered by a first pass of an assistant: confirmed only on request
@@ -173,6 +180,20 @@ def title_match(molecule: str, title: str) -> int:
     if any(re.search(p, t) for p in other):
         return -1
     return 0
+
+
+def other_elements(molecule: str, title: str) -> list[str]:
+    """The ions of other elements that a title names, for an atom or ion; else empty.
+
+    Only the spectroscopic notation (``Ar XII``), case-sensitive, and only if the title
+    does not name the species itself (a paper on ``Ne III and Ar XII`` is fine).
+    """
+    base = re.sub(r"^(?:ortho|para|meta|[opmaecl])-", "", molecule, flags=re.I).rstrip("+-")
+    if base not in ELEMENTS or title_match(molecule, title) > 0:
+        return []
+    plain = html.unescape(re.sub(r"<[^>]+>", "", title))
+    ions = [f"{m.group(1)} {m.group(2)}" for m in _ION_NOTATION.finditer(plain) if m.group(2)]
+    return [i for i in dict.fromkeys(ions) if i.split()[0] != base]
 
 
 # ------------------------------------------------------------------- hints
@@ -386,6 +407,9 @@ def score(group: Group, doc: dict) -> tuple[float, list[str]]:
         s, why = s + 0.2, [*why, f"{group.molecule} in title"]
     elif m < 0:
         s, why = s - 0.15, [*why, f"title about another charge state of {group.molecule}"]
+    others = other_elements(group.molecule, title)
+    if others:
+        s, why = s - OTHER_ELEMENT_PENALTY, [*why, f"title about another element ({', '.join(others)})"]
     partners = {u.named or u.partner for u in group.uses} | {u.partner for u in group.uses}
     t = normalise_title(title)
     if any(w in t for p in partners if p for w in _PARTNER_WORDS.get(p, ())):
@@ -438,6 +462,8 @@ def search(groups: list[Group], client: HttpClient, rows: int = 25, keep: int = 
         if g.authors:  # "Yan & Babb (2023)": first author and the named co-authors
             coauthors = " ".join(f'author:"{a}"' for a in g.authors)
             extra.append(f'author:"^{g.first_author}" {coauthors} year:{years}')
+            # the same names in any order: "Bhatia & Landi" for a paper of Landi & Bhatia
+            extra.append(f'author:"{g.first_author}" {coauthors} year:{years}')
         # common names: also the papers with the species in title or abstract (Green 1986 for CH3CN)
         terms = page_names(g.molecule)[-1:]
         base = re.sub(r"[+-]+$", "", terms[0])
@@ -445,8 +471,10 @@ def search(groups: list[Group], client: HttpClient, rows: int = 25, keep: int = 
             terms.append(ELEMENTS[base])
         species = " OR ".join(f'abs:"{x}" OR title:"{x}"' for x in dict.fromkeys(terms))
         extra.append(f'author:"^{g.first_author}" year:{years} ({species})')
-        if g.volume and g.page:  # by volume, page and year: also with a misspelt author name
-            extra.append(f"volume:{g.volume} page:{g.page} year:{years}")
+        if g.volume and g.page:  # by journal, volume, page and year: also with a misspelt author name
+            # (volume and page are only read after a journal; without it, papers of other journals)
+            journal = f'bibstem:"{g.bibstem}" ' if g.bibstem else ""
+            extra.append(f"{journal}volume:{g.volume} page:{g.page} year:{years}")
         for query in extra:
             for d in client.scix_search(query, _FIELDS)[:rows]:
                 if d["bibcode"] not in known:
@@ -474,8 +502,8 @@ def propose(group: Group) -> None:
     """Pre-fill the proposal where the match is clear.
 
     Clear: a hint (LAMDA/EMAA page, the file's comments) names the paper for the same
-    first author and year; or volume and page of the text match the top candidate, and
-    no other candidate matches them.
+    first author and year; or volume and page of the text match the top candidate, no
+    other candidate matches them, and its title does not name an ion of another element.
     """
     group.proposal, group.proposal_reason = None, ""
     named = [c for c in group.candidates if "named by a hint" in c["why"]]
@@ -484,6 +512,7 @@ def propose(group: Group) -> None:
         group.proposal, group.proposal_reason = named[0]["bibcode"], f"named by: {', '.join(sources)}"
         return
     vp = [c for c in group.candidates if all(w in c["why"].split(", ") for w in _SCORE_FOR_PROPOSAL)]
+    vp = [c for c in vp if "title about another element" not in c["why"]]  # a wrong page in the text
     if len(vp) > 1:  # the same volume and page in several journals: the right journal or first author
         vp = [c for c in vp if {"journal", "first author"} & set(c["why"].split(", "))]
     if len(vp) == 1:

@@ -55,6 +55,9 @@ JOURNALS = {
     "jqsrt": "JQSRT",
     "chem. phys. lett.": "CPL",
     "mol. phys.": "MolPh",
+    "adndt": "ADNDT",
+    "at. data nucl. data tables": "ADNDT",
+    "atomic data and nuclear data tables": "ADNDT",
 }
 _JOURNAL = re.compile("|".join(re.escape(j) for j in sorted(JOURNALS, key=len, reverse=True)), re.I)
 YEAR = re.compile(r"\b(19\d\d|20\d\d)[a-z]?\b")

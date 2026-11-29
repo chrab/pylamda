@@ -67,6 +67,8 @@ class FakeClient:
             ("Staemmler", ["Flower"], 1991, "JPhB", "24", "2343"),
         ),
         ("Lique et al. 2010, J. Chem. Phys., 132, 024303", ("Lique", [], 2010, "JChPh", "132", "24303")),
+        ("Bhatia & Landi, 2005, ADNDT, 89, 139", ("Bhatia", ["Landi"], 2005, "ADNDT", "89", "139")),
+        ("Cheng K.T., Kim Y.-K., 1979, ADNDT 24, 111", ("Cheng", ["Kim"], 1979, "ADNDT", "24", "111")),
     ],
 )
 def test_parse(text, parsed):
@@ -263,6 +265,68 @@ def test_next_year_scores_lower():
     after, why = cat.score(g, {**doc, "year": "2024"})
     assert after == round(exact - refsearch.YEAR_AFTER_PENALTY, 2) and "year + 1" in why
     assert cat.score(g, {**doc, "year": "2022"})[0] == exact  # only the year after is marked
+
+
+# ADNDT 89, 139 is the Ar XII paper; the Ne III paper of the same authors is 89, 195, Landi first
+LANDI_NE3 = {"bibcode": "2005ADNDT..89..195L", "author": ["Landi, E.", "Bhatia, A. K."], "year": "2005",
+             "volume": "89", "page": ["195"], "title": ["Atomic data and spectral line intensities for Ne III"],
+             "doctype": "article", "property": ["ARTICLE", "REFEREED"]}  # fmt: skip
+EISSNER_AR12 = {**LANDI_NE3, "bibcode": "2005ADNDT..89..139E", "page": ["139"],
+                "author": ["Eissner, W.", "Landi, E.", "Bhatia, A. K."],
+                "title": ["Atomic data and spectral line intensities for Ar XII"]}  # fmt: skip
+
+
+class OrderClient:
+    """SciX: Bhatia first finds nothing; the names in any order and volume/page find the papers."""
+
+    def __init__(self):
+        self.queries = []
+
+    def scix_search(self, query, fields):
+        self.queries.append(query)
+        if query == 'author:"Bhatia" author:"Landi" year:2005-2006':
+            return [LANDI_NE3, EISSNER_AR12]
+        if query == 'bibstem:"ADNDT" volume:89 page:139 year:2005-2006':
+            return [EISSNER_AR12]
+        return []
+
+
+def test_search_names_in_any_order_and_wrong_page():
+    """'Bhatia & Landi, 2005, ADNDT, 89, 139': Landi & Bhatia on Ne III, not the Ar XII paper of the page."""
+    seg = "Bhatia & Landi, 2005, ADNDT, 89, 139"
+    g = cat.Group(key="k", molecule="Ne++", segment=seg, normalised="", **cat.parse(seg))
+    client = OrderClient()
+    cat.search([g], client)
+    assert 'author:"Bhatia" author:"Landi" year:2005-2006' in client.queries
+    assert 'bibstem:"ADNDT" volume:89 page:139 year:2005-2006' in client.queries
+    top, ar12 = g.candidates
+    assert top["bibcode"] == "2005ADNDT..89..195L" and "first author" not in top["why"]
+    assert "title about another element (Ar XII)" in ar12["why"]
+    # volume and page match only the Ar XII paper: no "volume and page match" proposal for it
+    assert (g.proposal, g.proposal_reason) == ("2005ADNDT..89..195L", cat.BEST_REASON)
+
+
+@pytest.mark.parametrize(
+    ("molecule", "title", "expected"),
+    [
+        ("Ne++", "Atomic data and spectral line intensities for Ar XII", ["Ar XII"]),
+        ("Ne++", "Atomic data for Ne III and Ar XII", []),  # names the species itself
+        ("Ne++", "Atomic data for Ne IV", []),  # the same element: another charge state, not this
+        ("Ne++", "Collision strengths for Fe<SUP>+</SUP>", []),  # only the spectroscopic notation
+        ("CO", "Excitation of CO and C I", []),  # only for an atom or ion
+        ("O", "Fine structure of S I, Si II and Ar III", ["S I", "Si II", "Ar III"]),
+        ("O", "Paper I: O-atom collisions", []),  # "I" alone is not an element here
+    ],
+)
+def test_other_elements(molecule, title, expected):
+    assert refsearch.other_elements(molecule, title) == expected
+
+
+def test_other_element_scores_lower():
+    g = cat.Group(key="k", molecule="Ne++", segment="", normalised="")
+    plain = cat.score(g, {"bibcode": "x", "title": ["Atomic data for neutral atoms"]})[0]
+    other, why = cat.score(g, {"bibcode": "x", "title": ["Atomic data for Ar XII"]})
+    assert other == round(plain - refsearch.OTHER_ELEMENT_PENALTY, 2) and "title about another element" in why[-1]
 
 
 def test_is_first_author():

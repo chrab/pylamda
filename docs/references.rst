@@ -77,9 +77,17 @@ without an identifier (the rule of F03, :doc:`checks`) that the catalogue does n
 with the same method as the catalogue
 tool (:mod:`pylamda.refsearch`): hints from the file's comments and the LAMDA/EMAA
 molecule pages, SciX queries by author and year, first author and co-authors
-("Yan & Babb 2023"), species, volume and page, scored candidates and proposals. All
+("Yan & Babb 2023"), the same names in any order, species, journal with volume and page,
+scored candidates and proposals. All
 queries but the first one also take the year after the cited one: a preprint is often
 cited before the journal year. Such a candidate scores a little lower (``year + 1``).
+
+Citations are not always right. "Bhatia & Landi, 2005, ADNDT, 89, 139" in the CHIANTI
+files of Ne III names the authors in the wrong order and the page of their Ar XII paper.
+The query with the names in any order finds the Ne III paper (2005ADNDT..89..195L, Landi
+first). For an atom or ion, a title that names an ion of another element in spectroscopic
+notation ("Ar XII") scores 0.3 lower (``title about another element``), and its volume
+and page do not give a proposal.
 
 .. code-block:: bash
 
