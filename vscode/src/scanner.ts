@@ -104,12 +104,16 @@ export interface CollisionBlock {
   ntemp?: Value<number>;
   temps: number[];
   tempsLine?: number;
+  /** Last line of the temperatures. */
+  tempsEnd?: number;
   /** Last comment line before the first rate row (usually the column header), if any. */
   ratesHeader?: number;
   /** First and last line of the rate rows; undefined if there are none. */
   rates?: Span;
   /** Number of complete rate rows. */
   nrates: number;
+  /** The first line of each complete rate row (as `nrates`). */
+  rowLines: number[];
   /** From the partner line to the last line of the block. */
   span: Span;
   /** The block is after the declared number of blocks. */
@@ -362,6 +366,7 @@ export function scan(lines: readonly string[]): ScanResult {
             text: text.replace(/^\S+\s*/, ""),
             temps: [],
             nrates: 0,
+            rowLines: [],
             span: { start: i, end: i },
             extra: res.npart !== undefined && res.blocks.length >= res.npart.value,
           };
@@ -391,6 +396,7 @@ export function scan(lines: readonly string[]): ScanResult {
             break;
           }
           block.tempsLine ??= i;
+          block.tempsEnd = i;
           block.temps.push(...toks.map(num));
           blockEnd(block, i);
           const nt = block.ntemp?.value;
@@ -428,6 +434,7 @@ export function scan(lines: readonly string[]): ScanResult {
           rowValues += toks.length;
           if (rowValues >= need) {
             block.nrates += 1;
+            block.rowLines.push(rowStart);
             rowValues = 0;
             block.rates = { start: block.rates?.start ?? rowStart, end: i };
           }

@@ -4,6 +4,8 @@
 
 import * as vscode from "vscode";
 import { PylamdaChecker } from "./diagnostics";
+import { hoverText, inlayHints } from "./info";
+import { levelByIndex, targetAt } from "./locate";
 import { DEFAULT_OPTIONS, folds, NodeKind, outline, OutlineNode, OutlineOptions } from "./outline";
 import { scan, ScanResult } from "./scanner";
 
@@ -105,6 +107,41 @@ export function activate(context: vscode.ExtensionContext): void {
           (f) => new vscode.FoldingRange(f.start, f.end, f.comment ? vscode.FoldingRangeKind.Comment : undefined),
         ),
     }),
+    vscode.languages.registerHoverProvider(selector, {
+      provideHover: (doc, pos) => {
+        const s = cache.get(doc);
+        const t = targetAt(s, (i) => doc.lineAt(i).text, pos.line, pos.character);
+        const text = t && hoverText(s, t);
+        if (!t || !text) {
+          return undefined;
+        }
+        return new vscode.Hover(new vscode.MarkdownString(text), new vscode.Range(pos.line, t.tok.start, pos.line, t.tok.end));
+      },
+    }),
+    vscode.languages.registerDefinitionProvider(selector, {
+      provideDefinition: (doc, pos) => {
+        const s = cache.get(doc);
+        const t = targetAt(s, (i) => doc.lineAt(i).text, pos.line, pos.character);
+        const row = t?.kind === "levelRef" ? levelByIndex(s, t.level) : undefined;
+        return row ? new vscode.Location(doc.uri, doc.lineAt(row.line).range) : undefined;
+      },
+    }),
+    vscode.languages.registerInlayHintsProvider(selector, {
+      provideInlayHints: (doc, range) => {
+        const cfg = vscode.workspace.getConfiguration("lamda.inlayHints");
+        const opt = {
+          partnerNames: cfg.get<boolean>("partnerNames", true),
+          temperatures: cfg.get<boolean>("temperatures", false),
+        };
+        const getLine = (i: number): string => doc.lineAt(i).text;
+        return inlayHints(cache.get(doc), getLine, range.start.line, range.end.line, opt).map((h) => {
+          const hint = new vscode.InlayHint(new vscode.Position(h.line, h.ch), h.label, vscode.InlayHintKind.Type);
+          hint.paddingLeft = !h.before;
+          hint.paddingRight = h.before;
+          return hint;
+        });
+      },
+    }),
     vscode.commands.registerCommand("lamda.check", () => {
       const doc = vscode.window.activeTextEditor?.document;
       if (doc) {
@@ -119,6 +156,9 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
     vscode.window.onDidChangeActiveTextEditor(updateStatus),
     vscode.workspace.onDidChangeTextDocument((e) => {
+      if (e.contentChanges.length > 0) {
+        checker.changed(e.document);
+      }
       // Debounced: a scan of a large file (10^5 rate rows) takes a noticeable time.
       if (e.document.languageId === "lamda" && e.document === vscode.window.activeTextEditor?.document) {
         clearTimeout(statusTimer);
@@ -127,7 +167,7 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
     { dispose: () => clearTimeout(statusTimer) },
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration("lamda.pylamda")) {
+      if (e.affectsConfiguration("lamda.pylamda") || e.affectsConfiguration("lamda.inlayHints")) {
         vscode.workspace.textDocuments.forEach((doc) => checker.check(doc));
       }
     }),

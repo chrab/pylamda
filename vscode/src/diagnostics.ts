@@ -1,8 +1,9 @@
 /**
  * Diagnostics from `pylamda check --format json`.
  *
- * The check runs on the saved file (on open and on save). pylamda is the only source of
- * the checks; the extension does not repeat them.
+ * The check runs on the text in the editor (`--stdin-filename`), on open, on save and
+ * while typing (debounced). With an older pylamda without `--stdin-filename`, it runs on
+ * the saved file. pylamda is the only source of the checks; the extension does not repeat them.
  */
 
 import { execFile } from "child_process";
@@ -83,13 +84,46 @@ function command(): { file: string; args: string[] } {
 export class PylamdaChecker implements vscode.Disposable {
   private readonly collection = vscode.languages.createDiagnosticCollection("pylamda");
   private readonly running = new Map<string, AbortController>();
+  private readonly timers = new Map<string, ReturnType<typeof setTimeout>>();
   private warnedMissing = false;
+  /** False after pylamda rejected `--stdin-filename` (older version). */
+  private stdinSupported = true;
 
   constructor(private readonly log: vscode.OutputChannel) {}
 
-  /** Check a document (saved content) and replace its diagnostics. */
+  /** Check a document after a change, after a pause in typing (setting `lamda.pylamda.run`). */
+  changed(doc: vscode.TextDocument): void {
+    if (doc.languageId !== "lamda") {
+      return;
+    }
+    const cfg = vscode.workspace.getConfiguration("lamda");
+    const key = doc.uri.toString();
+    // The diagnostics of the old text are wrong after a change: stop a running check.
+    this.running.get(key)?.abort();
+    clearTimeout(this.timers.get(key));
+    if (
+      cfg.get<string>("pylamda.run", "onType") !== "onType" ||
+      !this.stdinSupported ||
+      doc.lineCount > cfg.get<number>("pylamda.maxLinesOnType", 100_000)
+    ) {
+      return;
+    }
+    this.timers.set(
+      key,
+      setTimeout(() => {
+        this.timers.delete(key);
+        this.check(doc);
+      }, cfg.get<number>("pylamda.delay", 800)),
+    );
+  }
+
+  /** Check a document and replace its diagnostics. */
   check(doc: vscode.TextDocument): void {
-    if (doc.languageId !== "lamda" || doc.uri.scheme !== "file") {
+    const useStdin = this.stdinSupported;
+    if (doc.languageId !== "lamda" || doc.isClosed) {
+      return;
+    }
+    if (doc.uri.scheme !== "file" && !(useStdin && doc.uri.scheme === "untitled")) {
       return;
     }
     if (!vscode.workspace.getConfiguration("lamda").get<boolean>("pylamda.enable", true)) {
@@ -102,11 +136,14 @@ export class PylamdaChecker implements vscode.Disposable {
     this.running.set(key, ctrl);
 
     const { file, args } = command();
-    const fsPath = doc.uri.fsPath;
-    this.log.appendLine(`$ ${file} ${[...args, fsPath].join(" ")}`);
-    execFile(
+    const fsPath = doc.uri.scheme === "file" ? doc.uri.fsPath : doc.fileName;
+    const fileArgs = useStdin ? ["--stdin-filename", fsPath] : [fsPath];
+    const text = useStdin ? doc.getText() : undefined;
+    const version = doc.version;
+    this.log.appendLine(`$ ${file} ${[...args, ...fileArgs].join(" ")}${useStdin ? " < (editor text)" : ""}`);
+    const child = execFile(
       file,
-      [...args, fsPath],
+      [...args, ...fileArgs],
       { signal: ctrl.signal, timeout: 60_000, maxBuffer: 64 * 1024 * 1024 },
       (err, stdout, stderr) => {
         if (this.running.get(key) === ctrl) {
@@ -120,6 +157,15 @@ export class PylamdaChecker implements vscode.Disposable {
           this.missing(file);
           return;
         }
+        if (useStdin && /unrecognized arguments: .*--stdin-filename/.test(stderr)) {
+          this.log.appendLine("this pylamda has no --stdin-filename: checking saved files only");
+          this.stdinSupported = false;
+          this.check(doc);
+          return;
+        }
+        if (doc.version !== version) {
+          return; // the text changed meanwhile; a new check follows
+        }
         // Exit status 1 (errors found) and 2 (not readable) still give JSON.
         try {
           const results = JSON.parse(stdout) as PylamdaResult[];
@@ -131,11 +177,16 @@ export class PylamdaChecker implements vscode.Disposable {
         }
       },
     );
+    if (text !== undefined && child.stdin) {
+      child.stdin.on("error", () => undefined); // the process ended early (e.g. not found)
+      child.stdin.end(text, "utf-8");
+    }
   }
 
   /** Remove the diagnostics of a document. */
   clear(doc: vscode.TextDocument): void {
     this.running.get(doc.uri.toString())?.abort();
+    clearTimeout(this.timers.get(doc.uri.toString()));
     this.collection.delete(doc.uri);
   }
 
@@ -160,6 +211,9 @@ export class PylamdaChecker implements vscode.Disposable {
   dispose(): void {
     for (const c of this.running.values()) {
       c.abort();
+    }
+    for (const t of this.timers.values()) {
+      clearTimeout(t);
     }
     this.collection.dispose();
   }
