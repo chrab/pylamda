@@ -1,0 +1,72 @@
+{
+  "name": "lamda",
+  "displayName": "LAMDA files",
+  "description": "Outline, folding, highlighting and pylamda checks for LAMDA molecular data files",
+  "version": "0.1.0",
+  "publisher": "pylamda",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/chrab/pylamda.git", "directory": "vscode" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Programming Languages", "Linters"],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "lamda",
+        "aliases": ["LAMDA", "lamda"],
+        "extensions": [".lamda"],
+        "filenamePatterns": ["*lamda*.dat", "*Lamda*.dat", "*LAMDA*.dat", "*lambda*.dat", "*Lambda*.dat", "*LAMBDA*.dat"],
+        "firstLine": "^\\s*!\\s*MOLECULE\\s*$",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      { "language": "lamda", "scopeName": "source.lamda", "path": "./syntaxes/lamda.tmLanguage.json" }
+    ],
+    "commands": [
+      { "command": "lamda.check", "title": "Check with pylamda", "category": "LAMDA" }
+    ],
+    "menus": {
+      "commandPalette": [{ "command": "lamda.check", "when": "editorLangId == lamda" }]
+    },
+    "configuration": {
+      "title": "LAMDA",
+      "properties": {
+        "lamda.pylamda.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check LAMDA files with pylamda on open and on save."
+        },
+        "lamda.pylamda.path": {
+          "type": "string",
+          "default": "pylamda",
+          "markdownDescription": "The `pylamda` executable, e.g. `/home/me/miniforge3/envs/PYLAMDA/bin/pylamda`. A Python interpreter is also accepted (run as `python -m pylamda`)."
+        },
+        "lamda.pylamda.args": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "markdownDescription": "Extra arguments for `pylamda check`, e.g. `[\"--physics\"]` or `[\"--ignore\", \"F03\"]`."
+        },
+        "lamda.outline.maxRows": {
+          "type": "integer",
+          "default": 200,
+          "minimum": 0,
+          "description": "Levels and radiative transitions are listed one by one in the outline up to this number; above, they are grouped by 100."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node --test \"out/test/**/*.test.js\"",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "typescript": "~5.9.0"
+  }
+}

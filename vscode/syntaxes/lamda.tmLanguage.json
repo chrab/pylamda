@@ -1,0 +1,75 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "LAMDA",
+  "scopeName": "source.lamda",
+  "patterns": [
+    { "include": "#pylamda-note" },
+    { "include": "#header" },
+    { "include": "#comment" },
+    { "include": "#partner-line" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "pylamda-note": {
+      "name": "comment.line.pylamda.lamda",
+      "match": "^\\s*(!)\\s*(pylamda)\\s+(\\S+)\\s+(fix:)?(.*)$",
+      "captures": {
+        "1": { "name": "punctuation.definition.comment.lamda" },
+        "2": { "name": "keyword.other.pylamda.lamda" },
+        "3": { "name": "constant.other.version.lamda" },
+        "4": { "name": "keyword.other.fix.lamda" },
+        "5": { "patterns": [{ "include": "#check-code" }, { "include": "#link" }] }
+      }
+    },
+    "check-code": {
+      "name": "constant.other.check-code.lamda",
+      "match": "\\b[SLRCFP]\\d\\d\\b"
+    },
+    "link": {
+      "name": "markup.underline.link.lamda",
+      "match": "https?://\\S+"
+    },
+    "header": {
+      "name": "markup.heading.lamda",
+      "match": "(?i)^\\s*(!)\\s*(MOLECULE|MOLECULAR\\s+(WEIGHT|MASS)|N(UMBER|R\\.?)?\\s*OF\\b|LEVEL\\b|TRANS\\b|COLL(ISIONS?|ISIONAL)?\\b).*$",
+      "captures": {
+        "1": { "name": "punctuation.definition.heading.lamda" }
+      }
+    },
+    "comment": {
+      "name": "comment.line.exclamation.lamda",
+      "begin": "!",
+      "beginCaptures": { "0": { "name": "punctuation.definition.comment.lamda" } },
+      "end": "$",
+      "patterns": [{ "include": "#link" }]
+    },
+    "partner-line": {
+      "name": "meta.partner.lamda",
+      "begin": "^\\s*(\\d+)\\s+(?=[A-Za-z])",
+      "beginCaptures": { "1": { "name": "keyword.other.partner-id.lamda" } },
+      "end": "$",
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#link" },
+        { "name": "keyword.operator.lamda", "match": "\\s\\+\\s|--|(?i:\\bRef:)" },
+        { "name": "entity.name.type.partner.lamda", "match": "[^\\s+!]+" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.lamda",
+          "match": "(?<![\\w.+-])[+-]?(\\d+\\.\\d*|\\.\\d+|\\d+)([eEdD][+-]?\\d+)(?![\\w.])"
+        },
+        {
+          "name": "constant.numeric.float.lamda",
+          "match": "(?<![\\w.+-])[+-]?(\\d+\\.\\d*|\\.\\d+)(?![\\w.])"
+        },
+        {
+          "name": "constant.numeric.integer.lamda",
+          "match": "(?<![\\w.+-])[+-]?\\d+(?![\\w.])"
+        }
+      ]
+    }
+  }
+}
