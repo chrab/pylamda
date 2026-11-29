@@ -589,9 +589,10 @@ package):
   first also with the year after the cited one, added 2026-11-29: preprints cited
   before the journal year, e.g. Yan & Babb 2023 = 2024ApJ...961...43Y); scores (volume,
   page, journal, first author, co-authors, species and partner in the title with charge
-  states and parent molecule, journal article, named by a hint; -0.05 for year + 1); a
-  pre-filled `proposal` if a hint names
-  the paper or volume and page match, a weaker "best candidate" proposal otherwise.
+  states and parent molecule, refereed (+0.1, SciX `property`, added 2026-11-29),
+  journal article (+0.05), named by a hint; -0.05 for year + 1); a pre-filled
+  `proposal` if a hint names the paper or volume and page match, a weaker "best
+  candidate" proposal otherwise.
 - `confirm` (`--include-best` accepts all best candidates), `show` filters, `build`.
 - `merge` (added 2026-11-23): the decided groups of other review files (`bib --search`,
   contributions) go into `tools/catalogue_review.json`; known groups keep their

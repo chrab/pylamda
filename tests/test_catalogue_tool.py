@@ -213,7 +213,9 @@ def test_proposal_from_volume_and_page():
 
 YAN = {"bibcode": "2024ApJ...961...43Y", "author": ["Yan, Pei-Gen", "Babb, James F."], "year": "2024",
        "title": ["Fine-structure Transitions of Ne<SUP>+</SUP>, Ar<SUP>+</SUP>, Ne<SUP>2+</SUP>, and Ar<SUP>2+</SUP> "
-                 "Induced by Collisions with Atomic Hydrogen"], "doctype": "article"}  # fmt: skip
+                 "Induced by Collisions with Atomic Hydrogen"], "doctype": "article",
+       "property": ["ARTICLE", "REFEREED"]}  # fmt: skip
+YAN_APS = {**YAN, "bibcode": "2024APS..DMPK00018Y", "doctype": "abstract", "property": ["NONARTICLE", "NOT REFEREED"]}
 
 
 class CoauthorClient:
@@ -225,7 +227,7 @@ class CoauthorClient:
     def scix_search(self, query, fields):
         self.queries.append(query)
         if 'author:"Babb"' in query and "year:2023-2024" in query:
-            return [YAN]
+            return [YAN_APS, YAN]
         if query == 'author:"^Yan" year:2023':
             return [{**OTHER, "bibcode": "2023NatEn...8..800Y", "author": ["Yan, W."], "year": "2023"}]
         return []
@@ -241,7 +243,17 @@ def test_search_by_coauthor_and_next_year():
     assert 'author:"^Yan" author:"Babb" year:2023-2024' in client.queries
     top = g.candidates[0]
     assert top["bibcode"] == "2024ApJ...961...43Y"
-    assert "co-authors Babb" in top["why"] and "year + 1" in top["why"]
+    assert "co-authors Babb" in top["why"] and "year + 1" in top["why"] and "refereed" in top["why"]
+    # the refereed paper leads the conference abstract by 0.15: a best candidate
+    assert (g.candidates[1]["bibcode"], g.proposal) == ("2024APS..DMPK00018Y", "2024ApJ...961...43Y")
+
+
+def test_refereed_scores_higher():
+    g = cat.Group(key="k", molecule="X", segment="", normalised="")
+    doc = {"bibcode": "x", "title": ["t"], "doctype": "article"}
+    plain, refereed = cat.score(g, doc), cat.score(g, {**doc, "property": ["ARTICLE", "REFEREED"]})
+    assert refereed[0] == round(plain[0] + 0.1, 2) and "refereed" in refereed[1]
+    assert "refereed" not in cat.score(g, {**doc, "property": ["NOT REFEREED"]})[1]
 
 
 def test_next_year_scores_lower():

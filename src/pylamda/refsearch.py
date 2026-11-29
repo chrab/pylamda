@@ -11,8 +11,8 @@ molecule form one :class:`Group` with one decision. For each group:
   species, by volume/page/year and by compound surname; all but the first query also
   take the year after the cited one (a preprint cited before the journal year);
 * the candidates are scored (volume, page, journal, first author, co-authors, species
-  and partner in the title, journal article, named by a hint; a little less for the
-  year after the cited one);
+  and partner in the title, refereed, journal article, named by a hint; a little less
+  for the year after the cited one);
 * a ``proposal`` is pre-filled where the match is clear.
 
 Groups are kept in a review file (JSON), in sections (:data:`SECTIONS`): open groups
@@ -389,13 +389,15 @@ def score(group: Group, doc: dict) -> tuple[float, list[str]]:
     matches = [title_match(name, title) for name in page_names(group.molecule)]
     m = 1 if 1 in matches else (-1 if -1 in matches else 0)
     if m > 0:
-        s, why = s + 0.15, [*why, f"{group.molecule} in title"]
+        s, why = s + 0.2, [*why, f"{group.molecule} in title"]
     elif m < 0:
         s, why = s - 0.15, [*why, f"title about another charge state of {group.molecule}"]
     partners = {u.named or u.partner for u in group.uses} | {u.partner for u in group.uses}
     t = normalise_title(title)
     if any(w in t for p in partners if p for w in _PARTNER_WORDS.get(p, ())):
-        s, why = s + 0.1, [*why, "partner in title"]
+        s, why = s + 0.05, [*why, "partner in title"]
+    if "REFEREED" in (doc.get("property") or []):  # SciX flag; more weight than the doctype
+        s, why = s + 0.1, [*why, "refereed"]
     if doc.get("doctype") == "article":
         s, why = s + 0.05, [*why, "journal article"]
     if any(h.get("bibcode") == doc.get("bibcode") for h in group.hints):
@@ -419,7 +421,7 @@ def _candidate(group: Group, doc: dict) -> dict:
     }
 
 
-_FIELDS = "bibcode,title,author,year,volume,page,doi,pub,doctype"
+_FIELDS = "bibcode,title,author,year,volume,page,doi,pub,doctype,property"
 
 
 def search(groups: list[Group], client: HttpClient, rows: int = 25, keep: int = 5) -> None:
@@ -497,7 +499,7 @@ def propose(group: Group) -> None:
     c = group.candidates
     if c and " in title" in c[0]["why"] and c[0]["score"] >= BEST_MIN_SCORE:
         second = c[1]["score"] if len(c) > 1 else 0.0
-        if c[0]["score"] - second >= BEST_MARGIN:
+        if round(c[0]["score"] - second, 2) >= BEST_MARGIN:  # rounded: 0.55 - 0.4 is 0.15
             group.proposal, group.proposal_reason = c[0]["bibcode"], BEST_REASON
 
 
