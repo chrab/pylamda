@@ -147,6 +147,18 @@ a homepage (``https://physics.nist.gov/...``) does not. A paper has an identifie
   wherever it is: ``pylamda fix --add-refs`` appends the links at the end of the text;
 - a DOI or arXiv ID follows the paper, before the next paper.
 
+A part that is only a note of a database is not a paper. It names a database whose own
+papers ``pylamda bib`` adds (LAMDA, EMAA, CHIANTI, CDMS, JPL), and has no year and no
+"et al." after CHIANTI's own notes are removed ("produced as part of the
+Arcetri/Cambridge/NRL 'CHIANTI' … collaboration; Peter Young - 3-Jun-2006", "Produced
+for the CHIANTI database v.8 by …, 2013 Jun 23"). Examples: ``spectroscopy from CDMS``,
+``Ref: JPL``, ``CHIANTI 11.0.2: filename: ar_3.elvlc; Observed energies: … NIST
+database``. A part that also names HITRAN, ExoMol or BASECOL is a paper.
+``CHIANTI 11.0.2: rates: Foster …, 1994, ADNDT 58, 227`` is a paper too.
+
+F03, ``pylamda bib`` (the free-text list), ``pylamda bib --search`` and ``pylamda fix
+--add-refs`` use the same papers (:func:`pylamda.bib.reference_papers`).
+
 Line 1 can hold a reference for the whole file, after the header label:
 ``!MOLECULE - you have to cite Bruderer et al. (2015, A&A 575, A94)``. F03 checks it
 like the other references (line 1); a link for it goes on line 1 (``--ref file=ID``,

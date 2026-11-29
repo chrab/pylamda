@@ -32,9 +32,9 @@ import unicodedata
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from .bib import HttpClient, collect_references
+from .bib import HttpClient, reference_papers
 from .catalogue import YEAR as _YEAR
-from .catalogue import Catalogue, normalise, parse, reference_segments
+from .catalogue import Catalogue, normalise, parse
 from .model import LamdaData, partner_name
 from .reader import read
 from .references import find_bibcodes, find_dois
@@ -286,41 +286,35 @@ def collect(
         name = Path(path).name
         datas[path] = data
         named = {c.label: c.text_partner for c in data.collisions}
-        refs = collect_references(data)
-        # identifiers of the levels outside the level reference: comment lines, notes, dataset DOI
-        level_ids = [i for r in refs if r.role in ("comments", "dataset") for i in r.identifiers]
-        for ref in refs:
-            if ref.role not in ("file", "levels", "collisions"):
+        for paper in reference_papers(data):  # the same papers as F03, bib and fix
+            ref, seg, k = paper.reference, paper.segment, paper.index
+            if paper.has_id:
                 continue
-            segments = reference_segments(ref.text, level_ids if ref.role == "levels" else None)
-            for k, (seg, has_id) in enumerate(segments, 1):
-                if has_id:
+            if catalogue is not None:
+                hit = catalogue.find(seg, molecule=data.molecule, file=name, role=ref.role, partner=ref.partner)
+                if hit is not None:
                     continue
-                if catalogue is not None:
-                    hit = catalogue.find(seg, molecule=data.molecule, file=name, role=ref.role, partner=ref.partner)
-                    if hit is not None:
-                        continue
-                written = named.get(ref.partner) if ref.partner else None
-                written = (partner_name(written) or written) if written else None
-                use_id = f"{database}/{name}/{ref.role}" + (f"/{ref.partner}" if ref.partner else "")
-                use = Use(
-                    id=use_id + (f"#{k}" if len(segments) > 1 else ""),
-                    database=database,
-                    file=name,
-                    role=ref.role,
-                    partner=ref.partner,
-                    named=written if written != ref.partner else None,
-                    text=ref.text,
-                )
-                key = f"{data.molecule}|{normalise(seg)}"
-                g = groups.get(key)
-                if g is None:
-                    g = groups[key] = Group(key=key, molecule=data.molecule, segment=seg, normalised=normalise(seg))
-                    for k2, v in parse(seg).items():
-                        setattr(g, k2, v)
-                if use.id not in (u.id for u in g.uses):
-                    g.uses.append(use)
-                g._path = path  # noqa: SLF001  (for the file hints)
+            written = named.get(ref.partner) if ref.partner else None
+            written = (partner_name(written) or written) if written else None
+            use_id = f"{database}/{name}/{ref.role}" + (f"/{ref.partner}" if ref.partner else "")
+            use = Use(
+                id=use_id + (f"#{k}" if paper.count > 1 else ""),
+                database=database,
+                file=name,
+                role=ref.role,
+                partner=ref.partner,
+                named=written if written != ref.partner else None,
+                text=ref.text,
+            )
+            key = f"{data.molecule}|{normalise(seg)}"
+            g = groups.get(key)
+            if g is None:
+                g = groups[key] = Group(key=key, molecule=data.molecule, segment=seg, normalised=normalise(seg))
+                for k2, v in parse(seg).items():
+                    setattr(g, k2, v)
+            if use.id not in (u.id for u in g.uses):
+                g.uses.append(use)
+            g._path = path  # noqa: SLF001  (for the file hints)
     return list(groups.values()), datas
 
 

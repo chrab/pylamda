@@ -12,6 +12,8 @@ A reference text is split into the parts that cite one paper each
 1. at the same place: file name, molecule, role (levels/collisions) and partner;
 2. else the same text for the same molecule in another file, if it names one paper;
 3. else the same text anywhere in the catalogue, if it names one paper.
+
+A part that is only a note of a database (:func:`is_database_note`) is not a paper.
 """
 
 from __future__ import annotations
@@ -56,6 +58,18 @@ JOURNALS = {
 }
 _JOURNAL = re.compile("|".join(re.escape(j) for j in sorted(JOURNALS, key=len, reverse=True)), re.I)
 YEAR = re.compile(r"\b(19\d\d|20\d\d)[a-z]?\b")
+# databases whose own papers ``pylamda bib`` adds (bib.py: LAMDA, EMAA, CHIANTI, CDMS, JPL)
+_COVERED_DATABASE = re.compile(r"\b(?:LAMDA|EMAA|CHIANTI|CDMS|JPL)\b", re.I)
+# databases whose papers it does not add: a part that names one still cites a source
+_OTHER_DATABASE = re.compile(r"\b(?:HITRAN|ExoMol|BASECOL)\b", re.I)
+# CHIANTI's own notes, up to their date: "produced as part of the Arcetri/Cambridge/NRL
+# 'CHIANTI' atomic data base collaboration; Peter Young - 3-Jun-2006", "Produced for the
+# CHIANTI database v.8 by Giulio Del Zanna, 2013 Jun 23"
+_CHIANTI_NOTE = re.compile(
+    r"\bproduced\s+(?:as\s+part\s+of|for)\b[^;]*?\bCHIANTI\b.*?\b(?:19|20)\d\d\b(?:\s+[A-Z][a-z]{2,8}\s+\d{1,2}\b)?",
+    re.I | re.S,
+)
+_ET_AL = re.compile(r"\bet\s+al\b", re.I)
 _SURNAME = re.compile(
     r"\b(?:(?:[Vv]an [Dd]e[rn]?|[Vv]on [Dd]er|[Dd]e [Ll]a|[Vv]an|[Vv]on|[Dd]e|[Dd]el|[Dd]i|[Dd]u|[Ll]e|[Ll]a)\s+)?"
     r"[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)*\b"
@@ -151,12 +165,43 @@ def _initial(name: str) -> str:
     return folded[:1].upper()
 
 
+def is_database_note(segment: str) -> bool:
+    """Whether a part of a reference text is a note of a database, not a cited paper.
+
+    The part names a database whose own papers ``pylamda bib`` adds (LAMDA, EMAA,
+    CHIANTI, CDMS, JPL), and without CHIANTI's "produced as part of / for the CHIANTI
+    ..." notes it has no year and no "et al.". A part that also names HITRAN, ExoMol or
+    BASECOL is not a note (pylamda has no papers of these):
+
+    * ``"CHIANTI 11.0.2: filename: ar_3.elvlc; Observed energies: ... NIST database"``,
+      ``"comment: ...; produced as part of the ... 'CHIANTI' ... collaboration; Peter
+      Young - 3-Jun-2006"``, ``"Ref: JPL"``, ``"Lamda file created with ProDiMo"``: notes;
+    * ``"CDMS (Müller et al. 2005)"``, ``"CHIANTI 11.0.2: rates: Foster ..., 1994"``:
+      papers.
+
+    Parameters
+    ----------
+    segment : str
+        One part of a reference text (:func:`split_segments`).
+
+    Returns
+    -------
+    bool
+        True for a database note.
+    """
+    if not _COVERED_DATABASE.search(segment) or _OTHER_DATABASE.search(segment):
+        return False
+    rest = _CHIANTI_NOTE.sub(" ", segment)
+    return not (YEAR.search(rest) or _ET_AL.search(rest))
+
+
 def reference_segments(text: str, other_identifiers: list[str] | None = None) -> list[tuple[str, bool]]:
     """The papers of a reference text, each with whether an identifier names it.
 
     The text is split into papers (:func:`split_segments`) without its identifiers
     (DOIs, SciX/ADS links and bibcodes, arXiv IDs), so that a link does not change the
-    parts or their lookup in the catalogue. A paper has an identifier if
+    parts or their lookup in the catalogue. Parts that are database notes
+    (:func:`is_database_note`) are left out. A paper has an identifier if
 
     * the text cites one paper only and holds any identifier, or ``other_identifiers``
       is not empty;
@@ -178,11 +223,13 @@ def reference_segments(text: str, other_identifiers: list[str] | None = None) ->
     -------
     list of (str, bool)
         One entry per cited paper: the text of the paper (without identifiers) and
-        whether it has an identifier. Empty if the text holds only identifiers.
+        whether it has an identifier. Empty if the text holds only identifiers
+        or database notes.
     """
     clean, ids = _without_identifiers(text)
     others = list(other_identifiers or [])
     parts = split_segments(clean) if clean.strip(" ,;&+") else []
+    parts = [seg for seg in parts if not is_database_note(seg)]
     if not ids and not others:
         return [(seg, False) for seg in parts]
     if len(parts) <= 1:
@@ -354,15 +401,6 @@ class Catalogue:
         if len(keys) == 1 and None not in keys:
             return self._hit(next(iter(keys)), "text")
         return None
-
-    def find_all(
-        self, text: str, *, molecule: str, file: str | None = None, role: str = "", partner: str | None = None
-    ) -> list[tuple[str, CatalogueHit | None]]:
-        """The parts of a reference text (:func:`split_segments`) with their hits."""
-        return [
-            (seg, self.find(seg, molecule=molecule, file=file, role=role, partner=partner))
-            for seg in split_segments(text)
-        ]
 
 
 def _entries_by_key(text: str) -> dict[str, str]:

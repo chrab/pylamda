@@ -41,11 +41,11 @@ from pathlib import Path
 
 import numpy as np
 
-from .catalogue import load_catalogue, normalise, reference_segments
+from .catalogue import load_catalogue, normalise
 from .issues import LamdaReadError
 from .model import PARTNER_IDS, PYLAMDA_NOTE, LamdaData, SourceMap, partner_name, pylamda_note
 from .reader import read_string
-from .references import file_reference_text, find_identifiers, level_reference_text
+from .references import find_identifiers
 from .verify import HC_K, column_mismatches, line_columns
 from .writer import write
 
@@ -525,27 +525,17 @@ def _free_papers(data: LamdaData) -> list[tuple[int | str | None, str, str | Non
 
     The target is ``"file"`` (line 1), None (the levels) or the collision block.
 
-    The papers of each reference text (:func:`~pylamda.catalogue.reference_segments`);
-    for the levels, identifiers in comment lines and the notes also count.
+    The papers of :func:`~pylamda.bib.reference_papers` (the same as F03, ``bib`` and
+    ``bib --search``).
     """
-    from .bib import collect_references
+    from .bib import reference_papers
 
-    refs = collect_references(data)
-    level_ids = [i for r in refs if r.role in ("comments", "dataset") for i in r.identifiers]
-    out: list[tuple[int | str | None, str, str | None, str]] = []
-    whole = file_reference_text(data)
-    for seg, has_id in reference_segments(whole) if whole else []:
-        if not has_id:
-            out.append(("file", "file", None, seg))
-    levels, _ = level_reference_text(data)  # the NLEV line, else line 2 if it looks like a reference
-    for seg, has_id in reference_segments(levels, level_ids) if levels else []:
-        if not has_id:
-            out.append((None, "levels", None, seg))
-    for b, c in enumerate(data.collisions):
-        for seg, has_id in reference_segments(c.reference) if c.reference.strip() else []:
-            if not has_id:
-                out.append((b, "collisions", c.label, seg))
-    return out
+    targets = {"file": "file", "levels": None}
+    return [
+        (targets.get(p.reference.role, p.block), p.reference.role, p.reference.partner, p.segment)
+        for p in reference_papers(data)
+        if not p.has_id
+    ]
 
 
 def _catalogue_refs(data: LamdaData, fname: str | None) -> list[tuple[int | str | None, str]]:

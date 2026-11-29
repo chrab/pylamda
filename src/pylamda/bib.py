@@ -32,7 +32,7 @@ from dataclasses import dataclass, field, replace
 from importlib.resources import files
 from pathlib import Path
 
-from .catalogue import load_catalogue
+from .catalogue import load_catalogue, reference_segments
 from .model import PYLAMDA_NOTE, LamdaData
 from .reader import read
 from .references import file_reference_text, find_identifiers, level_reference_text
@@ -195,6 +195,65 @@ def collect_references(data: LamdaData) -> list[Reference]:
         if ids and not (where == "line 2" and text == data.title):  # line 2 is the level reference already
             refs.append(Reference(path, mol, "comments", None, text.strip().lstrip("!").strip(), ids))
     return refs
+
+
+@dataclass(frozen=True)
+class Paper:
+    """One cited paper of a reference text (:func:`reference_papers`).
+
+    Attributes
+    ----------
+    reference : Reference
+        The reference text it is part of (role ``"file"``, ``"levels"`` or
+        ``"collisions"``).
+    block : int or None
+        For ``"collisions"``: the index of the collision block.
+    segment : str
+        The text of the paper, without identifiers.
+    has_id : bool
+        Whether an identifier names the paper.
+    index, count : int
+        Its number in the reference text (from 1) and the number of papers there.
+    """
+
+    reference: Reference
+    block: int | None
+    segment: str
+    has_id: bool
+    index: int
+    count: int
+
+
+def reference_papers(data: LamdaData) -> list[Paper]:
+    """The cited papers of a data set: the one rule of F03, ``bib``, ``bib --search`` and ``fix``.
+
+    The file reference (line 1), the level reference and each partner reference are
+    split into papers by :func:`~pylamda.catalogue.reference_segments`; database notes
+    are left out. For the levels, identifiers in comment lines, line 2, the notes and
+    the dataset DOI also count.
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    list of Paper
+        File, levels, then the partners in block order.
+    """
+    refs = collect_references(data)
+    level_ids = [i for r in refs if r.role in ("comments", "dataset") for i in r.identifiers]
+    blocks = iter([b for b, c in enumerate(data.collisions) if c.reference.strip()])
+    out = []
+    for ref in refs:
+        if ref.role not in ("file", "levels", "collisions"):
+            continue
+        block = next(blocks) if ref.role == "collisions" else None
+        parts = reference_segments(ref.text, level_ids if ref.role == "levels" else None)
+        for k, (seg, has_id) in enumerate(parts, 1):
+            out.append(Paper(ref, block, seg, has_id, k, len(parts)))
+    return out
 
 
 def _comment_texts(data: LamdaData) -> list[str]:
@@ -704,29 +763,26 @@ class _Work:
         return "; ".join(f"{mol}: {', '.join(uses)}" for mol, uses in self.uses.items())
 
 
-def _from_catalogue(
-    cat, data: LamdaData, fname: str | None, ref: Reference, works: dict, result: BibResult
-) -> list[str]:
-    """Add the papers of a free-text reference that the catalogue knows; return the parts it does not know."""
-    unresolved = []
-    for seg, hit in cat.find_all(ref.text, molecule=data.molecule, file=fname, role=ref.role, partner=ref.partner):
-        if hit is None or hit.key is None:
-            unresolved.append(seg)
-            continue
-        ident = f"bibcode:{hit.bibcode}"
-        w = works.get(ident)
-        if w is None:
-            ids = [ident] + ([f"doi:{hit.doi}"] if hit.doi else [])
-            w = works[ident] = _Work(
-                ids, seg, bibcode=hit.bibcode, bibtex=cat.bibtex.get(hit.key), source="catalogue", catalogue_key=hit.key
-            )
-        w.add_use(data.molecule, ref.use)
-        if hit.match == "text":
-            result.warnings.append(
-                f"{fname or data.molecule}: {seg!r} found in the reference catalogue by its text only "
-                f"({hit.key}, cited there for another molecule): check it"
-            )
-    return unresolved
+def _from_catalogue(cat, data: LamdaData, fname: str | None, paper: Paper, works: dict, result: BibResult) -> bool:
+    """Add a free-text paper if the catalogue knows it; return whether it does."""
+    ref, seg = paper.reference, paper.segment
+    hit = cat.find(seg, molecule=data.molecule, file=fname, role=ref.role, partner=ref.partner)
+    if hit is None or hit.key is None:
+        return False
+    ident = f"bibcode:{hit.bibcode}"
+    w = works.get(ident)
+    if w is None:
+        ids = [ident] + ([f"doi:{hit.doi}"] if hit.doi else [])
+        w = works[ident] = _Work(
+            ids, seg, bibcode=hit.bibcode, bibtex=cat.bibtex.get(hit.key), source="catalogue", catalogue_key=hit.key
+        )
+    w.add_use(data.molecule, ref.use)
+    if hit.match == "text":
+        result.warnings.append(
+            f"{fname or data.molecule}: {seg!r} found in the reference catalogue by its text only "
+            f"({hit.key}, cited there for another molecule): check it"
+        )
+    return True
 
 
 def database_entries() -> dict[str, str]:
@@ -814,12 +870,14 @@ def bibtex(
     cat = load_catalogue() if catalogue else None
     for d in datas:
         fname = Path(d.source_map.path).name if d.source_map else None
+        free: dict[int, tuple[Reference, list[str]]] = {}  # papers without identifier, not in the catalogue
+        for p in reference_papers(d):
+            if not p.has_id and not (cat and _from_catalogue(cat, d, fname, p, works, result)):
+                free.setdefault(id(p.reference), (p.reference, []))[1].append(p.segment)
+        for ref, segs in free.values():
+            text = "; ".join(segs)
+            result.free_text.append(ref if text == ref.text else replace(ref, text=text))
         for ref in collect_references(d):
-            if not ref.identifiers and ref.role in ("file", "levels", "collisions"):
-                unresolved = _from_catalogue(cat, d, fname, ref, works, result) if cat else [ref.text]
-                if unresolved:
-                    text = "; ".join(unresolved)
-                    result.free_text.append(ref if text == ref.text else replace(ref, text=text))
             for ident in ref.identifiers:
                 w = works.setdefault(ident, _Work([ident], identifier_context(ref.text, ident)))
                 w.add_use(d.molecule, ref.use)

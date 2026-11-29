@@ -430,3 +430,82 @@ def test_file_reference_not_a_reference(tmp_path):
     data = pylamda.read(path)
     assert data.file_reference == "rotation-inversion spectrum up to 300 cm-1"
     assert verify(path, select=["F"], catalogue=False) == []
+
+
+# ------------------------------------------------------------------- database notes
+@pytest.mark.parametrize(
+    ("segment", "note"),
+    [
+        ("CHIANTI 11.0.2: filename: ar_3.elvlc; Observed energies: Ver. 3.0.3 of the online NIST database", True),
+        ("comment: fits to 0.28 %.; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base "
+         "collaboration; Peter Young   -   3-Jun-2006", True),
+        ("The maximum energy was 6 Ry; Produced for the CHIANTI database v.8 by Giulio Del Zanna,  2013 Jun 23", True),
+        ("comment: the NIST energy ...; produced as part of the ... 'CHIANTI' ... collaboration; E. Landi - Sept 2003",
+         True),
+        ("spectroscopy from CDMS", True),
+        ("Ref: JPL", True),
+        ("! Lamda file create from ION_Ne+.dat, with ProDiMo itself", True),
+        ("CHIANTI 11.0.2: rates: Foster V.J., Keenan F.P., Reid R.H.G., 1994, ADNDT 58, 227", False),
+        ("CDMS (Müller et al. 2005)", False),
+        ("pure-rot from JPL, vib-rot from HITRAN", False),  # pylamda has no HITRAN paper
+        ("Ref: HITRAN", False),
+        ("IRON Project using the collision strength at 1e4K of 2.9", False),  # no database: unchanged
+    ],
+)  # fmt: skip
+def test_is_database_note(segment, note):
+    from pylamda.catalogue import is_database_note
+
+    assert is_database_note(segment) is note
+
+
+def test_reference_segments_leave_out_notes():
+    from pylamda.catalogue import reference_segments
+
+    text = ("CHIANTI 11.0.2: filename: ar_3.splups; Upsilons: Galavis, M.E., Mendoza, C., Zeippen, C.J., 1995, "
+            "A&AS, 111, 347; comment: fits; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data "
+            "base collaboration; Peter Young - 5-Jun-2006")  # fmt: skip
+    parts = reference_segments(text)
+    assert len(parts) == 1 and "Galavis" in parts[0][0] and not parts[0][1]
+    assert reference_segments("spectroscopy from JPL") == []
+
+
+CHIANTI_NLEV = (
+    "3 ! Energy levels: CHIANTI 11.0.2: filename: x_3.elvlc; observed energies: NIST database; produced as part "
+    "of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young - 3-Jun-2006"
+)
+CHIANTI_PARTNER = (
+    "2 X + e ! CHIANTI 11.0.2: rates: Foster V.J., Keenan F.P., Reid R.H.G., 1994, ADNDT 58, 227; comment: Fit "
+    "valid for 5.5e3 to 2e5.; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base "
+    "collaboration; Peter Young 16-May-2001"
+)
+
+
+def test_one_rule_for_f03_bib_search_fix(tmp_path):
+    """F03, bib, bib --search and fix see the same free-text papers (reference_papers)."""
+    from pylamda.fix import _free_papers
+    from pylamda.refsearch import collect
+
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda(nlev=CHIANTI_NLEV, partner=CHIANTI_PARTNER))
+    data = pylamda.read(path)
+    foster = "CHIANTI 11.0.2: rates: Foster V.J., Keenan F.P., Reid R.H.G., 1994, ADNDT 58, 227"
+    # fix
+    assert [(t, seg) for t, _, _, seg in _free_papers(data)] == [(0, foster)]
+    # bib --search
+    groups, _ = collect([data], "user")
+    assert [g.segment for g in groups] == [foster]
+    # bib: the free text, and the CHIANTI papers from the database
+    result = bibtex([data], catalogue=False)
+    assert [r.text for r in result.free_text] == [foster]
+    assert {"Dere1997", "Dufresne2024"} <= {e.key for e in result.entries}
+    # F03: the partner only (the level text is a CHIANTI note)
+    f03 = [i for i in verify(path, select=["F"], catalogue=False) if i.code == "F03"]
+    assert len(f03) == 1 and "Foster" in f03[0].message and "levels" not in f03[0].message
+
+
+def test_bib_free_text_by_paper(tmp_path):
+    """A text with a DOI for one paper: the other paper is still free text (as in F03)."""
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda(partner="2 X + p-H2 ! Yang 2010 doi:10.1088/0004-637X/718/2/1062; Smith 1999"))
+    result = bibtex([pylamda.read(path)], catalogue=False)
+    assert [r.text for r in result.free_text] == ["Smith 1999"]

@@ -244,8 +244,10 @@ def test_f02_f03_partner_reference(tmp_path):
     issue = _one(_check(tmp_path, "F", nlev="3 - Ref: Smith et al. 2001"), "F03")
     assert issue.line == 6 and "levels" in issue.message
     # a homepage is no identifier; a bibcode in the notes counts for the levels
-    issue = _one(_check(tmp_path, "F", nlev="3 - Ref: CDMS https://cdms.astro.uni-koeln.de"), "F03")
+    issue = _one(_check(tmp_path, "F", nlev="3 - Ref: HITRAN https://hitran.org"), "F03")
     assert issue.line == 6 and "levels" in issue.message
+    # a database note (bib adds the CDMS papers): no paper, no F03
+    assert _check(tmp_path, "F", nlev="3 - Ref: CDMS https://cdms.astro.uni-koeln.de") == []
     note = "! levels: https://scixplorer.org/abs/2005JMoSt.742..215M\n"
     assert _check(tmp_path, "F", nlev="3 - Ref: CDMS", after=note) == []
 

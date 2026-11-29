@@ -558,6 +558,10 @@ and the results ship with the package.
   - the normalised reference text (lower case, whitespace and punctuation collapsed).
 - The context is needed because the same text ("Yang et al. 2010") means different
   papers in different files.
+- One rule for the cited papers of a file (`bib.reference_papers`, added 2026-11-29):
+  F03, the `bib` free-text list, `bib --search` and `fix --add-refs` use it. Parts that
+  are database notes ("spectroscopy from CDMS", CHIANTI's "produced as part of ...
+  collaboration; <name> - <date>") are no papers: `bib` adds the database papers.
 - A lookup by text alone is a fallback. It is used only if the text is unique in the
   catalogue.
 - Offline, no token needed. It is also readable by other tools and AI assistants

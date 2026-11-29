@@ -40,6 +40,8 @@ entry says what it is cited for (``% CO: collision rates with p-H2``).
 References given only as free text ("Flower (2001)") are looked up in the reference
 catalogue (below). Those not in it are not guessed: they are listed on standard error
 (``pylamda bib``) or in :attr:`BibResult.free_text <pylamda.bib.BibResult.free_text>`.
+This is decided for each cited paper, as in F03: a text with a DOI for one paper can
+still list another paper as free text.
 
 The reference catalogue
 -----------------------
@@ -52,7 +54,8 @@ asking and without network or token; such entries are marked "(pylamda reference
 catalogue)" in the BibTeX file.
 
 A reference text is split into the parts that cite one paper each ("Flower (2001) &
-Wernli et al. (2006)" gives two), and each part is looked up:
+Wernli et al. (2006)" gives two); notes of a database ("spectroscopy from CDMS", the
+CHIANTI notes) are not papers (:doc:`checks`, F03). Each part is looked up:
 
 1. at the same place: file name, molecule, levels or partner;
 2. the same text for the same molecule in another file;
