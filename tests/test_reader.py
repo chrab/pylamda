@@ -253,6 +253,13 @@ _HEAD = "!MOLECULE\nCO\n!WEIGHT\n28.0\n!NLEV\n1\n1 0.0 1.0\n!NLIN\n"
         ("CO\ninf\n1\n", "line 2: the molecular weight inf is not > 0", []),
         ("CO\n28\n-3\n", "line 3: cannot read the number of levels from '-3'", ["S06"]),
         ("CO\n28\n0\n0\n", "line 3: the number of levels is 0", []),
+        # BASECOL text format: "number of levels" read as the name, the count as the weight
+        (
+            "number of levels\n34\nLevel\tEnergy (cm-1)\tN\tJ\tF\n1\t 0.000000\t 0\t 0.5\t 0\n",
+            "line 4: the number of levels is followed by more numbers, as in a level row: "
+            "'1\\t 0.000000\\t 0\\t 0.5\\t 0'",
+            ["S05"],
+        ),
         ("CO\n28\napples\n", "line 3: the file ends before the number of levels", ["S05", "S01"]),
         (_HEAD, "line 8: the file ends before the number of radiative transitions", ["S01"]),
         (_HEAD + "-\n", "line 9: cannot read the number of radiative transitions from '-'", ["S06"]),
@@ -262,6 +269,7 @@ _HEAD = "!MOLECULE\nCO\n!WEIGHT\n28.0\n!NLEV\n1\n1 0.0 1.0\n!NLIN\n"
     ],
 )
 def test_not_a_lamda_file(tmp_path, text, reason, codes):
+    """The header does not read: a NotLamdaError with the reason."""
     with pytest.raises(NotLamdaError) as exc:
         read(_write(tmp_path, text))
     assert exc.value.reason == reason

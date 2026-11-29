@@ -315,6 +315,11 @@ def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
     nlev, smap.nlev, text = reader.count("the number of levels")
     if nlev < 1:
         reader.not_lamda("the number of levels is 0", smap.nlev)
+    if all(_NUMBER.fullmatch(t) for t in text.split()[1:3]) and len(text.split()) > 2:
+        # a level row in the place of the count: the header is shifted (BASECOL text format:
+        # "number of levels" read as the molecule name, the count as the molecular weight)
+        reader.not_lamda(f"the number of levels is followed by more numbers, as in a level row: {text.strip()!r}",
+                         smap.nlev)  # fmt: skip
     level_type, level_reference = "", ""
     after = text.strip().split(None, 1)[1] if len(text.split()) > 1 else ""
     if after:  # EMAA: "14 - ROTATION - Ref: ..."

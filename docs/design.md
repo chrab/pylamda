@@ -204,7 +204,9 @@ functions, not methods.
   results on the corpus; reading ProDiMo's `data/` 21.5 s -> 12.6 s.
 - Not a LAMDA file (added 2026-11-23): the reader takes lines only as needed. If the
   header does not read (molecule name not a number, molecular weight a number > 0,
-  NLEV >= 1, the level rows, NLIN), it raises `NotLamdaError` (a subclass of
+  NLEV >= 1 and not followed by more numbers (added 2026-11-29: a level row in its
+  place, BASECOL text format C2H_Basecol.dat, COplus_Basecol.dat; no other change in
+  3284 corpus files), the level rows, NLIN), it raises `NotLamdaError` (a subclass of
   `LamdaReadError`) with a one-line `reason` and does not read the rest of the file.
   Binary data (NUL) in the header and lines longer than `MAX_LINE_LENGTH` (10^6
   characters, never read whole) count as well. `pylamda check` prints one line per such

@@ -90,7 +90,8 @@ The reader takes the lines of a file only as it needs them. The header must read
 
 1. the molecule name: the first word must not be a number;
 2. the molecular weight: a number > 0;
-3. the number of levels: an integer >= 1;
+3. the number of levels: an integer >= 1, not followed by more numbers (a level row in its
+   place means that the header is shifted, as in the BASECOL text format);
 4. the level rows (the file must not end in them);
 5. the number of radiative transitions: an integer >= 0.
 
