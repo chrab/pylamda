@@ -73,8 +73,10 @@ Searching for the rest
 without an identifier (the rule of F03, :doc:`checks`) that the catalogue does not know,
 with the same method as the catalogue
 tool (:mod:`pylamda.refsearch`): hints from the file's comments and the LAMDA/EMAA
-molecule pages, SciX queries by author and year, species, volume and page, scored
-candidates and proposals.
+molecule pages, SciX queries by author and year, first author and co-authors
+("Yan & Babb 2023"), species, volume and page, scored candidates and proposals. All
+queries but the first one also take the year after the cited one: a preprint is often
+cited before the journal year. Such a candidate scores a little lower (``year + 1``).
 
 .. code-block:: bash
 

@@ -112,7 +112,8 @@ The reference catalogue (maintainers)
 
 ``search`` groups equal texts of the same molecule, collects hints (the file's comments,
 the LAMDA molecule page, the EMAA species page; pages cached in
-``~/.cache/pylamda/catalogue``), searches SciX by first author and year, and pre-fills a
+``~/.cache/pylamda/catalogue``), searches SciX by first author and year (and by
+co-authors, species and volume/page, with the year after the cited one too), and pre-fills a
 proposal where a hint names the paper or volume and page match. The reviewer sets
 ``decision`` per group: ``"ok"`` (the proposal), a bibcode, ``"none"`` or ``"skip"``.
 Running ``search`` again keeps the decisions and adds new uses.

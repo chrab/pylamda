@@ -584,10 +584,13 @@ package):
 
 - `search`: grouping (one decision per molecule and normalised text); hints from the
   file's comments, the LAMDA molecule page (reference links to ADS) and, for EMAA
-  files, the EMAA species page; SciX queries by first author and year, by species, by
-  volume/page/year, and by compound surname; scores (volume, page, journal, first
-  author, co-authors, species and partner in the title with charge states and parent
-  molecule, journal article, named by a hint); a pre-filled `proposal` if a hint names
+  files, the EMAA species page; SciX queries by first author and year, by first author
+  and co-authors, by species, by volume/page/year, and by compound surname (all but the
+  first also with the year after the cited one, added 2026-11-29: preprints cited
+  before the journal year, e.g. Yan & Babb 2023 = 2024ApJ...961...43Y); scores (volume,
+  page, journal, first author, co-authors, species and partner in the title with charge
+  states and parent molecule, journal article, named by a hint; -0.05 for year + 1); a
+  pre-filled `proposal` if a hint names
   the paper or volume and page match, a weaker "best candidate" proposal otherwise.
 - `confirm` (`--include-best` accepts all best candidates), `show` filters, `build`.
 - `merge` (added 2026-11-23): the decided groups of other review files (`bib --search`,

@@ -211,6 +211,48 @@ def test_proposal_from_volume_and_page():
     assert (g.proposal, g.proposal_reason) == ("1999ApJ...500..100S", "volume and page match")
 
 
+YAN = {"bibcode": "2024ApJ...961...43Y", "author": ["Yan, Pei-Gen", "Babb, James F."], "year": "2024",
+       "title": ["Fine-structure Transitions of Ne<SUP>+</SUP>, Ar<SUP>+</SUP>, Ne<SUP>2+</SUP>, and Ar<SUP>2+</SUP> "
+                 "Induced by Collisions with Atomic Hydrogen"], "doctype": "article"}  # fmt: skip
+
+
+class CoauthorClient:
+    """SciX: first author alone gives other papers; with the co-author, the 2024 paper."""
+
+    def __init__(self):
+        self.queries = []
+
+    def scix_search(self, query, fields):
+        self.queries.append(query)
+        if 'author:"Babb"' in query and "year:2023-2024" in query:
+            return [YAN]
+        if query == 'author:"^Yan" year:2023':
+            return [{**OTHER, "bibcode": "2023NatEn...8..800Y", "author": ["Yan, W."], "year": "2023"}]
+        return []
+
+
+def test_search_by_coauthor_and_next_year():
+    """'Yan & Babb (2023)': the co-author query with the year after finds the journal paper."""
+    seg = "Yan & Babb (2023)"
+    g = cat.Group(key="k", molecule="Ar+", segment=seg, normalised="", **cat.parse(seg))
+    g.uses = [cat.Use(id="u", database="user", file="f.dat", role="collisions", partner="H", named=None, text=seg)]
+    client = CoauthorClient()
+    cat.search([g], client)
+    assert 'author:"^Yan" author:"Babb" year:2023-2024' in client.queries
+    top = g.candidates[0]
+    assert top["bibcode"] == "2024ApJ...961...43Y"
+    assert "co-authors Babb" in top["why"] and "year + 1" in top["why"]
+
+
+def test_next_year_scores_lower():
+    g = cat.Group(key="k", molecule="X", segment="", normalised="", first_author="Yan", year=2023)
+    doc = {"bibcode": "x", "author": ["Yan, P."], "title": ["t"]}
+    exact = cat.score(g, {**doc, "year": "2023"})[0]
+    after, why = cat.score(g, {**doc, "year": "2024"})
+    assert after == round(exact - refsearch.YEAR_AFTER_PENALTY, 2) and "year + 1" in why
+    assert cat.score(g, {**doc, "year": "2022"})[0] == exact  # only the year after is marked
+
+
 def test_is_first_author():
     assert cat.is_first_author("Yang", "Yang, Benhui")
     assert cat.is_first_author("Hernandez", "Hernández Vera, Mario")

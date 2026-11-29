@@ -7,10 +7,12 @@ molecule form one :class:`Group` with one decision. For each group:
 
 * hints are collected: the file's comments, the LAMDA molecule page (reference links to
   ADS), the EMAA species page;
-* SciX is searched by first author and year, by species, by volume/page/year and by
-  compound surname;
+* SciX is searched by first author and year, by first author and co-authors, by
+  species, by volume/page/year and by compound surname; all but the first query also
+  take the year after the cited one (a preprint cited before the journal year);
 * the candidates are scored (volume, page, journal, first author, co-authors, species
-  and partner in the title, journal article, named by a hint);
+  and partner in the title, journal article, named by a hint; a little less for the
+  year after the cited one);
 * a ``proposal`` is pre-filled where the match is clear.
 
 Groups are kept in a review file (JSON), in sections (:data:`SECTIONS`): open groups
@@ -57,6 +59,8 @@ _PARTNER_WORDS = {
     "H+": ("proton", "h+"),
 }
 _SCORE_FOR_PROPOSAL = ("volume", "page")
+# a paper of the year after the cited year (preprint cited, journal year later)
+YEAR_AFTER_PENALTY = 0.05
 # a "best candidate" proposal: species in the title, a minimum score and a clear lead
 BEST_MIN_SCORE = 0.3
 BEST_MARGIN = 0.15
@@ -396,6 +400,8 @@ def score(group: Group, doc: dict) -> tuple[float, list[str]]:
         s, why = s + 0.05, [*why, "journal article"]
     if any(h.get("bibcode") == doc.get("bibcode") for h in group.hints):
         s, why = s + 0.5, [*why, "named by a hint"]
+    if group.year and str(doc.get("year", "")) == str(group.year + 1):  # a bit below the exact year
+        s, why = s - YEAR_AFTER_PENALTY, [*why, "year + 1"]
     return round(s, 2), why
 
 
@@ -430,15 +436,21 @@ def search(groups: list[Group], client: HttpClient, rows: int = 25, keep: int = 
         g.query = f'author:"^{g.first_author}" year:{g.year}'
         docs = client.scix_search(g.query, _FIELDS)[:rows]
         known = {d["bibcode"] for d in docs}
+        # the narrower queries also take the next year: a preprint cited before the journal year
+        years = f"{g.year}-{g.year + 1}"
+        extra = []
+        if g.authors:  # "Yan & Babb (2023)": first author and the named co-authors
+            coauthors = " ".join(f'author:"{a}"' for a in g.authors)
+            extra.append(f'author:"^{g.first_author}" {coauthors} year:{years}')
         # common names: also the papers with the species in title or abstract (Green 1986 for CH3CN)
         terms = page_names(g.molecule)[-1:]
         base = re.sub(r"[+-]+$", "", terms[0])
         if base in ELEMENTS:
             terms.append(ELEMENTS[base])
         species = " OR ".join(f'abs:"{x}" OR title:"{x}"' for x in dict.fromkeys(terms))
-        extra = [f"{g.query} ({species})"]
+        extra.append(f'author:"^{g.first_author}" year:{years} ({species})')
         if g.volume and g.page:  # by volume, page and year: also with a misspelt author name
-            extra.append(f"volume:{g.volume} page:{g.page} year:{g.year}")
+            extra.append(f"volume:{g.volume} page:{g.page} year:{years}")
         for query in extra:
             for d in client.scix_search(query, _FIELDS)[:rows]:
                 if d["bibcode"] not in known:
@@ -447,7 +459,7 @@ def search(groups: list[Group], client: HttpClient, rows: int = 25, keep: int = 
         # a compound surname ("Hernandez Vera"): the first two names together, if nothing fits well
         best = max((score(g, d)[0] for d in docs), default=0.0)
         if best < BEST_MIN_SCORE and g.authors and f"{g.first_author} {g.authors[0]}" in g.segment:
-            for d in client.scix_search(f'author:"^{g.first_author} {g.authors[0]}" year:{g.year}', _FIELDS)[:rows]:
+            for d in client.scix_search(f'author:"^{g.first_author} {g.authors[0]}" year:{years}', _FIELDS)[:rows]:
                 if d["bibcode"] not in known:
                     docs.append(d)
                     known.add(d["bibcode"])
