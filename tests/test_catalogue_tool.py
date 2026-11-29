@@ -69,6 +69,12 @@ class FakeClient:
         ("Lique et al. 2010, J. Chem. Phys., 132, 024303", ("Lique", [], 2010, "JChPh", "132", "24303")),
         ("Bhatia & Landi, 2005, ADNDT, 89, 139", ("Bhatia", ["Landi"], 2005, "ADNDT", "89", "139")),
         ("Cheng K.T., Kim Y.-K., 1979, ADNDT 24, 111", ("Cheng", ["Kim"], 1979, "ADNDT", "24", "111")),
+        # JPCRD, not the MNRAS paper of the next citation in the same segment
+        (
+            "energy levels from Tennyson et al. 2001, J. Phys. Chem. Ref. Data, 30, 735. Radiative rates from "
+            "the BT2 line list (Barber et al. 2006, MNRAS, 368, 1087)",
+            ("Tennyson", [], 2001, "JPCRD", "30", "735"),
+        ),
     ],
 )
 def test_parse(text, parsed):

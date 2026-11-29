@@ -601,7 +601,9 @@ package):
   another element), a weaker "best candidate" proposal otherwise.
 - Added 2026-11-29 for "Bhatia & Landi, 2005, ADNDT, 89, 139" (CHIANTI Ne III): the
   authors are in the wrong order and the page is that of their Ar XII paper; the right
-  paper is 2005ADNDT..89..195L. ADNDT was added to `JOURNALS`; the volume/page query
+  paper is 2005ADNDT..89..195L. ADNDT (and JPCRD: "Tennyson et al. 2001, J. Phys. Chem.
+  Ref. Data, 30, 735" was read with the MNRAS volume/page of the next citation) was added
+  to `JOURNALS`; the volume/page query
   now also names the journal (without it, it found papers of any journal with the same
   volume and page). Not a rule per journal: authors in ADNDT have a fixed order.
 - `confirm` (`--include-best` accepts all best candidates), `show` filters, `build`.
