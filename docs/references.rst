@@ -80,11 +80,13 @@ cited before the journal year. Such a candidate scores a little lower (``year + 
 
 .. code-block:: bash
 
-   pylamda bib data/*.dat -o refs.bib --search --review review.json
+   pylamda bib data/*.dat --search --review review.json
    python -m pylamda.refsearch review.json          # show the candidates
 
-The results are only **candidates**: they go into the review file, never into the
-BibTeX file or a data file. Set ``"decision"`` for each group in the review file
+With ``--search``, ``pylamda bib`` only searches: it writes no BibTeX (``-o``,
+``--online`` and ``--keys`` are refused). Run the export separately. The results are
+only **candidates**: they go into the review file, never into the BibTeX file or a data
+file. Set ``"decision"`` for each group in the review file
 (``"ok"`` for the proposal, a bibcode, ``"none"`` or ``"skip"``). Running ``--search``
 again keeps the decisions. The review file has three sections: ``"best candidates"``
 (groups with a proposal, the clear ones first), ``"unclear"`` (no proposal) and

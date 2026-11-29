@@ -632,6 +632,7 @@ package):
 - `--search` (needs a SciX token) searches SciX for references that are not in the
   catalogue:
   - results are only **candidates**, shown in the report and written to a review file;
+  - `bib --search` only searches: no BibTeX, `-o`/`--online`/`--keys` refused (2026-11-29);
   - they are never added to the BibTeX output or a file without a confirmation (10.2).
 - Users can send confirmed matches back as contributions to the catalogue.
 

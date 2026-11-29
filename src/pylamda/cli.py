@@ -145,7 +145,8 @@ def _parser() -> argparse.ArgumentParser:
     bib.add_argument(
         "--search",
         action="store_true",
-        help="search SciX for free-text references not in the catalogue; candidates go to the review file only",
+        help="only search SciX for free-text references not in the catalogue: candidates go to the review "
+        "file; no BibTeX (not with -o, --online, --keys)",
     )
     bib.add_argument(
         "--review",
@@ -508,6 +509,15 @@ def _bib_search(args: argparse.Namespace, datas: list, token: str | None) -> int
 
 
 def _bib(args: argparse.Namespace) -> int:
+    """``pylamda bib``: the BibTeX export, or with ``--search`` only the search (no BibTeX)."""
+    if args.search:
+        given = [o for o, v in (("-o", args.output), ("--online", args.online), ("--keys", args.keys)) if v]
+        if given:
+            print(
+                f"pylamda bib: error: --search writes only the review file, not BibTeX: leave out {', '.join(given)}",
+                file=sys.stderr,
+            )
+            return 2
     datas: list[LamdaData] = []
     status = 0
     for path in args.files:
@@ -523,6 +533,8 @@ def _bib(args: argparse.Namespace) -> int:
     if args.scix_token_file:
         lines = Path(args.scix_token_file).read_text(encoding="utf-8").splitlines()
         token = lines[0].strip() if lines else None
+    if args.search:  # only the review file
+        return max(status, _bib_search(args, datas, token))
     keys_path = None
     keys = None
     if args.keys:
@@ -557,8 +569,6 @@ def _bib(args: argparse.Namespace) -> int:
         )
         for r in result.free_text:
             print(f"  {r.path}: {r.use}: {r.text}", file=sys.stderr)
-    if args.search:
-        status = max(status, _bib_search(args, datas, token))
     counts = {}
     for e in result.entries:
         counts[e.source] = counts.get(e.source, 0) + 1

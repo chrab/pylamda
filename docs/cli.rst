@@ -149,8 +149,9 @@ Options:
 ``--no-catalogue``
    Do not look up free-text references in the reference catalogue.
 ``--search``
-   Search SciX for free-text references not in the catalogue (needs the token). The
-   candidates go into the review file only.
+   Only search SciX for free-text references not in the catalogue (needs the token). The
+   candidates go into the review file; no BibTeX is written. Not with ``-o``,
+   ``--online`` or ``--keys`` (exit code 2).
 ``--review FILE``
    The review file of ``--search`` (default ``references_review.json``); decisions in it
    are kept.
@@ -160,8 +161,9 @@ Options:
 Exit codes:
 
 - 0: done;
-- 1: online resolution failed (e.g. SciX rejected the token);
-- 2: a file cannot be read (the others are still exported).
+- 1: online resolution or the search failed (e.g. SciX rejected the token, or no token);
+- 2: a file cannot be read (the others are still exported or searched), or ``--search``
+  with ``-o``, ``--online`` or ``--keys``.
 
 pylamda fix
 -----------

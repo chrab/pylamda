@@ -268,11 +268,15 @@ def test_bib_search_command(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(refsearch, "_get", lambda url, cache: None)
     assert main(["bib", str(path), "--no-database-refs", "--search", "--review", str(review)]) == 0
     captured = capsys.readouterr()
-    assert captured.out.count("@") == 1  # only Yang2010 from the catalogue: the search adds nothing
+    assert captured.out == ""  # only the review file: no BibTeX
+    assert "entries" not in captured.err and "without DOI" not in captured.err
     assert "--search: 1 free-text citations searched" in captured.err
     assert "-> best candidate 1999ApJ...500..100S" in captured.err
     assert "  1 best candidate, 0 unclear" in captured.err
     assert refsearch.load(review)[0].segment == "Smith 1999"
+    out = tmp_path / "refs.bib"
+    assert main(["bib", str(path), "--search", "--review", str(review), "-o", str(out), "--online"]) == 2
+    assert "leave out -o, --online" in capsys.readouterr().err and not out.exists()
     monkeypatch.delenv("SCIX_API_TOKEN")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     assert main(["bib", str(path), "--search", "--review", str(review)]) == 1  # no token
