@@ -553,8 +553,9 @@ def review_order(groups: list[Group]) -> list[Group]:
 
     Open groups (no decision) come first: those with a clear proposal, then the weaker
     proposals, then the proposals of an assistant's first pass, then the groups without a
-    proposal. The decided groups come last, in the same order. Within each class, the
-    order stays as it is (stable sort).
+    proposal. The groups without a proposal are sorted by the score of their best
+    candidate (highest first); those without a candidate come last. The decided groups
+    come last, in the same order. Otherwise the order stays as it is (stable sort).
 
     Parameters
     ----------
@@ -567,7 +568,12 @@ def review_order(groups: list[Group]) -> list[Group]:
         The same groups, sorted.
     """
 
-    return sorted(groups, key=lambda g: (bool(g.decision), _rank(g)))
+    def key(g: Group) -> tuple:
+        rank = _rank(g)
+        top = g.candidates[0]["score"] if rank == 3 and g.candidates else None
+        return (bool(g.decision), rank, top is None, -(top or 0.0))
+
+    return sorted(groups, key=key)
 
 
 def save(groups: list[Group], path: Path) -> None:

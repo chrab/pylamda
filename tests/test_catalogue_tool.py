@@ -472,12 +472,19 @@ def test_review_order(tmp_path):
         grp.proposal_reason = reason
         return grp
 
+    def scored(key, *scores):
+        grp = g(key)
+        grp.candidates = [{"bibcode": f"b{i}", "score": s, "why": ""} for i, s in enumerate(scores)]
+        return grp
+
     groups = [
         g("CO|none a"),
+        scored("CO|low", 0.2, 0.1),
         g("CO|first", "2010ApJ...718.1062Y", refsearch.FIRST_PASS + ": guess"),
         g("CO|best", "2010ApJ...718.1062Y", refsearch.BEST_REASON),
         g("CO|clear a", "2010ApJ...718.1062Y", "volume and page match"),
         g("CO|none b"),
+        scored("CO|high", 0.35),
         g("CO|clear b", "2010ApJ...718.1062Y", "named in a hint"),
     ]
     done_clear = g("CO|done clear", "2010ApJ...718.1062Y", "volume and page match")
@@ -490,6 +497,8 @@ def test_review_order(tmp_path):
         "CO|clear b",
         "CO|best",
         "CO|first",
+        "CO|high",  # no proposal: by the best candidate's score, none last
+        "CO|low",
         "CO|none a",
         "CO|none b",
         "CO|done clear",
