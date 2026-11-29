@@ -8,6 +8,7 @@
 
 import { execFile } from "child_process";
 import * as vscode from "vscode";
+import { pylamdaCommand } from "./pylamda";
 
 /** One issue as `Issue.as_dict()` in pylamda gives it. */
 export interface PylamdaIssue {
@@ -70,14 +71,10 @@ export function toDiagnostics(doc: vscode.TextDocument, res: PylamdaResult): vsc
   return out;
 }
 
-/** The pylamda command and its first arguments, from the settings. */
+/** The pylamda check command, from the settings. */
 function command(): { file: string; args: string[] } {
-  const cfg = vscode.workspace.getConfiguration("lamda");
-  const path = cfg.get<string>("pylamda.path", "pylamda").trim() || "pylamda";
-  const extra = cfg.get<string[]>("pylamda.args", []);
-  // A Python interpreter is run as "python -m pylamda".
-  const isPython = /(^|[\\/])python[\d.]*(\.exe)?$/i.test(path);
-  return { file: path, args: [...(isPython ? ["-m", "pylamda"] : []), "check", "--format", "json", ...extra] };
+  const extra = vscode.workspace.getConfiguration("lamda").get<string[]>("pylamda.args", []);
+  return pylamdaCommand(["check", "--format", "json", ...extra]);
 }
 
 /** Runs pylamda for LAMDA documents and keeps their diagnostics. */

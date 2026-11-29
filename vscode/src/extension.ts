@@ -6,6 +6,7 @@ import * as vscode from "vscode";
 import { PylamdaChecker } from "./diagnostics";
 import { hoverText, inlayHints } from "./info";
 import { levelByIndex, targetAt } from "./locate";
+import { ReferenceCodeActions, SEARCH_COMMAND, searchReference } from "./refcommand";
 import { DEFAULT_OPTIONS, folds, NodeKind, outline, OutlineNode, OutlineOptions } from "./outline";
 import { scan, ScanResult } from "./scanner";
 
@@ -141,6 +142,13 @@ export function activate(context: vscode.ExtensionContext): void {
           return hint;
         });
       },
+    }),
+    vscode.commands.registerCommand(SEARCH_COMMAND, (line?: unknown) =>
+      // from the editor context menu the argument is the file URI: only a number is a line
+      searchReference((doc) => cache.get(doc), log, typeof line === "number" ? line : undefined),
+    ),
+    vscode.languages.registerCodeActionsProvider(selector, new ReferenceCodeActions((doc) => cache.get(doc)), {
+      providedCodeActionKinds: ReferenceCodeActions.kinds,
     }),
     vscode.commands.registerCommand("lamda.check", () => {
       const doc = vscode.window.activeTextEditor?.document;
