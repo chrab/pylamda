@@ -5034,6 +5034,67 @@
    "comment": ""
   },
   {
+   "key": "Ar++|chianti 11 0 2 theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
+   "molecule": "Ar++",
+   "segment": "CHIANTI 11.0.2: Theoretical energies: No theoretical energies available - observed energies from .elvlc file used instead.; Upsilons: Galavis, M.E., Mendoza, C., Zeippen, C.J., 1995, A&AS, 111, 347",
+   "normalised": "chianti 11 0 2 theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
+   "uses": [
+    {
+     "id": "prodimo/ArIII_Chianti_Lamda.dat/collisions/e",
+     "database": "prodimo",
+     "file": "ArIII_Chianti_Lamda.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: Theoretical energies: No theoretical energies available - observed energies from .elvlc file used instead.; Upsilons: Galavis, M.E., Mendoza, C., Zeippen, C.J., 1995, A&AS, 111, 347; comment: The original upsilons were tabulated over the range 10^3 - 10^5 K. The CHIANTI fits reproduce the data to within 0.28 %.; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young - 5-Jun-2006"
+    },
+    {
+     "id": "prodimo/ArIII_Chianti_Lamda_plusH.dat/collisions/e",
+     "database": "prodimo",
+     "file": "ArIII_Chianti_Lamda_plusH.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "CHIANTI 11.0.2: Theoretical energies: No theoretical energies available - observed energies from .elvlc file used instead.; Upsilons: Galavis, M.E., Mendoza, C., Zeippen, C.J., 1995, A&AS, 111, 347; comment: The original upsilons were tabulated over the range 10^3 - 10^5 K. The CHIANTI fits reproduce the data to within 0.28 %.; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young - 5-Jun-2006"
+    }
+   ],
+   "first_author": "Galavis",
+   "authors": [
+    "Mendoza",
+    "Zeippen"
+   ],
+   "year": 1995,
+   "bibstem": "A&A",
+   "volume": "111",
+   "page": "347",
+   "hints": [],
+   "query": "author:\"^Galavis\" year:1995",
+   "candidates": [
+    {
+     "bibcode": "1995A&AS..111..347G",
+     "score": 1.15,
+     "why": "volume, page, journal, first author, co-authors Mendoza, Zeippen, refereed, journal article",
+     "title": "Atomic data from the IRON Project. X. Effective collision strengths for infrared transitions in silicon- and sulphur-lik",
+     "authors": "Galavis, M. E.; Mendoza, C.; Zeippen, C. J.",
+     "pub": "Astronomy and Astrophysics Supplement Series 111, 347",
+     "doi": null
+    },
+    {
+     "bibcode": "1996yCat..41230159G",
+     "score": 0.25,
+     "why": "first author, co-authors Mendoza, Zeippen, year + 1",
+     "title": "VizieR Online Data Catalog: IRON Project. XXII. C and O radiative rates (Galavis+ 1997)",
+     "authors": "Galavis, M. E.; Mendoza, C.; Zeippen, C. J.",
+     "pub": "VizieR Online Data Catalog 412, J/A+AS/123/159",
+     "doi": null
+    }
+   ],
+   "proposal": "1995A&AS..111..347G",
+   "proposal_reason": "volume and page match",
+   "decision": "1995A&AS..111..347G",
+   "comment": ""
+  },
+  {
    "key": "13CO|from flower 2001",
    "molecule": "13CO",
    "segment": "from Flower (2001)",
@@ -7690,6 +7751,270 @@
    "proposal_reason": "best candidate: species in the title, clear lead (check it)",
    "decision": "2005ADNDT..89..195L",
    "comment": "The given citation (Argon) is most likely a typo"
+  },
+  {
+   "key": "Ne+|chianti 11 0 2 theoretical adjusted energies gf and a values d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "molecule": "Ne+",
+   "segment": "CHIANTI 11.0.2: Theoretical (adjusted) energies, gf and A-values: D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34",
+   "normalised": "chianti 11 0 2 theoretical adjusted energies gf and a values d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "uses": [
+    {
+     "id": "prodimo/NeII_Chianti_Lamda.dat/lines#1",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Theoretical (adjusted) energies, gf and A-values: D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna, August 2015"
+    },
+    {
+     "id": "prodimo/NeII_Chianti_Lamda_plusH.dat/lines#1",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda_plusH.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Theoretical (adjusted) energies, gf and A-values: D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna, August 2015"
+    }
+   ],
+   "first_author": "Griffin",
+   "authors": [
+    "Mitnik",
+    "Badnell"
+   ],
+   "year": 2001,
+   "bibstem": "JPhB",
+   "volume": "3",
+   "page": "4",
+   "hints": [],
+   "query": "author:\"^Griffin\" year:2001",
+   "candidates": [
+    {
+     "bibcode": "2001JPhB...34.4401G",
+     "score": 0.75,
+     "why": "journal, first author, co-authors Mitnik, Badnell, Ne+ in title, refereed, journal article",
+     "title": "Electron-impact excitation of Ne<SUP>+</SUP>",
+     "authors": "Griffin, D. C.; Mitnik, D. M.; Badnell, N. R.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 4401",
+     "doi": "10.1088/0953-4075/34/22/310"
+    },
+    {
+     "bibcode": "2001APS..DMP.M5014G",
+     "score": 0.5,
+     "why": "first author, co-authors Mitnik, Badnell, Ne+ in title",
+     "title": "Electron-Impact Excitation of Ne II",
+     "authors": "Griffin, Donald; Badnell, Nigel; Mitnik, Dario",
+     "pub": "APS Division of Atomic, Molecular and Optical Physics Meeting Abstracts 46, M5.014",
+     "doi": null
+    },
+    {
+     "bibcode": "2001JPhB...34.5071B",
+     "score": 0.45,
+     "why": "journal, co-authors Mitnik, Badnell, refereed, journal article",
+     "title": "Electron-impact excitation of Fe<SUP>21+</SUP>, including n = 4 levels",
+     "authors": "Badnell, N. R.; Griffin, D. C.; Mitnik, D. M.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 5071",
+     "doi": "10.1088/0953-4075/34/24/309"
+    },
+    {
+     "bibcode": "2001JPhB...34.4455M",
+     "score": 0.45,
+     "why": "journal, co-authors Mitnik, Badnell, refereed, journal article",
+     "title": "Electron-impact excitation of Ne<SUP>5+</SUP>",
+     "authors": "Mitnik, D. M.; Griffin, D. C.; Badnell, N. R.",
+     "pub": "Journal of Physics B Atomic Molecular Physics 34, 4455",
+     "doi": "10.1088/0953-4075/34/22/314"
+    },
+    {
+     "bibcode": "2001PhRvA..64c2718G",
+     "score": 0.35,
+     "why": "first author, co-authors Mitnik, refereed, journal article",
+     "title": "Electron-impact excitation of lithium",
+     "authors": "Griffin, D. C.; Mitnik, D. M.; Colgan, J.; Pindzola, M. S.",
+     "pub": "Physical Review A 64, 032718",
+     "doi": "10.1103/PhysRevA.64.032718"
+    }
+   ],
+   "proposal": "2001JPhB...34.4401G",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2001JPhB...34.4401G",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|chianti 11 0 2 filename ne_3 wgfa a values transitions 2 5 4 5 daw a parkinson w h smith p l calamai a g 2000 apj 533 179",
+   "molecule": "Ne++",
+   "segment": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179",
+   "normalised": "chianti 11 0 2 filename ne_3 wgfa a values transitions 2 5 4 5 daw a parkinson w h smith p l calamai a g 2000 apj 533 179",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/lines#1",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179; A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004; K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/lines#1",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179; A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004; K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06"
+    }
+   ],
+   "first_author": "Daw",
+   "authors": [
+    "Parkinson",
+    "Smith",
+    "Calamai"
+   ],
+   "year": 2000,
+   "bibstem": "ApJ",
+   "volume": "533",
+   "page": "179",
+   "hints": [],
+   "query": "author:\"^Daw\" year:2000",
+   "candidates": [
+    {
+     "bibcode": "2000ApJ...533L.179D",
+     "score": 1.05,
+     "why": "volume, journal, first author, co-authors Parkinson, Smith, Calamai, Ne++ in title, refereed, journal article",
+     "title": "Transition Probabilities for the 1815 and 3344 Å Forbidden Lines of NE III",
+     "authors": "Daw, Adrian; Parkinson, William H.; Smith, Peter L.; Calamai, Anthony G.",
+     "pub": "The Astrophysical Journal Letters 533, L179",
+     "doi": "10.1086/312605"
+    },
+    {
+     "bibcode": "2000PhRvE..62.1912D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Symbolic approach for measuring temporal ``irreversibility''",
+     "authors": "Daw, C. S.; Finney, C. E. A.; Kennel, M. B.",
+     "pub": "Physical Review E 62, 1912",
+     "doi": "10.1103/PhysRevE.62.1912"
+    },
+    {
+     "bibcode": "2000PComI..28.1249D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Synchronization of combustion variations in a multicylinder spark ignition engine",
+     "authors": "Daw, C. Stuart; Green, Johney B.; Wagner, Robert M.; Finney, Charles E. A. et al.",
+     "pub": "Proceedings of the Combustion Institute 28, 1249",
+     "doi": "10.1016/S0082-0784(00)80337-9"
+    },
+    {
+     "bibcode": "2000PhDT........56D",
+     "score": 0.2,
+     "why": "first author, refereed",
+     "title": "Measurement of the radiative lifetime of the 2s(2)2p(4) (1)S(0) metastable level of neon; a study of forbidden transitio",
+     "authors": "Daw, Adrian Nigel",
+     "pub": "Ph.D. Thesis , 4782",
+     "doi": null
+    },
+    {
+     "bibcode": "2000fpga.conf...43D",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Embedded compilation for multimedia applications",
+     "authors": "Daw, N.; Goldstein, S.; Strelow, D.",
+     "pub": "Proceedings 2000 IEEE Symposium on Field-Programmable Custom Computing Machines (Cat. No.PR00871) , 43",
+     "doi": "10.1109/FPGA.2000.903433"
+    }
+   ],
+   "proposal": "2000ApJ...533L.179D",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2000ApJ...533L.179D",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|a values and oscillator strengths bhatia & landi 2005 adndt 89 139",
+   "molecule": "Ne++",
+   "segment": "A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139",
+   "normalised": "a values and oscillator strengths bhatia & landi 2005 adndt 89 139",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/lines#2",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179; A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004; K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/lines#2",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179; A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004; K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06"
+    }
+   ],
+   "first_author": "Bhatia",
+   "authors": [
+    "Landi"
+   ],
+   "year": 2005,
+   "bibstem": "ADNDT",
+   "volume": "89",
+   "page": "139",
+   "hints": [],
+   "query": "author:\"^Bhatia\" year:2005",
+   "candidates": [
+    {
+     "bibcode": "2005ADNDT..89..195L",
+     "score": 0.85,
+     "why": "volume, journal, co-authors Landi, Ne++ in title, refereed, journal article",
+     "title": "Atomic data and spectral line intensities for Ne III",
+     "authors": "Landi, E.; Bhatia, A. K.",
+     "pub": "Atomic Data and Nuclear Data Tables 89, 195",
+     "doi": "10.1016/j.adt.2005.02.003"
+    },
+    {
+     "bibcode": "2005ADNDT..89..139E",
+     "score": 0.65,
+     "why": "volume, page, journal, co-authors Landi, title about another element (Ar XII), refereed, journal article",
+     "title": "Atomic data and spectral line intensities for Ar XII",
+     "authors": "Eissner, W.; Landi, E.; Bhatia, A. K.",
+     "pub": "Atomic Data and Nuclear Data Tables 89, 139",
+     "doi": "10.1016/j.adt.2005.02.001"
+    },
+    {
+     "bibcode": "2005AtmEn..39.6976B",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Global warming potential of manure amended soils under rice-wheat system in the Indo-Gangetic plains",
+     "authors": "Bhatia, A.; Pathak, H.; Jain, N.; Singh, P. K. et al.",
+     "pub": "Atmospheric Environment 39, 6976",
+     "doi": "10.1016/j.atmosenv.2005.07.052"
+    },
+    {
+     "bibcode": "2005JEBot..56.1343B",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Detection and quantification of ligands involved in nickel detoxification in a herbaceous Ni hyperaccumulator Stackhousi",
+     "authors": "Bhatia, Naveen P.; Walsh, Kerry B.; Baker, Alan J. M.",
+     "pub": "Journal of Experimental Botany 56, 1343",
+     "doi": "10.1093/jxb/eri135"
+    },
+    {
+     "bibcode": "2005JChPh.122t4707B",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Chemisorption and diffusion of hydrogen on surface and subsurface sites of flat and stepped nickel surfaces",
+     "authors": "Bhatia, Bhawna; Sholl, David S.",
+     "pub": "Journal of Chemical Physics 122, 204707",
+     "doi": "10.1063/1.1902943"
+    }
+   ],
+   "proposal": "2005ADNDT..89..195L",
+   "proposal_reason": "best candidate: species in the title, clear lead (check it)",
+   "decision": "2005ADNDT..89..195L",
+   "comment": "likely wrong ref given"
   },
   {
    "key": "CH3CN|green 1986",
@@ -10531,6 +10856,59 @@
    "comment": "CHIANTI cites the MCHF web database (2002); Ne II is F-like, not in 2002A&A...385..716T (N-, O-like)"
   },
   {
+   "key": "Ne+|a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "molecule": "Ne+",
+   "segment": "A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002",
+   "normalised": "a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "uses": [
+    {
+     "id": "prodimo/NeII_Chianti_Lamda.dat/lines#2",
+     "database": "prodimo",
+     "file": "NeII_Chianti_Lamda.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: Theoretical (adjusted) energies, gf and A-values: D C Griffin, D M Mitnik and N R Badnell 2001 J. Phys. B 34; A-values for a few M1, M2 , E2 forbidden transitions:; G. Tachiev and C. Froese Fischer, Method: MCHF (ab initio), 2002,; the MCHF collection at NIST (http://nlte.nist.gov/MCHF/).; Transitions with an A values greater than 10^-5 of the maximum A-value were retained.; Produced for the CHIANTI database v.8 by Giulio Del Zanna, August 2015"
+    }
+   ],
+   "first_author": "Tachiev",
+   "authors": [
+    "Froese",
+    "Fischer",
+    "Method"
+   ],
+   "year": 2002,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Tachiev\" year:2002",
+   "candidates": [
+    {
+     "bibcode": "2002A&A...385..716T",
+     "score": 0.45,
+     "why": "first author, co-authors Froese, Fischer, refereed, journal article",
+     "title": "Breit-Pauli energy levels and transition rates for nitrogen-like and oxygen-like sequences",
+     "authors": "Tachiev, G. I.; Froese Fischer, C.",
+     "pub": "Astronomy and Astrophysics 385, 716",
+     "doi": "10.1051/0004-6361:20011816"
+    },
+    {
+     "bibcode": "2002yCat..33850716T",
+     "score": 0.3,
+     "why": "first author, co-authors Froese, Fischer",
+     "title": "VizieR Online Data Catalog: N-like and O-like Breit-Pauli energy levels (Tachiev+, 2002)",
+     "authors": "Tachiev, G. I.; Froese Fischer, C.",
+     "pub": "VizieR Online Data Catalog 338, J/A+A/385/716",
+     "doi": "10.26093/cds/vizier.33850716"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "2004ADNDT..87....1F",
+   "comment": "CHIANTI cites the MCHF web database (2002); Ne II is F-like, not in 2002A&A...385..716T (N-, O-like)"
+  },
+  {
    "key": "Ar++|yan & babb 2023",
    "molecule": "Ar++",
    "segment": "Yan & Babb (2023)",
@@ -10755,6 +11133,93 @@
    "proposal": null,
    "proposal_reason": "",
    "decision": "2012APS..DMP.D1004K",
+   "comment": ""
+  },
+  {
+   "key": "Ar++|chianti 11 0 2 filename ar_3 wgfa a values biemont e & hansen j e 1986 physica scripta 34 116",
+   "molecule": "Ar++",
+   "segment": "CHIANTI 11.0.2: filename: ar_3.wgfa; A-values: Biemont, E., & Hansen, J.E., 1986, Physica Scripta, 34, 116",
+   "normalised": "chianti 11 0 2 filename ar_3 wgfa a values biemont e & hansen j e 1986 physica scripta 34 116",
+   "uses": [
+    {
+     "id": "prodimo/ArIII_Chianti_Lamda.dat/lines",
+     "database": "prodimo",
+     "file": "ArIII_Chianti_Lamda.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ar_3.wgfa; A-values: Biemont, E., & Hansen, J.E., 1986, Physica Scripta, 34, 116; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young - 5-Jun-2006"
+    },
+    {
+     "id": "prodimo/ArIII_Chianti_Lamda_plusH.dat/lines",
+     "database": "prodimo",
+     "file": "ArIII_Chianti_Lamda_plusH.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ar_3.wgfa; A-values: Biemont, E., & Hansen, J.E., 1986, Physica Scripta, 34, 116; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; Peter Young - 5-Jun-2006"
+    }
+   ],
+   "first_author": "Biemont",
+   "authors": [
+    "Hansen"
+   ],
+   "year": 1986,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Biemont\" year:1986",
+   "candidates": [
+    {
+     "bibcode": "1986PhyS...34..116B",
+     "score": 0.35,
+     "why": "first author, co-authors Hansen, refereed, journal article",
+     "title": "Forbidden Transitions in 3p<SUP>4</SUP> and 4p<SUP>4</SUP> Configurations",
+     "authors": "Biémont, E.; Hansen, J. E.",
+     "pub": "Physica Scripta 34, 116",
+     "doi": "10.1088/0031-8949/34/2/005"
+    },
+    {
+     "bibcode": "1986PhyS...33..117B",
+     "score": 0.35,
+     "why": "first author, co-authors Hansen, refereed, journal article",
+     "title": "Magnetic-Dipole and Electric-Quadrupole Transitions in the Ground-State Configurations of the Germanium and Arsenic Isoe",
+     "authors": "Biémont, E.; Hansen, J. E.",
+     "pub": "Physica Scripta 33, 117",
+     "doi": "10.1088/0031-8949/33/2/006"
+    },
+    {
+     "bibcode": "1987NIMPB..23..274B",
+     "score": 0.3,
+     "why": "first author, co-authors Hansen, refereed, journal article, year + 1",
+     "title": "Calculations of transition probabilities for forbidden lines in 3p <SUP>N</SUP> and 4p <SUP>N</SUP> configurations",
+     "authors": "Biémont, E.; Hansen, J. E.",
+     "pub": "Nuclear Instruments and Methods in Physics Research B 23, 274",
+     "doi": "10.1016/0168-583X(87)90460-5"
+    },
+    {
+     "bibcode": "1986PhyS...33..324B",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Energy-Level Scheme and Oscillator Strengths for the 3s-3p and 3p-3d Transitions in Silicon Sequence for Elements Vanadi",
+     "authors": "Biémont, E.",
+     "pub": "Physica Scripta 33, 324",
+     "doi": "10.1088/0031-8949/33/4/007"
+    },
+    {
+     "bibcode": "1986JOSAB...3..163B",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "3s<SUP>2</SUP>3p<SUP>2</SUP>-3s3p<SUP>3</SUP>, 3s<SUP>2</SUP>3p<SUP>2</SUP>-3s<SUP>2</SUP>3p3d, and 3s<SUP>2</SUP>3p<SUP",
+     "authors": "Biémont, E.",
+     "pub": "Journal of the Optical Society of America B Optical Physics 3, 163",
+     "doi": "10.1364/JOSAB.3.000163"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "1986PhyS...34..116B",
    "comment": ""
   },
   {
@@ -11050,6 +11515,265 @@
    "proposal": null,
    "proposal_reason": "",
    "decision": "1999PhST...83..158K",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|chianti 11 0 2 observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0 march 1999 nist physical reference data",
+   "molecule": "Ne++",
+   "segment": "CHIANTI 11.0.2: observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0 March 1999. NIST Physical Reference Data",
+   "normalised": "chianti 11 0 2 observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0 march 1999 nist physical reference data",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/levels#1",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0 March 1999. NIST Physical Reference Data; theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: the NIST energy of level 2s2.2p3(2D).3p 3P2 has been associated to level 2s2.2p3(2D)3p 1D2; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Sept 2003 https://scixplorer.org/abs/2005ADNDT..89..195L"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/levels#1",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: observed energy levels: Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0 March 1999. NIST Physical Reference Data; theoretical energy levels: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: the NIST energy of level 2s2.2p3(2D).3p 3P2 has been associated to level 2s2.2p3(2D)3p 1D2; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Sept 2003 https://scixplorer.org/abs/2005ADNDT..89..195L"
+    }
+   ],
+   "first_author": "Fuhr",
+   "authors": [],
+   "year": 1999,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Fuhr\" year:1999",
+   "candidates": [
+    {
+     "bibcode": "1999PhRvB..60.8343F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Adsorption of Pd on MoS<SUB>2</SUB>(1000): Ab initio electronic-structure calculations",
+     "authors": "Fuhr, J. D.; Sofo, J. O.; Saúl, Andrés",
+     "pub": "Physical Review B 60, 8343",
+     "doi": "10.1103/PhysRevB.60.8343"
+    },
+    {
+     "bibcode": "1999ApPhA..68..379F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "UV-laser ablation of sensory cells in living insects",
+     "authors": "Fuhr, G.; Ronacher, B.; Krahe, R.; Fest, S. et al.",
+     "pub": "Applied Physics A: Materials Science & Processing 68, 379",
+     "doi": "10.1007/s003390050909"
+    },
+    {
+     "bibcode": "1999ApPhA..69..611F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Processing of micro-particles by UV laser irradiation in a field cage",
+     "authors": "Fuhr, G.; Reichle, C.; Müller, T.; Kahlke, K. et al.",
+     "pub": "Applied Physics A: Materials Science & Processing 69, 611",
+     "doi": "10.1007/s003390051040"
+    },
+    {
+     "bibcode": "1999EnFue..13..336F",
+     "score": 0.15,
+     "why": "first author, journal article",
+     "title": "Analytical Considerations Related to Asphaltenes and Waxes in the Same Crudes",
+     "authors": "Fuhr, B. J.; Holloway, L. R.; Hammami, A.",
+     "pub": "Energy & Fuels 13, 336",
+     "doi": "10.1021/ef980205h"
+    },
+    {
+     "bibcode": "1999ZAACh.625.1229F",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Reaktionen von Zink- und Cadmiumhalogeniden mit Tris(trimethylsilyl)phosphan und Tris(trimethylsilyl)arsan",
+     "authors": "Fuhr, Olaf; Fenske, Dieter",
+     "pub": "Zeitschrift fur anorganische und allgemeine Chemie 625, 1229",
+     "doi": "10.1002/(SICI)1521-3749(199907)625:7<1229::AID-ZAAC1229>3.0.CO2-U"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "1999PhST...83..158K",
+   "comment": "Cited in CHIANTI as Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0, March 1999; the paper of this NIST release is Kelleher et al. 1999, The New NIST Atomic Spectra Database"
+  },
+  {
+   "key": "Ne++|comment the a values from daw et al are experimentally determined and have accuracies of + 9 2 5 and + 7 4 5 produced as part of the arcetri cambridge nrl chianti atomic data base collaboration e landi feb 2004",
+   "molecule": "Ne++",
+   "segment": "comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004",
+   "normalised": "comment the a values from daw et al are experimentally determined and have accuracies of + 9 2 5 and + 7 4 5 produced as part of the arcetri cambridge nrl chianti atomic data base collaboration e landi feb 2004",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/lines#3",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179; A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004; K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/lines#3",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179; A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004; K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06"
+    }
+   ],
+   "first_author": "Daw",
+   "authors": [
+    "Arcetri",
+    "Cambridge",
+    "Landi"
+   ],
+   "year": 2004,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Daw\" year:2004",
+   "candidates": [
+    {
+     "bibcode": "2004CQGra..21.2255D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Long-term study of the seismic environment at LIGO",
+     "authors": "Daw, E. J.; Giaime, J. A.; Lormand, D.; Lubiński, M. et al.",
+     "pub": "Classical and Quantum Gravity 21, 2255",
+     "doi": "10.1088/0264-9381/21/9/003"
+    },
+    {
+     "bibcode": "2004Chaos..14..370D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Introduction: Global dynamics in spatially extended mechanical systems",
+     "authors": "Daw, C. Stuart; Halow, John S.",
+     "pub": "Chaos 14, 370",
+     "doi": "10.1063/1.1751351"
+    },
+    {
+     "bibcode": "2004Natur.427..691D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Materials science:  Give a shell a break",
+     "authors": "Daw, Rosamund",
+     "pub": "Nature 427, 691",
+     "doi": "10.1038/427691a"
+    },
+    {
+     "bibcode": "2004APS..DMP.P1103D",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Absolute Cross Section for Electron Impact Excitation of Metastable C<SUP>2+</SUP>",
+     "authors": "Daw, Adrian; Gardner, Larry; Janzen, Paul; Kohl, John",
+     "pub": "APS Division of Atomic, Molecular and Optical Physics Meeting Abstracts 35, P1.103",
+     "doi": null
+    },
+    {
+     "bibcode": "2004AAS...204.7309D",
+     "score": -0.2,
+     "why": "first author, title about another element (C III)",
+     "title": "Measurement of the Absolute Electron Impact Excitation Cross Section for the C III 117.6 nm Transition",
+     "authors": "Daw, A.; Janzen, P. H.; Gardner, L. D.; Kohl, J. L.",
+     "pub": "American Astronomical Society Meeting Abstracts #204 204, 73.09",
+     "doi": null
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "none",
+   "comment": ""
+  },
+  {
+   "key": "Ne++|k dere minimum branching ratio 1 00e 05 2017 december 06",
+   "molecule": "Ne++",
+   "segment": "K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06",
+   "normalised": "k dere minimum branching ratio 1 00e 05 2017 december 06",
+   "uses": [
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda.dat/lines#4",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179; A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004; K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06"
+    },
+    {
+     "id": "prodimo/NeIII_Chianti_Lamda_plusH.dat/lines#4",
+     "database": "prodimo",
+     "file": "NeIII_Chianti_Lamda_plusH.dat",
+     "role": "lines",
+     "partner": null,
+     "named": null,
+     "text": "CHIANTI 11.0.2: filename: ne_3.wgfa; A-values (transitions 2-5, 4-5): Daw A., Parkinson W.H., Smith P.L., Calamai A.G., 2000, ApJ, 533, 179; A values and oscillator strengths: Bhatia & Landi, 2005, ADNDT, 89, 139; comment: The A-values from Daw et al. are experimentally determined and have accuracies of +/- 9% (2-5) and +/- 7% (4-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; E. Landi - Feb 2004; K. Dere - minimum branching ratio = 1.00e-05 : 2017 December 06"
+    }
+   ],
+   "first_author": "Dere",
+   "authors": [],
+   "year": 2017,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^Dere\" year:2017",
+   "candidates": [
+    {
+     "bibcode": "2017PhyB..520...76D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "A functional material based photodiode for solar tracking systems",
+     "authors": "Dere, A.; Tataroğlu, A.; Al-Sehemi, Abdullah G.; Al-Ghamdi, Ahmed A. et al.",
+     "pub": "Physica B Condensed Matter 520, 76",
+     "doi": "10.1016/j.physb.2017.04.013"
+    },
+    {
+     "bibcode": "2017AcBCr..76..138D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Anatomical and micromorphological properties of some Tanacetum L. (Asteraceae) taxa from Turkey and their systematic imp",
+     "authors": "Dere, Saban; Aytas Akcin, Tulay",
+     "pub": "Acta Botanica Croatica 76, 138",
+     "doi": "10.1515/botcro-2017-0005"
+    },
+    {
+     "bibcode": "2017ToxAP.320....1D",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Identification of sperm mRNA biomarkers associated with testis injury during preclinical testing of pharmaceutical compo",
+     "authors": "Dere, Edward; Spade, Daniel J.; Hall, Susan J.; Altemus, Aimee et al.",
+     "pub": "Toxicology and Applied Pharmacology 320, 1",
+     "doi": "10.1016/j.taap.2017.02.001"
+    },
+    {
+     "bibcode": "2017AIPC.1863D0005D",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Some identities of the q-Laguerre polynomials on q-Umbral calculus",
+     "authors": "Dere, Rahime",
+     "pub": "International Conference of Numerical Analysis and Applied Mathematics (ICNAAM 2016) 1863, 300005",
+     "doi": "10.1063/1.4992454"
+    },
+    {
+     "bibcode": "2017arXiv170910342D",
+     "score": 0.1,
+     "why": "first author",
+     "title": "On Ricci negative solvmanifolds and their nilradicals",
+     "authors": "Deré, Jonas; Lauret, Jorge",
+     "pub": "arXiv e-prints , arXiv:1709.10342",
+     "doi": "10.48550/arXiv.1709.10342"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "none",
    "comment": ""
   },
   {

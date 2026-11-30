@@ -1,7 +1,7 @@
 {
  "description": "Reviewed free-text references of LAMDA files (pylamda design document, section 10.1). entries: key -> bibcode, DOI. lookup: one row per place a reference text occurs (text normalised: lower case, punctuation as blanks); key null = reviewed, not in SciX. Built by tools/catalogue.py.",
  "version": 1,
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "entries": {
   "Abrahamsson2007": {
    "bibcode": "2007ApJ...654.1171A",
@@ -31,6 +31,11 @@
   "Bell1998": {
    "bibcode": "1998MNRAS.293L..83B",
    "doi": "10.1046/j.1365-8711.1998.01364.x",
+   "reviewed": true
+  },
+  "Biemont1986": {
+   "bibcode": "1986PhyS...34..116B",
+   "doi": "10.1088/0031-8949/34/2/005",
    "reviewed": true
   },
   "Bosman2017": {
@@ -86,6 +91,11 @@
   "Daniel2014": {
    "bibcode": "2014MNRAS.444.2544D",
    "doi": "10.1093/mnras/stu1670",
+   "reviewed": true
+  },
+  "Daw2000": {
+   "bibcode": "2000ApJ...533L.179D",
+   "doi": "10.1086/312605",
    "reviewed": true
   },
   "Dayou2006": {
@@ -783,6 +793,26 @@
   {
    "database": "prodimo",
    "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
+   "key": "Galavis1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "chianti 11 0 2 filename ar_3 wgfa a values biemont e & hansen j e 1986 physica scripta 34 116",
+   "key": "Biemont1986",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
    "file": "ArIII_Chianti_Lamda_plusH.dat",
    "role": "collisions",
    "partner": "H",
@@ -798,6 +828,26 @@
    "partner": "e",
    "text": "chianti 11 0 2 filename ar_3 splups theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
    "key": "Galavis1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda_plusH.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti 11 0 2 theoretical energies no theoretical energies available observed energies from elvlc file used instead upsilons galavis m e mendoza c zeippen c j 1995 a&as 111 347",
+   "key": "Galavis1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "chianti 11 0 2 filename ar_3 wgfa a values biemont e & hansen j e 1986 physica scripta 34 116",
+   "key": "Biemont1986",
    "status": "found"
   },
   {
@@ -1796,6 +1846,16 @@
    "file": "NeIII_Chianti_Lamda.dat",
    "role": "levels",
    "partner": null,
+   "text": "chianti 11 0 2 observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0 march 1999 nist physical reference data",
+   "key": "Kelleher1999",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "levels",
+   "partner": null,
    "text": "energy levels chianti 11 0 2 filename ne_3 elvlc observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0",
    "key": "Kelleher1999",
    "status": "found"
@@ -1819,6 +1879,46 @@
    "text": "theoretical energy levels bhatia & landi 2005 adndt 89 139",
    "key": "Landi2005",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "a values and oscillator strengths bhatia & landi 2005 adndt 89 139",
+   "key": "Landi2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "chianti 11 0 2 filename ne_3 wgfa a values transitions 2 5 4 5 daw a parkinson w h smith p l calamai a g 2000 apj 533 179",
+   "key": "Daw2000",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "comment the a values from daw et al are experimentally determined and have accuracies of + 9 2 5 and + 7 4 5 produced as part of the arcetri cambridge nrl chianti atomic data base collaboration e landi feb 2004",
+   "key": null,
+   "status": "not in SciX"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "k dere minimum branching ratio 1 00e 05 2017 december 06",
+   "key": null,
+   "status": "not in SciX"
   },
   {
    "database": "prodimo",
@@ -1866,6 +1966,16 @@
    "file": "NeIII_Chianti_Lamda_plusH.dat",
    "role": "levels",
    "partner": null,
+   "text": "chianti 11 0 2 observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0 march 1999 nist physical reference data",
+   "key": "Kelleher1999",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "levels",
+   "partner": null,
    "text": "energy levels chianti 11 0 2 filename ne_3 elvlc observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0",
    "key": "Kelleher1999",
    "status": "found"
@@ -1889,6 +1999,46 @@
    "text": "theoretical energy levels bhatia & landi 2005 adndt 89 139",
    "key": "Landi2005",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "a values and oscillator strengths bhatia & landi 2005 adndt 89 139",
+   "key": "Landi2005",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "chianti 11 0 2 filename ne_3 wgfa a values transitions 2 5 4 5 daw a parkinson w h smith p l calamai a g 2000 apj 533 179",
+   "key": "Daw2000",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "comment the a values from daw et al are experimentally determined and have accuracies of + 9 2 5 and + 7 4 5 produced as part of the arcetri cambridge nrl chianti atomic data base collaboration e landi feb 2004",
+   "key": null,
+   "status": "not in SciX"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "k dere minimum branching ratio 1 00e 05 2017 december 06",
+   "key": null,
+   "status": "not in SciX"
   },
   {
    "database": "prodimo",
@@ -1948,6 +2098,26 @@
    "partner": null,
    "text": "theoretical adjusted energies gf and a values a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
    "key": "FroeseFischer2004",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
+   "key": "FroeseFischer2004",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "chianti 11 0 2 theoretical adjusted energies gf and a values d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "key": "Griffin2001",
    "status": "found"
   },
   {
@@ -2028,6 +2198,16 @@
    "partner": null,
    "text": "theoretical adjusted energies gf and a values a values for a few m1 m2 e2 forbidden transitions g tachiev and c froese fischer method mchf ab initio 2002",
    "key": "FroeseFischer2004",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne+",
+   "file": "NeII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "chianti 11 0 2 theoretical adjusted energies gf and a values d c griffin d m mitnik and n r badnell 2001 j phys b 34",
+   "key": "Griffin2001",
    "status": "found"
   },
   {
