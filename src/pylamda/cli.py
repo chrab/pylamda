@@ -1,11 +1,12 @@
-"""Command line: ``pylamda check``, ``compare``, ``bib``, ``fix`` and the combine commands
+"""Command line: ``pylamda check``, ``compare``, ``bib``, ``ref-search``, ``fix`` and the combine commands
 (``add-partner``, ``drop-partner``, ``scale-partner``).
 
 Exit codes of ``pylamda check``: 0 = no errors, 1 = at least one issue of severity
 ``error``, 2 = at least one file cannot be read or is not a LAMDA file. Of ``pylamda compare`` (as ``diff``):
 0 = no differences, 1 = differences, 2 = a file cannot be read. Of ``pylamda bib``: 0 = done,
 1 = online resolution failed, 2 = a file cannot be read. Of ``pylamda fix``: 0 = done,
-2 = the file cannot be read or a fix cannot be applied.
+2 = the file cannot be read or a fix cannot be applied. Of ``pylamda ref-search``: 0 = done,
+1 = SciX search failed or not possible (no token), 2 = usage error.
 """
 
 from __future__ import annotations
@@ -62,7 +63,13 @@ def _parser() -> argparse.ArgumentParser:
         description="Check LAMDA files against the standard. Exit code: 0 = no errors, 1 = errors, "
         "2 = a file cannot be read.",
     )
-    check.add_argument("files", nargs="*", metavar="FILE", help="LAMDA files")
+    check.add_argument("files", nargs="*", metavar="FILE", help="LAMDA files ('-' reads standard input)")
+    check.add_argument(
+        "--stdin-filename",
+        metavar="PATH",
+        help="read the file from standard input and use PATH as its name (messages, reference catalogue); "
+        "for editors that check unsaved text",
+    )
     check.add_argument(
         "--select", action="append", metavar="CODES", help="report only these codes (comma-separated prefixes: C,F01)"
     )
@@ -155,6 +162,31 @@ def _parser() -> argparse.ArgumentParser:
         help="review file of --search (default references_review.json; decisions in it are kept)",
     )
     bib.add_argument("--no-hints", action="store_true", help="--search: do not read the LAMDA/EMAA molecule pages")
+
+    rs = sub.add_parser(
+        "ref-search",
+        help="search one reference text in the catalogue and SciX",
+        description="Search the papers of one reference text (e.g. 'Flower (2001)', selected in an editor) in the "
+        "reference catalogue and, if not there, in SciX (needs the user's API token). Writes nothing. "
+        "Exit code: 0 = done, 1 = SciX search failed or not possible, 2 = usage error.",
+    )
+    rs.add_argument("text", metavar="TEXT", help="the reference text")
+    rs.add_argument("--molecule", required=True, help="the molecule of the file (as on its line 2)")
+    rs.add_argument("--partner", help="the collision partner by ID (p-H2) if the text is a partner reference")
+    rs.add_argument("--file", metavar="NAME", help="the file name (for the catalogue lookup by place)")
+    rs.add_argument(
+        "--line",
+        metavar="LINE",
+        help="the whole file line the text is part of (partner or comment line): the text is matched to the papers "
+        "of the line's reference, as the catalogue knows them",
+    )
+    rs.add_argument("--format", choices=("text", "json"), default="text", help="output format (default text)")
+    rs.add_argument("--no-catalogue", action="store_true", help="do not look up the text in the catalogue")
+    rs.add_argument(
+        "--scix-token-file",
+        metavar="FILE",
+        help="file with the SciX API token (default: SCIX_API_TOKEN, then ~/.config/pylamda/scix_token)",
+    )
 
     fx = sub.add_parser(
         "fix",
@@ -351,16 +383,25 @@ def _check(args: argparse.Namespace) -> int:
     if args.list_codes:
         _list_codes()
         return 0
-    if not args.files:
+    files = args.files or (["-"] if args.stdin_filename else [])
+    if not files:
         print("pylamda check: no files given", file=sys.stderr)
+        return 2
+    if files.count("-") > 1:
+        print("pylamda check: standard input ('-') can be given only once", file=sys.stderr)
         return 2
     stream = args.format == "text" and not args.statistics  # text: each file as soon as it is checked
     results = []  # (path, readable, error text, issues)
     skipped = 0  # files that are not LAMDA files, with --skip-non-lamda
-    for path in args.files:
+    for path in files:
+        source: str | LamdaData = path
         try:
+            if path == "-":
+                path = args.stdin_filename or "-"
+                text = sys.stdin.buffer.read().decode("utf-8", errors="replace")  # as read() opens files
+                source = read_string(text, path)
             issues = verify(
-                path,
+                source,
                 physics=True if args.physics else False if args.no_physics else None,
                 select=_codes(args.select) or None,
                 ignore=_codes(args.ignore),
@@ -507,6 +548,67 @@ def _bib_search(args: argparse.Namespace, datas: list, token: str | None) -> int
     if groups:
         print(f"  show them: python -m pylamda.refsearch {args.review}", file=sys.stderr)
     return 0
+
+
+def _ref_search(args: argparse.Namespace) -> int:
+    """``pylamda ref-search``: the catalogue entry or SciX candidates of one reference text."""
+    from .bib import HttpClient, scix_token
+    from .catalogue import load_catalogue
+    from .refsearch import search_text
+
+    if not args.text.strip():
+        print("pylamda ref-search: error: the text is empty", file=sys.stderr)
+        return 2
+    token = None
+    if args.scix_token_file:
+        lines = Path(args.scix_token_file).read_text(encoding="utf-8").splitlines()
+        token = lines[0].strip() if lines else None
+    token = scix_token(token)
+    try:
+        results = search_text(
+            args.text,
+            args.molecule,
+            client=HttpClient(token) if token else None,
+            partner=args.partner,
+            file=args.file,
+            catalogue=None if args.no_catalogue else load_catalogue(),
+            line=args.line,
+        )
+    except BibError as exc:
+        print(f"pylamda ref-search: error: {exc}", file=sys.stderr)
+        return 1
+    if args.format == "json":
+        print(json.dumps([r.as_dict() for r in results], indent=2, ensure_ascii=False))
+    else:
+        for r in results:
+            _print_ref_result(r)
+    searched = any(r.group.query for r in results)
+    unanswered = [r for r in results if not r.has_id and r.catalogue is None]
+    if unanswered and token is None:
+        print(
+            "pylamda ref-search: not in the catalogue; a SciX search needs an API token (SCIX_API_TOKEN or "
+            "~/.config/pylamda/scix_token)",
+            file=sys.stderr,
+        )
+        return 1
+    return 0 if searched or not unanswered else 1
+
+
+def _print_ref_result(r) -> None:
+    """One paper of ``pylamda ref-search`` in text form."""
+    g = r.group
+    print(f"{g.segment}")
+    if r.catalogue is not None:
+        what = r.catalogue.bibcode or r.catalogue.doi or "reviewed: not in SciX"
+        print(f"  catalogue: {what} ({r.catalogue.key or '-'}, match by {r.catalogue.match})")
+    elif g.comment:
+        print(f"  {g.comment}")
+    for c in g.candidates:
+        star = "*" if c["bibcode"] == g.proposal else " "
+        print(f"  {star} {c['bibcode']}  {c['score']:.2f}  {c['authors'][:40]}: {c['title'][:70]}")
+        print(f"      {c['why']}")
+    if g.proposal:
+        print(f"  proposal: {g.proposal} ({g.proposal_reason})")
 
 
 def _bib(args: argparse.Namespace) -> int:
@@ -726,6 +828,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _bib(args)
     if args.command == "fix":
         return _fix(args)
+    if args.command == "ref-search":
+        return _ref_search(args)
     if args.command in ("add-partner", "drop-partner", "scale-partner"):
         return _combine(args)
     return 2  # pragma: no cover (argparse requires a command)

@@ -1,7 +1,7 @@
 Command line
 ============
 
-``pylamda`` (or ``python -m pylamda``) has seven commands: ``check``, ``compare``, ``bib``, ``fix``, ``add-partner``, ``drop-partner`` and ``scale-partner``.
+``pylamda`` (or ``python -m pylamda``) has eight commands: ``check``, ``compare``, ``bib``, ``ref-search``, ``fix``, ``add-partner``, ``drop-partner`` and ``scale-partner``.
 
 pylamda check
 -------------
@@ -44,6 +44,11 @@ Options:
 ``--format text|json``
    Output format. JSON is a list with one entry per file: ``path``, ``readable``,
    ``error`` and ``issues``.
+``--stdin-filename PATH``
+   Read the file from standard input and use ``PATH`` as its name, in the messages and
+   for the reference catalogue (F03). Editors use it to check text that is not saved
+   (``pylamda check --format json --stdin-filename CO.dat < CO.dat``). The file name ``-``
+   also reads standard input (with the name ``-`` if this option is not given).
 ``--statistics``
    Show the number of issues and files per code instead of each issue.
 ``--list-codes``
@@ -164,6 +169,51 @@ Exit codes:
 - 1: online resolution or the search failed (e.g. SciX rejected the token, or no token);
 - 2: a file cannot be read (the others are still exported or searched), or ``--search``
   with ``-o``, ``--online`` or ``--keys``.
+
+pylamda ref-search
+------------------
+
+.. code-block:: text
+
+   pylamda ref-search TEXT --molecule MOL [--partner P] [--file NAME] [--line LINE] [options]
+
+Searches the papers of one reference text, e.g. ``"Flower (2001)"`` selected in an editor
+(the VS Code extension uses it). The text is split into the papers it cites. For each one,
+the reference catalogue is asked first; a paper that is not there and has no identifier
+is searched in SciX (needs the SciX token, as ``bib --online``). Nothing is written: the
+results are only candidates.
+
+.. code-block:: console
+
+   $ pylamda ref-search "Flower (2001)" --molecule 13CO --partner p-H2 --file 13CO_Lambda.dat \
+       --line "2 CO + p-H2 ! from Flower (2001) & Wernli et al. (2006) + extrapolation"
+   from Flower (2001)
+     catalogue: 2001JPhB...34.2731F (Flower2001, match by place)
+
+``--molecule MOL``
+   The molecule of the file (required; for the scores and the catalogue).
+``--partner P``
+   The collision partner by ID (``p-H2``) if the text is a partner reference; without it,
+   the text is taken as the level reference.
+``--file NAME``
+   The file name, for the catalogue lookup by place.
+``--line LINE``
+   The whole file line the text is part of (a partner line or a comment line). Each paper
+   of the text is matched to the paper of the line's reference that holds it, as the
+   catalogue knows it: ``Flower (2001)`` is ``from Flower (2001)`` there.
+``--format text|json``
+   Output format. JSON is a list with one entry per paper: ``segment``, ``first_author``,
+   ``year``, ``has_id``, ``catalogue`` (``key``, ``bibcode``, ``doi``, ``match``, or null),
+   ``query``, ``proposal``, ``proposal_reason``, ``candidates`` (``bibcode``, ``score``,
+   ``why``, ``title``, ``authors``, ``pub``, ``doi``) and ``comment``.
+``--no-catalogue``
+   Do not look up the papers in the catalogue.
+``--scix-token-file FILE``
+   File with the SciX API token (default: ``SCIX_API_TOKEN``, then
+   ``~/.config/pylamda/scix_token``).
+
+Exit codes: 0 done; 1 the SciX search failed, or a paper is not in the catalogue and there
+is no token; 2 the text is empty.
 
 pylamda fix
 -----------

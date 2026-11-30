@@ -1,0 +1,158 @@
+{
+  "name": "lamda",
+  "displayName": "LAMDA files",
+  "description": "Outline, folding, highlighting and pylamda checks for LAMDA molecular data files",
+  "version": "0.1.0",
+  "publisher": "pylamda",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chrab/pylamda.git",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "lamda",
+        "aliases": [
+          "LAMDA",
+          "lamda"
+        ],
+        "extensions": [
+          ".lamda"
+        ],
+        "filenamePatterns": [
+          "*lamda*.dat",
+          "*Lamda*.dat",
+          "*LAMDA*.dat",
+          "*lambda*.dat",
+          "*Lambda*.dat",
+          "*LAMBDA*.dat"
+        ],
+        "firstLine": "^\\s*!\\s*(MOLECULE|ION|ATOM)\\b",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lamda",
+        "scopeName": "source.lamda",
+        "path": "./syntaxes/lamda.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "lamda.check",
+        "title": "Check with pylamda",
+        "category": "LAMDA"
+      },
+      {
+        "command": "lamda.searchReference",
+        "title": "Search reference in SciX",
+        "category": "LAMDA"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "lamda.check",
+          "when": "editorLangId == lamda"
+        },
+        {
+          "command": "lamda.searchReference",
+          "when": "editorLangId == lamda"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "lamda.searchReference",
+          "when": "editorLangId == lamda",
+          "group": "navigation@90"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LAMDA",
+      "properties": {
+        "lamda.pylamda.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check LAMDA files with pylamda on open and on save."
+        },
+        "lamda.pylamda.path": {
+          "type": "string",
+          "default": "pylamda",
+          "markdownDescription": "The `pylamda` executable, e.g. `/home/me/miniforge3/envs/PYLAMDA/bin/pylamda`. A Python interpreter is also accepted (run as `python -m pylamda`)."
+        },
+        "lamda.pylamda.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Extra arguments for `pylamda check`, e.g. `[\"--physics\"]` or `[\"--ignore\", \"F03\"]`."
+        },
+        "lamda.pylamda.run": {
+          "type": "string",
+          "enum": [
+            "onType",
+            "onSave"
+          ],
+          "enumDescriptions": [
+            "Check the text in the editor after a pause in typing (needs pylamda with --stdin-filename), and on open and save.",
+            "Check the saved file on open and on save."
+          ],
+          "default": "onType",
+          "description": "When to run pylamda."
+        },
+        "lamda.pylamda.delay": {
+          "type": "integer",
+          "default": 800,
+          "minimum": 100,
+          "description": "Pause in typing (ms) before pylamda checks the text (lamda.pylamda.run = onType)."
+        },
+        "lamda.pylamda.maxLinesOnType": {
+          "type": "integer",
+          "default": 100000,
+          "description": "Files with more lines are checked only on open and on save."
+        },
+        "lamda.inlayHints.partnerNames": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the standard partner name after the ID of a partner line (e.g. 2 → p-H2)."
+        },
+        "lamda.inlayHints.temperatures": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the temperature before each rate value."
+        },
+        "lamda.outline.maxRows": {
+          "type": "integer",
+          "default": 200,
+          "minimum": 0,
+          "description": "Levels and radiative transitions are listed one by one in the outline up to this number; above, they are grouped by 100."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node --test \"out/test/**/*.test.js\"",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "typescript": "~5.9.0"
+  }
+}
