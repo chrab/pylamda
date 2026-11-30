@@ -538,7 +538,7 @@ pylamda bib data/*.dat -o lamda_refs.bib --online
 
    | when | papers |
    |---|---|
-   | always (LAMDA format and database) | Schöier et al. 2005 (A&A 432, 369; DOI 10.1051/0004-6361:20041729); van der Tak et al. 2020 (Atoms 8, 15; DOI 10.3390/atoms8020015) |
+   | a file from LAMDA or of unknown origin (changed 2026-11-30: not if every file names another database in `!SOURCE:` or has an EMAA dataset DOI, `source_database`) | Schöier et al. 2005 (A&A 432, 369; DOI 10.1051/0004-6361:20041729); van der Tak et al. 2020 (Atoms 8, 15; DOI 10.3390/atoms8020015) |
    | any EMAA hint in a file (dataset DOI `10.17178/EMAA_…`, "EMAA" in a reference or the source) | Faure et al. 2025 (A&A 700; DOI 10.1051/0004-6361/202554403); the EMAA dataset DOI 10.17178/EMAA (EMAA's citation policy) |
 
    - The citation requests on the LAMDA and EMAA web pages are checked again during

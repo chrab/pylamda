@@ -316,6 +316,38 @@ def chianti_versions(data: LamdaData) -> list[str] | None:
     return out
 
 
+#: Databases that a ``!SOURCE:`` line names first, as astrolinedata writes it
+#: (``!SOURCE: CHIANTI 11.0.2, ion ne_3, ...``, ``!SOURCE: LAMDA https://...``).
+SOURCE_DATABASES: tuple[str, ...] = ("LAMDA", "EMAA", "CHIANTI", "CDMS", "JPL", "BASECOL", "HITRAN", "ExoMol", "NIST")
+
+
+def source_database(data: LamdaData) -> str | None:
+    """The database a data set comes from, if the file says so.
+
+    The first word of the ``!SOURCE:`` line if it is one of :data:`SOURCE_DATABASES`, or
+    ``"EMAA"`` for an EMAA dataset DOI (``10.17178/EMAA...``). A file without such a
+    sign (most LAMDA files) gives None: its origin is not known.
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    str or None
+        The database (spelt as in :data:`SOURCE_DATABASES`), or None.
+    """
+    m = re.match(r"\s*([A-Za-z]+)\b", data.source or "")
+    if m:
+        name = {d.lower(): d for d in SOURCE_DATABASES}.get(m.group(1).lower())
+        if name:
+            return name
+    if (data.dataset_doi or "").upper().startswith("10.17178/EMAA"):
+        return "EMAA"
+    return None
+
+
 def is_cdms(data: LamdaData) -> bool:
     """Whether a data set names CDMS (the Cologne Database for Molecular Spectroscopy).
 
@@ -722,6 +754,9 @@ class BibResult:
         What could not be resolved, and why.
     keys : dict of str to str
         Identifier -> key of every entry (for ``keys`` in the next run).
+    lamda : bool
+        Whether the LAMDA papers are added: a file comes from LAMDA or its origin is not
+        known (:func:`source_database`). False only if every file names another database.
     emaa : bool
         Whether a file comes from EMAA (the export then holds EMAA's acknowledgement).
     cdms : bool
@@ -739,6 +774,7 @@ class BibResult:
     free_text: list[Reference] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     keys: dict[str, str] = field(default_factory=dict)
+    lamda: bool = True
     emaa: bool = False
     cdms: bool = False
     jpl: bool = False
@@ -852,7 +888,9 @@ def bibtex(
     token : str or None, optional
         SciX API token; default: :func:`scix_token` (environment, token file).
     database_refs : bool, optional
-        Add the main papers of LAMDA (always), EMAA (if a file comes from EMAA) and
+        Add the main papers of LAMDA (unless every file comes from another database, by its
+        ``!SOURCE:`` line or an EMAA dataset DOI: :func:`source_database`), EMAA (if a
+        file comes from EMAA) and
         CHIANTI (if a file names CHIANTI: the first paper and the paper of each version
         named), CDMS (if a file names CDMS) and JPL (if a file names JPL). Default: True.
     keys : dict of str to str or None, optional
@@ -882,6 +920,7 @@ def bibtex(
     datas = [s if isinstance(s, LamdaData) else read(s) for s in sources]
     result = BibResult(
         n_files=len(datas),
+        lamda=not datas or any(source_database(d) in (None, "LAMDA") for d in datas),  # if in doubt: LAMDA
         emaa=any(is_emaa(d) for d in datas),
         cdms=any(is_cdms(d) for d in datas),
         jpl=any(is_jpl(d) for d in datas),
@@ -958,7 +997,7 @@ def bibtex(
     if database_refs:
         db = database_entries()
         wanted = [
-            *LAMDA_KEYS,
+            *(LAMDA_KEYS if result.lamda else ()),
             *(EMAA_KEYS if result.emaa else ()),
             *(CDMS_KEYS if result.cdms else ()),
             *(JPL_KEYS if result.jpl else ()),

@@ -206,15 +206,14 @@ updates a JSON file identifier → key, so that keys stay the same across runs.
 The database papers
 -------------------
 
-The main papers of the databases are always in the file, from
-``pylamda/data/database_refs.bib`` (shipped with the package; no token or network
-needed):
+The main papers of the databases are added from ``pylamda/data/database_refs.bib``
+(shipped with the package; no token or network needed):
 
 =================================  ==========================================================
 when                               entries
 =================================  ==========================================================
-always                             Schöier et al. 2005 (``Schoier2005``) and van der Tak et al.
-                                   2020, the 2020 LAMDA status review (``vanderTak2020``)
+a file comes from LAMDA, or its    Schöier et al. 2005 (``Schoier2005``) and van der Tak et al.
+origin is not known                2020, the 2020 LAMDA status review (``vanderTak2020``)
 a file comes from EMAA             Faure et al. 2025 (``Faure2025``) and the EMAA dataset DOI
                                    10.17178/EMAA (``EMAA``)
 a file names CHIANTI               Dere et al. 1997, the first CHIANTI paper (``Dere1997``),
@@ -235,6 +234,13 @@ accessed; EMAA and CHIANTI ask for an acknowledgement sentence. These requests a
 written as comments at the top of the BibTeX file. The databases also ask to cite the
 original papers of each file (CHIANTI: for detailed work on a data set): these are the
 entries from the files. ``--no-database-refs`` leaves the database papers out.
+
+The origin of a file is the database that its ``!SOURCE:`` line names first, as
+astrolinedata writes it (``!SOURCE: CHIANTI 11.0.2, ion ne_3, ...``, ``!SOURCE: LAMDA
+https://...``), or EMAA for an EMAA dataset DOI (:func:`pylamda.bib.source_database`).
+Most LAMDA files have no such sign: their origin is not known, and the LAMDA papers are
+added. They are left out only if every file of the export comes from another database,
+e.g. ``pylamda bib NeIII_Chianti_Lamda.dat`` for a file converted from CHIANTI.
 
 pylamda finds the CHIANTI version in the texts of the file: ``CHIANTI 11.0.2``,
 ``CHIANTI database v.8``, ``CHIANTI version 7.1``. The papers of the versions:

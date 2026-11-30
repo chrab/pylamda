@@ -18,6 +18,8 @@ from pylamda.bib import (
     CHIANTI_FIRST,
     CHIANTI_VERSIONS,
     JPL_KEYS,
+    LAMDA_KEYS,
+    LAMDA_REQUEST,
     BibError,
     chianti_versions,
     database_entries,
@@ -30,9 +32,11 @@ from pylamda.bib import (
     key_from_entry,
     key_from_text,
     scix_token,
+    source_database,
     split_entries,
 )
 from pylamda.cli import main
+from pylamda.reader import read_string
 from pylamda.references import find_arxiv, find_bibcodes, find_dois, find_identifiers, level_reference_text
 
 YANG_DOI = "10.1088/0004-637X/718/2/1062"
@@ -420,7 +424,8 @@ def test_bib_command(tmp_path, capsys):
     err = capsys.readouterr().err
     assert "entries to" in err and "unresolved" in err
     text = out.read_text()
-    assert "@article{Schoier2005," in text and "@misc{Faure2020," in text
+    # an EMAA file (dataset DOI): the EMAA papers, not the LAMDA papers
+    assert "@misc{Faure2020," in text and "Schoier2005" not in text
     assert json.loads(keys.read_text())["doi:10.1093/mnras/staa242"] == "Faure2020"
     assert main(["bib", str(LAMDA / "catom.dat"), "--no-database-refs", "--no-catalogue"]) == 0
     captured = capsys.readouterr()
@@ -429,6 +434,38 @@ def test_bib_command(tmp_path, capsys):
     bad = tmp_path / "bad.dat"
     bad.write_text("!MOLECULE\nX\n")
     assert main(["bib", str(bad), str(LAMDA / "catom.dat")]) == 2
+
+
+# ------------------------------------------------------------------- origin of a file
+@pytest.mark.parametrize(
+    ("source", "doi", "expected"),
+    [
+        ("CHIANTI 11.0.2, ion ne_3, read with ChiantiPy 0.16.1; levels up to E/k = 143878 K", None, "CHIANTI"),
+        ("LAMDA https://home.strw.leidenuniv.nl/~moldata/datafiles/co.dat", None, "LAMDA"),
+        ("CDMS https://cdms.astro.uni-koeln.de/...", None, "CDMS"),
+        ("", "10.17178/EMAA_CO_Rotation_3d0e1a5c", "EMAA"),
+        ("", None, None),  # most LAMDA files: origin not known
+        ("made by hand from Smith et al. 2001", None, None),  # not a database name
+    ],
+)
+def test_source_database(source, doi, expected):
+    d = read_string(make_lamda(), "x.dat")
+    d.source, d.dataset_doi = source, doi
+    assert source_database(d) == expected
+
+
+def test_lamda_papers_only_for_lamda_or_unknown_origin(tmp_path):
+    """The LAMDA papers are left out only if every file names another database."""
+    chianti = tmp_path / "ne3.dat"
+    chianti.write_text(make_lamda() + "!SOURCE: CHIANTI 11.0.2, ion ne_3, read with ChiantiPy 0.16.1\n")
+    plain = tmp_path / "co.dat"
+    plain.write_text(make_lamda())
+    only = bibtex([chianti], catalogue=False)
+    keys = {e.key for e in only.entries}
+    assert not only.lamda and not keys & set(LAMDA_KEYS) and "Dere1997" in keys
+    assert LAMDA_REQUEST not in only.text()  # no LAMDA request in the header
+    both = bibtex([chianti, plain], catalogue=False)  # one file of unknown origin: LAMDA too
+    assert both.lamda and set(LAMDA_KEYS) <= {e.key for e in both.entries}
 
 
 # ------------------------------------------------------------------- online, real (pytest --online)
