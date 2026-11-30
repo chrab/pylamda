@@ -28,6 +28,7 @@ import numpy as np
 
 from .issues import Issue, LamdaReadError, NotLamdaError, make_issue
 from .model import BlockSource, CollisionSet, LamdaData, SourceMap, split_partner_line
+from .references import REFERENCE_LIKE, find_identifiers
 
 # numbers as Fortran list-directed input reads them (D exponents allowed, no commas)
 _REAL_TEXT = r"[+-]?(?:(?:\d+\.?\d*|\.\d+)(?:[eEdD][+-]?\d+)?|nan|inf|infinity)"
@@ -290,6 +291,76 @@ def _file_reference(line: str) -> str:
     return _LINE1_LABEL.sub("", line, count=1).strip()
 
 
+# the standard label of a comment line around a count, and the column header after it
+_COUNT_LABELS = {
+    "levels": re.compile(
+        r"^\s*!?\s*(?:NUMBER\s+OF\s+(?:ENERGY\s+)?LEVELS|LEVELS?\s*\+\s*ENERG(?:Y|IES)[^!(]*?(?=\(|!|$))", re.I
+    ),
+    "lines": re.compile(
+        r"^\s*!?\s*(?:NUMBER\s+OF\s+(?:RADIATIVE\s+)?TRANS(?:ITIONS)?|TRANS\s*\+\s*UP[^!(]*?(?=\(|!|$))", re.I
+    ),
+}
+# the unit of a column header item: "ENERGIES(cm^-1)", "EINSTEINA(s^-1)", "FREQ(GHz)", "E_u(K)"
+_UNIT = re.compile(r"(?<=\w)\(\s*(?:cm\^?-1|s\^?-1|[GM]Hz|K|cm\^?3\s*s\^?-1)\s*\)", re.I)
+
+
+def _reference_like(text: str) -> bool:
+    """Whether a text looks like a reference: an identifier, "et al", a year or a database name."""
+    return bool(text) and bool(REFERENCE_LIKE.search(text) or find_identifiers(text))
+
+
+def _count_reference(after: str) -> tuple[str, str]:
+    """The type and the reference in the text after a count (NLEV or NLIN line).
+
+    EMAA style: ``14 - ROTATION - Ref: text`` gives ("ROTATION", "text"). Without
+    ``Ref:``: the text without a leading ``!`` or ``-`` is the reference if it looks like
+    one (``41 ! from CDMS 2005``), else the type.
+    """
+    if not after:
+        return "", ""
+    if "Ref:" in after:
+        head, _, ref = after.partition("Ref:")
+        return head.strip(" -"), ref.strip()
+    text = after.strip().lstrip("!-").strip()
+    if _reference_like(text):
+        return "", text
+    return after.strip(" -"), ""
+
+
+def _comment_reference(line: str, role: str) -> str:
+    """The reference in a comment line around a count; "" if none.
+
+    The standard label (``!NUMBER OF ENERGY LEVELS``, ``!TRANS + UP + LOW + ...``) is
+    removed. The reference is the text after a second ``!``, else a group in parentheses
+    that looks like a reference (to its end or the end of the line), else the rest.
+    """
+    text = _UNIT.sub("", line.strip())
+    m = _COUNT_LABELS[role].match(text)
+    rest = text[m.end() :] if m else text.lstrip("!")
+    if "!" in rest:
+        rest = rest.split("!", 1)[1]
+    else:
+        for g in re.finditer(r"\(([^()]*)(?:\)|$)", rest):
+            if _reference_like(g.group(1)):
+                rest = g.group(1)
+                break
+    rest = rest.strip(" -:;,+!")
+    return rest if _reference_like(rest) else ""
+
+
+def _place_reference(raw: list[str], count_line: int, before: int, after: int, count_ref: str, role: str) -> str:
+    """The reference of the levels or lines: comment lines before the count, the count line, after it.
+
+    ``before`` and ``after`` are the line numbers (1-based) that end the gaps around the
+    count line ``count_line``: the line before the first comment line, and the first data
+    line after the count. The texts are joined with "; ", each once.
+    """
+    texts = [_comment_reference(raw[i - 1], role) for i in range(before + 1, count_line)]
+    texts.append(count_ref)
+    texts += [_comment_reference(raw[i - 1], role) for i in range(count_line + 1, min(after, len(raw) + 1))]
+    return "; ".join(dict.fromkeys(t for t in texts if t))
+
+
 def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
     """Read the lines of a LAMDA file (see :func:`read`)."""
     reader = _Reader(path, lines)
@@ -320,12 +391,8 @@ def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
         # "number of levels" read as the molecule name, the count as the molecular weight)
         reader.not_lamda(f"the number of levels is followed by more numbers, as in a level row: {text.strip()!r}",
                          smap.nlev)  # fmt: skip
-    level_type, level_reference = "", ""
-    after = text.strip().split(None, 1)[1] if len(text.split()) > 1 else ""
-    if after:  # EMAA: "14 - ROTATION - Ref: ..."
-        head, _, ref = after.partition("Ref:")
-        level_reference = ref.strip()
-        level_type = head.strip(" -")
+    # EMAA: "14 - ROTATION - Ref: ...", or "41 ! from CDMS 2005"
+    level_type, nlev_reference = _count_reference(text.strip().split(None, 1)[1] if len(text.split()) > 1 else "")
     energy = np.full(nlev, np.nan)
     g = np.full(nlev, np.nan)
     quanta: list[str] = []
@@ -347,7 +414,8 @@ def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
     _numbering(reader, numbers, "levels")
 
     # radiative transitions
-    nlin, smap.nlin, _ = reader.count("the number of radiative transitions")
+    nlin, smap.nlin, text = reader.count("the number of radiative transitions")
+    _, nlin_reference = _count_reference(text.strip().split(None, 1)[1] if len(text.split()) > 1 else "")
     reader.header = False  # the header has been read: a LAMDA file from here on
     up = np.zeros(nlin, dtype=int)
     low = np.zeros(nlin, dtype=int)
@@ -465,6 +533,13 @@ def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
     if notes and notes[0].strip() == "!NOTES":
         notes = notes[1:]
 
+    # the references of the levels and lines: the count lines and the comment lines around them
+    first_level = int(smap.levels[0]) if nlev else smap.nlin
+    level_reference = _place_reference(smap.raw, smap.nlev, smap.mass, first_level, nlev_reference, "levels")
+    last_level = int(smap.levels[-1]) if nlev else smap.nlev
+    first_line = int(smap.lines[0]) if nlin else smap.npart
+    line_reference = _place_reference(smap.raw, smap.nlin, last_level, first_line, nlin_reference, "lines")
+
     smap.issues = reader.issues
     if strict and reader.issues:
         raise LamdaReadError(str(path), reader.issues)
@@ -484,6 +559,7 @@ def _parse(lines: Iterable[str], path: str, strict: bool) -> LamdaData:
         dataset_doi=dataset_doi,
         level_type=level_type,
         level_reference=level_reference,
+        line_reference=line_reference,
         file_reference=file_reference,
         source=source,
         notes=notes,

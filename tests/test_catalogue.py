@@ -147,7 +147,7 @@ def test_fix_add_refs_from_the_catalogue(tmp_path):
     fixed.write_text(text)
     issues = verify(fixed, select=["F"], catalogue=False)
     assert [i.message for i in issues if i.message.startswith("partner ")] == []  # the links are identifiers now
-    assert [i.code for i in issues] == ["F03"]  # the levels: still free text, the fix notes do not count
+    assert [i.code for i in issues] == []  # the levels: cited only in the notes, which F03 does not check
     assert pylamda.patch(fixed, add_refs=True)[1] == []  # a second run adds nothing
     assert {e.source for e in bibtex([fixed], database_refs=False).entries} == {"catalogue"}
 

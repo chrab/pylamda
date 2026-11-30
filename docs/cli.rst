@@ -15,7 +15,7 @@ Checks LAMDA files against the standard and prints the issues (see :doc:`checks`
 .. code-block:: text
 
    $ pylamda check data/CH+_Lambda.dat
-   data/CH+_Lambda.dat:6: F03 info: the levels and lines have a reference only as free text (no DOI, bibcode or link)
+   data/CH+_Lambda.dat:6: F03 info: the levels and lines have a reference only as free text (no DOI, bibcode or SciX/ADS link, not in the reference catalogue): '...' 
    data/CH+_Lambda.dat:8: L04 info: 16 of 16 levels without quanta
    data/CH+_Lambda.dat:33: R04 warning: frequency differs from the level energies beyond rounding and rtol 0.0001 in 9 lines; ...
    data/CH+_Lambda.dat:45: C02 warning: partner "CH+ + e" (ID 1 = H2): the name says e (read as H2, ProDiMo reads e)
@@ -202,7 +202,7 @@ Fixes:
    R04/R05: also replace frequencies and E_up values that differ from the energies.
 ``--ref TARGET=ID``
    Append a DOI, bibcode or arXiv ID to a reference (TARGET: ``file`` for line 1,
-   ``levels``, ``dataset`` or a partner); repeatable.
+   ``levels`` (NLEV line), ``lines`` (NLIN line), ``dataset`` or a partner); repeatable.
 ``--add-refs``
    Append the SciX links of all free-text references from the reference catalogue.
 ``--add-refs-from REVIEW``

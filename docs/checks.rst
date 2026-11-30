@@ -131,10 +131,16 @@ code       severity  issue
 ``F03``    info      cited paper without a DOI, bibcode or arXiv ID (free text only)
 =========  ========  =========================================================================
 
-The reference of the levels and lines can be on the NLEV line (EMAA: ``Ref:``), on line
-2, in a comment line or in the notes. F01 reports a file where none of these holds a
-DOI, a link, a bibcode, an arXiv ID, "et al.", a year or a database name (CDMS, JPL,
-NIST, …).
+The reference of the levels and lines can be on line 2, on the NLEV or NLIN line and
+in the comment lines around them, in another comment line or in the notes. F01 reports
+a file where none of these holds a DOI, a link, a bibcode, an arXiv ID, "et al.", a
+year or a database name (CDMS, JPL, NIST, …).
+
+F03 checks the references at fixed places (:doc:`references`, "What is collected"):
+line 1, line 2 and the NLEV line with its comment lines (the levels), the NLIN line with
+its comment lines (the radiative transitions) and the partner lines. A file without a
+reference for the radiative transitions gets no issue: the levels reference covers
+them. Free text in other comment lines and in the notes is not checked.
 
 F03 looks at each cited paper of a reference text: the text is split into papers, one
 per year (``Johnson et al. (1987) ...; Pequignot & Aldrovandi (1976) ...``). Only a DOI,
@@ -142,7 +148,7 @@ a bibcode (also in a SciX or ADS link) or an arXiv ID counts as an identifier; a
 a homepage (``https://physics.nist.gov/...``) does not. A paper has an identifier if
 
 - the text cites one paper only and holds an identifier (for the levels: also one in a
-  comment line or the notes);
+  comment line or the notes; the radiative transitions need their own);
 - a bibcode in the text has the year and the initial of the first author of the paper,
   wherever it is: ``pylamda fix --add-refs`` appends the links at the end of the text;
 - a DOI or arXiv ID follows the paper, before the next paper.
@@ -168,8 +174,8 @@ levels and lines too.
 F03 reports the papers without an identifier that are not in the reference catalogue
 (:doc:`references`; ``--no-catalogue`` leaves the catalogue out). If some papers of a
 text have one, the message names the others: ``1 of 2 papers only as free text: 'Faure
-2012'``. For the levels, the catalogue is asked with the text of the NLEV line, or of
-line 2 if the NLEV line has none.
+2012'``. For the levels, the catalogue is asked with the papers of line 2 and the NLEV
+line; for the radiative transitions, with those of the NLIN line.
 
 A check that DOIs and bibcodes resolve (F04, ``--online``) follows.
 

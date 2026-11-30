@@ -465,13 +465,16 @@ def _add_reference(data: LamdaData, doc: _Doc | None, target: str, identifier: s
     if target == "levels":
         _append_to_levels(data, doc, key, text, log)
         return
+    if target == "lines":
+        _append_to_lines(data, doc, key, text, log)
+        return
     if target == "file":
         _append_to_file(data, doc, key, text, log)
         return
     name = partner_name(target) or target
     blocks = [b for b, c in enumerate(data.collisions) if c.partner == name]
     if not blocks:
-        raise FixError(f"no collision partner {target!r} (targets: file, levels, dataset, or a partner name)")
+        raise FixError(f"no collision partner {target!r} (targets: file, levels, lines, dataset, or a partner name)")
     if len(blocks) > 1:
         raise FixError(f"several blocks have partner {name}; the reference target is ambiguous")
     _append_to_block(data, doc, blocks[0], key, text, log)
@@ -497,10 +500,33 @@ def _append_to_levels(
         return
     data.level_reference = f"{data.level_reference} {text}".strip()
     if doc is not None:
-        line = doc.smap.nlev
-        old = doc.lines[line - 1].rstrip()
-        doc.lines[line - 1] = f"{old} {text}" if "Ref:" in old else f"{old} - Ref: {text}"
+        doc.lines[doc.smap.nlev - 1] = _append_to_count(doc.lines[doc.smap.nlev - 1], text)
     log.append(FixRecord("F03", f"levels: {text} added to the reference{how}"))
+
+
+def _append_to_lines(
+    data: LamdaData, doc: _Doc | None, key: str, text: str, log: list[FixRecord], how: str = ""
+) -> None:
+    """Append an identifier (as ``text``) to the reference of the radiative transitions, unless it is there."""
+    if key in (i.lower() for i in find_identifiers(data.line_reference)):
+        return
+    data.line_reference = f"{data.line_reference} {text}".strip()
+    if doc is not None:
+        doc.lines[doc.smap.nlin - 1] = _append_to_count(doc.lines[doc.smap.nlin - 1], text)
+    log.append(FixRecord("F03", f"radiative transitions: {text} added to the reference{how}"))
+
+
+def _append_to_count(line: str, text: str) -> str:
+    """A count line (NLEV, NLIN) with an identifier appended.
+
+    After ``Ref:`` or a reference without it (``41 ! from CDMS 2005``): appended at the
+    end, so that the reader keeps the whole text as the reference. Else ``- Ref:`` first.
+    """
+    from .reader import _count_reference
+
+    old = line.rstrip()
+    after = old.split(None, 1)[1] if len(old.split()) > 1 else ""
+    return f"{old} {text}" if "Ref:" in after or _count_reference(after)[1] else f"{old} - Ref: {text}"
 
 
 def _append_to_block(
@@ -523,14 +549,15 @@ def _append_to_block(
 def _free_papers(data: LamdaData) -> list[tuple[int | str | None, str, str | None, str]]:
     """(target, role, partner, paper) of cited papers without an identifier.
 
-    The target is ``"file"`` (line 1), None (the levels) or the collision block.
+    The target is ``"file"`` (line 1), None (the levels), ``"lines"`` (the radiative
+    transitions) or the collision block.
 
     The papers of :func:`~pylamda.bib.reference_papers` (the same as F03, ``bib`` and
     ``bib --search``).
     """
     from .bib import reference_papers
 
-    targets = {"file": "file", "levels": None}
+    targets = {"file": "file", "levels": None, "lines": "lines"}
     return [
         (targets.get(p.reference.role, p.block), p.reference.role, p.reference.partner, p.segment)
         for p in reference_papers(data)
@@ -582,6 +609,7 @@ def add_reference(
         The data (not changed).
     target : str
         ``"file"`` (the file reference on line 1), ``"levels"`` (the level reference),
+        ``"lines"`` (the reference of the radiative transitions, NLIN line),
         ``"dataset"`` (the dataset DOI, only a DOI) or a partner name (``"p-H2"``, any
         spelling).
     doi, bibcode, arxiv : str or None
@@ -689,6 +717,8 @@ def _run(
             ident, text = _identifier_text(bibcode)
             if b == "file":
                 _append_to_file(data, doc, ident.lower(), text, log, how)
+            elif b == "lines":
+                _append_to_lines(data, doc, ident.lower(), text, log, how)
             elif b is None:
                 _append_to_levels(data, doc, ident.lower(), text, log, how)
             else:
@@ -742,7 +772,7 @@ def fix(
         them out. Default: None (they stay as notes).
     refs : dict, iterable of (target, id) or of "TARGET=ID", optional
         Identifiers to append to reference texts (:func:`add_reference`): target
-        ``"levels"``, ``"dataset"`` or a partner name; id a DOI, bibcode or arXiv ID.
+        ``"levels"``, ``"lines"``, ``"dataset"`` or a partner name; id a DOI, bibcode or arXiv ID.
     add_refs : bool, str or os.PathLike, optional
         Append the SciX links of free-text references (references without any
         identifier): True takes them from the shipped reference catalogue (only papers

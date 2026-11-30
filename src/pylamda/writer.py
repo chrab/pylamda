@@ -128,7 +128,7 @@ def write(data: LamdaData, path: str | os.PathLike) -> None:
         out.append(row + (f"   {data.level_quanta[i]}" if data.level_quanta[i] else ""))
     out += [
         "!NUMBER OF RADIATIVE TRANSITIONS",
-        str(data.n_lines),
+        str(data.n_lines) + (f" - Ref: {data.line_reference}" if data.line_reference else ""),
         "!TRANS + UP + LOW + EINSTEINA(s^-1) + FREQ(GHz) + E_u(K)",
     ]
     for i in range(data.n_lines):

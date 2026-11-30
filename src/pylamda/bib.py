@@ -35,7 +35,7 @@ from pathlib import Path
 from .catalogue import load_catalogue, reference_segments
 from .model import PYLAMDA_NOTE, LamdaData
 from .reader import read
-from .references import file_reference_text, find_identifiers, level_reference_text
+from .references import file_reference_text, find_identifiers, level_reference_text, line_reference_text
 
 #: Base URL of the SciX API (the same API as ADS).
 SCIX_API = "https://api.scixplorer.org/v1"
@@ -107,6 +107,7 @@ _ROLE_TEXT = {
     "dataset": "dataset",
     "file": "the whole file (line 1)",
     "levels": "levels and radiative data",
+    "lines": "radiative transitions",
     "comments": "named in a comment",
 }
 _SEARCH_CHUNK = 900  # characters of a SciX query (the limit is 1000)
@@ -129,9 +130,10 @@ class Reference:
     molecule : str
         The molecule of the file.
     role : str
-        ``"dataset"`` (dataset DOI), ``"levels"`` (reference on the NLEV line),
-        ``"collisions"`` (partner line) or ``"comments"`` (a comment line, line 2 or
-        the notes; only with an identifier).
+        ``"dataset"`` (dataset DOI), ``"file"`` (line 1), ``"levels"`` (line 2, the NLEV
+        line and the comment lines around it), ``"lines"`` (the NLIN line and the comment
+        lines around it), ``"collisions"`` (partner line) or ``"comments"`` (a comment
+        line, line 2 or the notes; only with an identifier).
     partner : str or None
         The partner (by ID) for ``"collisions"``.
     text : str
@@ -167,10 +169,13 @@ def collect_references(data: LamdaData) -> list[Reference]:
     -------
     list of Reference
         Dataset DOI, file reference (line 1, if it holds an identifier or looks like a
-        reference), level reference and partner references (with or without
-        identifiers), then the comment lines, line 2 and notes that hold an identifier.
-        The level reference is that of the NLEV line, or line 2 if the NLEV line has
-        none (:func:`~pylamda.references.level_reference_text`).
+        reference), level reference, line reference and partner references (with or
+        without identifiers), then the comment lines, line 2 and notes that hold an
+        identifier. The level reference is line 2 (if it looks like a reference) and the
+        NLEV line with the comment lines around it
+        (:func:`~pylamda.references.level_reference_text`); the line reference is the
+        NLIN line with the comment lines around it
+        (:func:`~pylamda.references.line_reference_text`).
     """
     path = data.source_map.path if data.source_map else None
     mol = data.molecule
@@ -180,9 +185,12 @@ def collect_references(data: LamdaData) -> list[Reference]:
     whole = file_reference_text(data)
     if whole:
         refs.append(Reference(path, mol, "file", None, whole, find_identifiers(whole)))
-    levels, where = level_reference_text(data)  # the NLEV line, else line 2 if it looks like a reference
+    levels, where = level_reference_text(data)  # line 2 if it looks like a reference, the NLEV line
     if levels:
         refs.append(Reference(path, mol, "levels", None, levels, find_identifiers(levels)))
+    lines = line_reference_text(data)  # the NLIN line
+    if lines:
+        refs.append(Reference(path, mol, "lines", None, lines, find_identifiers(lines)))
     for c in data.collisions:
         if c.reference.strip():
             text = c.reference.strip()
@@ -204,7 +212,7 @@ class Paper:
     Attributes
     ----------
     reference : Reference
-        The reference text it is part of (role ``"file"``, ``"levels"`` or
+        The reference text it is part of (role ``"file"``, ``"levels"``, ``"lines"`` or
         ``"collisions"``).
     block : int or None
         For ``"collisions"``: the index of the collision block.
@@ -227,10 +235,10 @@ class Paper:
 def reference_papers(data: LamdaData) -> list[Paper]:
     """The cited papers of a data set: the one rule of F03, ``bib``, ``bib --search`` and ``fix``.
 
-    The file reference (line 1), the level reference and each partner reference are
-    split into papers by :func:`~pylamda.catalogue.reference_segments`; database notes
-    are left out. For the levels, identifiers in comment lines, line 2, the notes and
-    the dataset DOI also count.
+    The file reference (line 1), the level reference, the line reference and each partner
+    reference are split into papers by :func:`~pylamda.catalogue.reference_segments`;
+    database notes are left out. For the levels, identifiers in comment lines, line 2,
+    the notes and the dataset DOI also count; the lines need their own identifiers.
 
     Parameters
     ----------
@@ -247,7 +255,7 @@ def reference_papers(data: LamdaData) -> list[Paper]:
     blocks = iter([b for b, c in enumerate(data.collisions) if c.reference.strip()])
     out = []
     for ref in refs:
-        if ref.role not in ("file", "levels", "collisions"):
+        if ref.role not in ("file", "levels", "lines", "collisions"):
             continue
         block = next(blocks) if ref.role == "collisions" else None
         parts = reference_segments(ref.text, level_ids if ref.role == "levels" else None)
@@ -288,7 +296,13 @@ def chianti_versions(data: LamdaData) -> list[str] | None:
         None if the data set does not name CHIANTI; else the versions found, in the order
         found (empty if no version is given).
     """
-    texts = [data.level_reference, data.source, *(c.reference for c in data.collisions), *_comment_texts(data)]
+    texts = [
+        data.level_reference,
+        data.line_reference,
+        data.source,
+        *(c.reference for c in data.collisions),
+        *_comment_texts(data),
+    ]
     texts = [t for t in texts if t]
     if not any(_CHIANTI.search(t) for t in texts):
         return None
@@ -315,7 +329,13 @@ def is_cdms(data: LamdaData) -> bool:
     bool
         True if "CDMS" (or a CDMS link) is in one of its texts.
     """
-    texts = [data.level_reference, data.source, *(c.reference for c in data.collisions), *_comment_texts(data)]
+    texts = [
+        data.level_reference,
+        data.line_reference,
+        data.source,
+        *(c.reference for c in data.collisions),
+        *_comment_texts(data),
+    ]
     return any(re.search(r"\bCDMS\b|cdms\.astro\.uni-koeln\.de", t or "", re.I) for t in texts)
 
 
@@ -332,7 +352,13 @@ def is_jpl(data: LamdaData) -> bool:
     bool
         True if "JPL" (or a link to ``spec.jpl.nasa.gov``) is in one of its texts.
     """
-    texts = [data.level_reference, data.source, *(c.reference for c in data.collisions), *_comment_texts(data)]
+    texts = [
+        data.level_reference,
+        data.line_reference,
+        data.source,
+        *(c.reference for c in data.collisions),
+        *_comment_texts(data),
+    ]
     return any(re.search(r"\bJPL\b|spec\.jpl\.nasa\.gov", t or "", re.I) for t in texts)
 
 
@@ -351,7 +377,13 @@ def is_emaa(data: LamdaData) -> bool:
     """
     if (data.dataset_doi or "").upper().startswith("10.17178/EMAA"):
         return True
-    texts = [data.level_reference, data.source, *(c.reference for c in data.collisions), *_comment_texts(data)]
+    texts = [
+        data.level_reference,
+        data.line_reference,
+        data.source,
+        *(c.reference for c in data.collisions),
+        *_comment_texts(data),
+    ]
     return any(re.search(r"\bEMAA\b", t or "") for t in texts)
 
 

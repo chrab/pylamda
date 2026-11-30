@@ -30,7 +30,13 @@ from .formula import formula_mass
 from .issues import CODES, Issue, make_issue, match_codes
 from .model import PARTNERS, PYLAMDA_NOTE, BlockSource, CollisionSet, LamdaData, SourceMap, partner_name
 from .reader import read
-from .references import REFERENCE_LIKE, file_reference_text, find_dois, find_identifiers, level_reference_text
+from .references import (
+    REFERENCE_LIKE,
+    file_reference_text,
+    find_dois,
+    level_reference_text,
+    line_reference_text,
+)
 
 #: Speed of light [GHz cm]: frequency [GHz] = energy difference [cm-1] * C_GHZ_CM.
 C_GHZ_CM = 29.9792458
@@ -554,7 +560,7 @@ def _free_papers(
     papers : list of Paper
         All papers of the data (:func:`~pylamda.bib.reference_papers`).
     role : str
-        ``"file"``, ``"levels"`` or ``"collisions"``.
+        ``"file"``, ``"levels"``, ``"lines"`` or ``"collisions"``.
     block : int or None, optional
         For ``"collisions"``: the collision block.
 
@@ -583,7 +589,7 @@ def _check_references(data: LamdaData, add: _Collector, cat: Catalogue | None = 
     smap = data.source_map
     nlev_line = smap.nlev if smap else None
     # texts that can hold the reference of the levels and lines
-    texts = [data.level_reference, data.title, *data.notes]
+    texts = [data.level_reference, data.line_reference, data.title, *data.notes]
     if data.dataset_doi:
         texts.append(f"doi:{data.dataset_doi}")
     if smap is not None:
@@ -600,24 +606,26 @@ def _check_references(data: LamdaData, add: _Collector, cat: Catalogue | None = 
             fixable=True,
         )
     else:
-        level_text = level_reference_text(data)[0]
-        whole = file_reference_text(data)
-        others = [i for t in texts if t != level_text for i in find_identifiers(t)]
-        if level_text:
-            free, n = _free_papers(cat, data, papers, "levels")
-        elif whole:  # the reference on line 1 is for the whole file: F03 below, if at all
-            free, n = [], 1
-        else:  # a reference only in a comment or the notes
-            free, n = ([] if others else [""]), 1
+        # the levels: line 2 and the NLEV line with the comment lines around it; a reference
+        # only on line 1 (the whole file) is checked below, one only in other comment lines
+        # or the notes is not checked
+        free, n = _free_papers(cat, data, papers, "levels") if level_reference_text(data)[0] else ([], 1)
         if free:
-            part = f": {'; '.join(free)!r}" if n > 1 else ""
+            part = f": {len(free)} of {n} papers" if len(free) < n else ""
             add(
                 "F03",
-                f"the levels and lines have a reference only as free text (no DOI, bibcode or SciX/ADS "
-                f"link, not in the reference catalogue){part}",
+                f"the levels and lines{part} have a reference only as free text (no DOI, bibcode or SciX/ADS "
+                f"link, not in the reference catalogue): {'; '.join(free)!r}",
                 nlev_line,
                 fixable=True,
             )
+    if line_reference_text(data):  # the lines: only if the file gives a reference for them
+        free, n = _free_papers(cat, data, papers, "lines")
+        if free:
+            part = f"{len(free)} of {n} papers " if len(free) < n else ""
+            add("F03", f"the radiative transitions: {part}only as free text (no DOI, bibcode or SciX/ADS link, "
+                f"not in the reference catalogue): {'; '.join(free)!r}", smap.nlin if smap else None,
+                fixable=True)  # fmt: skip
     whole = file_reference_text(data)
     if whole:
         free, n = _free_papers(cat, data, papers, "file")

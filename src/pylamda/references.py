@@ -131,13 +131,13 @@ def find_identifiers(text: str | None) -> list[str]:
 
 
 def level_reference_text(data: LamdaData) -> tuple[str, str]:
-    """The reference text of the levels and lines, and where it is.
+    """The reference text of the levels, and where it is.
 
-    The reference on the NLEV line (``data.level_reference``). If that line has none,
-    line 2 after the molecule name (``data.title``), when it looks like a reference
+    Line 2 after the molecule name (``data.title``), when it looks like a reference
     (:data:`REFERENCE_LIKE`: "et al", a year, a database name), as in
-    ``CN v=0 from constants of Klisch et al. 1995``. An identifier for it is added to
-    the NLEV line (:func:`pylamda.fix`).
+    ``CN v=0 from constants of Klisch et al. 1995``; and the reference of the NLEV line
+    and the comment lines around it (``data.level_reference``). Both are joined with
+    "; ". An identifier for it is added to the NLEV line (:func:`pylamda.fix`).
 
     Parameters
     ----------
@@ -149,14 +149,33 @@ def level_reference_text(data: LamdaData) -> tuple[str, str]:
     text : str
         The reference text (``""`` if there is none).
     where : str
-        ``"nlev"``, ``"line 2"`` or ``""``.
+        ``"line 2"`` (line 2, maybe with the NLEV line), ``"nlev"`` or ``""``.
     """
-    if data.level_reference.strip():
-        return data.level_reference.strip(), "nlev"
     title = data.title.strip()
-    if title and REFERENCE_LIKE.search(title):
-        return title, "line 2"
-    return "", ""
+    title = title if title and REFERENCE_LIKE.search(title) else ""
+    nlev = data.level_reference.strip()
+    texts = list(dict.fromkeys(t for t in (title, nlev) if t))
+    return "; ".join(texts), ("line 2" if title else "nlev" if nlev else "")
+
+
+def line_reference_text(data: LamdaData) -> str:
+    """The reference text of the radiative transitions (``data.line_reference``).
+
+    The reference of the NLIN line and the comment lines around it. An identifier for it
+    is added to the NLIN line (:func:`pylamda.fix`). A file without it is fine: the
+    levels reference then covers the lines.
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    str
+        The reference text, or ``""``.
+    """
+    return data.line_reference.strip()
 
 
 def file_reference_text(data: LamdaData) -> str:

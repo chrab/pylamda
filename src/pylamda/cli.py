@@ -184,7 +184,8 @@ def _parser() -> argparse.ArgumentParser:
         "--ref",
         action="append",
         metavar="TARGET=ID",
-        help="append an identifier to a reference: TARGET file (line 1), levels, dataset or a partner; "
+        help="append an identifier to a reference: TARGET file (line 1), levels, lines (NLIN line), dataset "
+        "or a partner; "
         "ID a DOI, bibcode or arXiv ID (one FILE only)",
     )
     # two options, not one with an optional value: "--add-refs FILE" would take FILE as the review file
@@ -682,7 +683,8 @@ def _reference_targets(data: LamdaData, issues: list[Issue]) -> dict[str, list[s
     """The ``--ref`` targets of the reference issues F01-F03: code -> ``file``, ``levels`` and partners.
 
     An issue on a partner line is about that partner, one on line 1 about the file
-    reference; the others are about the levels and lines (``data`` must have its source map).
+    reference, one on the NLIN line about the radiative transitions; the others are about
+    the levels (``data`` must have its source map).
     """
     smap = data.source_map
     if smap is None:  # pragma: no cover (read from text)
@@ -691,7 +693,12 @@ def _reference_targets(data: LamdaData, issues: list[Issue]) -> dict[str, list[s
     out: dict[str, list[str]] = {}
     for issue in issues:
         if issue.code in ("F01", "F02", "F03"):
-            target = "file" if issue.line == 1 else partner_at.get(issue.line, "levels")
+            if issue.line == 1:
+                target = "file"
+            elif issue.line == smap.nlin:
+                target = "lines"
+            else:
+                target = partner_at.get(issue.line, "levels")
             if target not in out.setdefault(issue.code, []):
                 out[issue.code].append(target)
     return out

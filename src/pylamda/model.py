@@ -331,7 +331,12 @@ class LamdaData:
     level_type : str
         Type of the level set given on the NLEV line (EMAA: ``"ROTATION"``, ...).
     level_reference : str
-        Reference of the levels and radiative data (EMAA: ``Ref:`` on the NLEV line).
+        Reference of the levels and radiative data: the text after the number on the NLEV
+        line (EMAA: after ``Ref:``) and the references in the comment lines just before
+        and after it (``!NUMBER OF ENERGY LEVELS (source HITRAN 1996)``), joined by "; ".
+    line_reference : str
+        Reference of the radiative transitions, read in the same way from the NLIN line
+        and the comment lines around it (``!TRANS + UP + ... ! A-values: CHIANTI ...``).
     file_reference : str
         Text on line 1 after the header label (``!MOLECULE - you have to cite Bruderer et al.
         (2015, A&A 575, A94)``): a reference for the whole file.
@@ -359,6 +364,7 @@ class LamdaData:
     dataset_doi: str | None = None
     level_type: str = ""
     level_reference: str = ""
+    line_reference: str = ""
     file_reference: str = ""
     source: str = ""
     notes: list[str] = field(default_factory=list)
@@ -437,7 +443,7 @@ class LamdaData:
         list of dict
             One dict per reference with ``role``: ``"dataset"`` (dataset DOI),
             ``"file"`` (line 1, the whole file), ``"levels"`` (levels and radiative
-            data) or ``"collisions"`` (one entry per
+            data), ``"lines"`` (radiative transitions) or ``"collisions"`` (one entry per
             partner with a reference text); ``partner`` (name or None); ``text`` (the
             reference text); ``dois`` (list of DOIs found in it).
         """
@@ -456,6 +462,10 @@ class LamdaData:
                     "text": self.level_reference,
                     "dois": find_dois(self.level_reference),
                 }
+            )
+        if self.line_reference:
+            refs.append(
+                {"role": "lines", "partner": None, "text": self.line_reference, "dois": find_dois(self.line_reference)}
             )
         for c in self.collisions:
             if c.reference:

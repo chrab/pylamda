@@ -157,7 +157,7 @@ LamdaData
 ├── molecule, mass, title, dataset_doi, source (the !SOURCE: text)
 ├── levels:     level_energy [cm-1], level_g, level_quanta (str), level_type, level_reference
 ├── lines:      line_up, line_low, line_a [s-1], line_freq [GHz] (NaN if absent),
-│               line_eup [K] (NaN if absent)
+│               line_eup [K] (NaN if absent), line_reference
 ├── collisions: list[CollisionSet]
 │     partner_id, partner (standard name of the ID, a property), partner_text (line as written),
 │     text_partner (the name in partner_text, a property),
@@ -472,9 +472,26 @@ export SCIX_API_TOKEN=...                           # the user's own SciX token
 pylamda bib data/*.dat -o lamda_refs.bib --online
 ```
 
-1. **Collect** from: dataset DOI, level reference, partner references, comment lines and
-   notes. The level reference is that of the NLEV line, or line 2 if the NLEV line has
-   none and line 2 looks like a reference (added 2026-11-27, `level_reference_text`).
+1. **Collect** from: dataset DOI, level reference, line reference, partner references,
+   comment lines and notes. The level reference is that of the NLEV line, or line 2 if
+   the NLEV line has none and line 2 looks like a reference (added 2026-11-27,
+   `level_reference_text`).
+   Changed 2026-11-30: free text is searched at fixed places only, comment or not:
+   line 1 (after the label), line 2 (always, if it looks like a reference; together with
+   the NLEV line), the NLEV line (any text after the number, not only EMAA `Ref:`), the
+   NLIN line (new field `line_reference`, role `"lines"`), the comment lines just before
+   and after both counts (the standard label removed; the text after a second `!`, else a
+   reference-like part in parentheses), and the partner lines. The reader joins the
+   count line and its comment lines with "; " into `level_reference`/`line_reference`, so
+   the normalised writer keeps them on the count line (`- Ref:`). A missing lines
+   reference gives no issue; a present one is checked by F03 (at the NLIN line), searched
+   (`Use.role = "lines"`) and fixed (`--ref lines=ID`, link on the NLIN line). Free text
+   in other comment lines and in the notes is not used: the F03 without a text for "a
+   reference only in a comment or the notes" was removed (26 such F03 in ProDiMo's data,
+   e.g. C17O with "taken from JPL"). New in ProDiMo's data: 9 F03 for the lines (ArIII
+   Kelly & Lacy, the CHIANTI Ar III/Ne III A-values, S Brown et al. 1994, COvibrot
+   HITRAN 1996, and the misread H-CO LeiSong file). ProDiMo reads the NLIN count
+   list-directed (`read(12,*) Nline`), so text after it is ignored.
 2. **Extract** identifiers:
    - DOIs (`find_dois`);
    - bibcodes from SciX and ADS links (`scixplorer.org/abs/<bibcode>`,

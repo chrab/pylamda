@@ -371,13 +371,14 @@ def test_data_without_source_map(tmp_path):
     """Data not read from a file (or changed after reading) give issues without line numbers."""
     d = read(LAMDA / "catom.dat")
     d.source_map = None
-    issues = verify(d)
+    issues = verify(d, catalogue=False)
     assert issues and all(i.line is None for i in issues)
     d = read(LAMDA / "catom.dat")
     d.collisions[0].up = d.collisions[0].up[:-1]  # no longer fits the source map
     d.collisions[0].low = d.collisions[0].low[:-1]
     d.collisions[0].rates = d.collisions[0].rates[:-1]
-    assert all(i.line is None for i in verify(d, select=["F03"]) if "block 1 " in i.message)
+    block1 = [i for i in verify(d, select=["F03"], catalogue=False) if '"C + H"' in i.message]
+    assert block1 and all(i.line is None for i in block1)
 
 
 def test_unreadable_file(tmp_path):

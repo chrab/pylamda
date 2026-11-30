@@ -25,11 +25,23 @@ From each file (:func:`pylamda.collect_references`):
 - the dataset DOI (EMAA: ``-- EMAA_DATASET_DOI:`` on line 2);
 - the reference for the whole file on line 1, after the header label, when it looks like
   a reference (``!MOLECULE - you have to cite Bruderer et al. (2015, A&A 575, A94)``);
-- the reference of the levels (EMAA: ``Ref:`` on the NLEV line); if the NLEV line has
-  none, line 2 when it looks like a reference ("et al.", a year or a database name, as
-  in ``CN v=0 from constants of Klisch et al. 1995``);
+- the reference of the levels: line 2 after the molecule name when it looks like a
+  reference ("et al.", a year or a database name, as in ``CN v=0 from constants of
+  Klisch et al. 1995``), and the text after the number on the NLEV line (EMAA:
+  ``14 - ROTATION - Ref: ...``, or ``41 ! from CDMS 2005``) and in the comment lines
+  just before and after it;
+- the reference of the radiative transitions: the text after the number on the NLIN
+  line and in the comment lines just before and after it (``!TRANS + UP + LOW + ... !
+  A-values: ...``);
 - the reference of each collision partner (the text after the partner name);
 - identifiers in comment lines, on line 2 and in the notes.
+
+At these places it does not matter whether the text is a comment (after ``!``). In
+the comment lines around the counts, the standard label (``!NUMBER OF ENERGY LEVELS``,
+``!TRANS + UP + LOW + ...``) is removed first; the reference is the text after a second
+``!``, else a part in parentheses that looks like a reference
+(``!NUMBER OF ENERGY LEVELS (source HITRAN 1996)``). Free text in other comment lines
+and in the notes is not used for now.
 
 In these texts pylamda looks for DOIs (``https://doi.org/10...``, ``doi:10...``,
 ``10....``), ADS/SciX bibcodes (``https://scixplorer.org/abs/<bibcode>``, ADS links, or

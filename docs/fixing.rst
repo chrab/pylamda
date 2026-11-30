@@ -102,8 +102,10 @@ readers and :doc:`references` need no catalogue:
 
    data, log = pylamda.add_reference(data, "p-H2", bibcode="2010ApJ...718.1062Y")
 
-- Targets: ``levels`` (the reference on the NLEV line; ``- Ref:`` is added if there is
-  none), a partner name, or ``dataset`` (a dataset DOI on line 2; DOIs only).
+- Targets: ``file`` (line 1), ``levels`` (the NLEV line), ``lines`` (the NLIN line, the
+  radiative transitions), a partner name, or ``dataset`` (a dataset DOI on line 2; DOIs
+  only). On the NLEV and NLIN line, the identifier is appended to the reference; ``-
+  Ref:`` is added first if the line has no reference.
 - The existing text stays; the identifier is appended: a bibcode as SciX link
   (``https://scixplorer.org/abs/<bibcode>``), a DOI as ``doi:<doi>``, an arXiv ID as
   ``arXiv:<id>``.
@@ -135,8 +137,9 @@ the papers of a text in which other papers already have a link (the rule of F03,
 - From the catalogue, only papers found at the same place or for the same molecule are
   written; a match by the text alone is not.
 - From a review file (``pylamda bib --search``), only groups with a decision.
-- A level reference on line 2 (the NLEV line has none) is searched as well; its link is
-  added to the NLEV line (``- Ref: <link>``), and line 2 stays as it is.
+- A level reference on line 2 is searched as well; its link is added to the NLEV line,
+  and line 2 stays as it is. The links of the radiative transitions go on the NLIN
+  line, also for a reference in the comment lines around it.
 - Each paper is appended as SciX link; ``&`` in a bibcode is written as ``%26``.
 - The note lines of pylamda (``! pylamda ... fix: ...``, and the same for
   ``add-partner``, ``drop-partner`` and ``scale-partner``) are not counted as references
