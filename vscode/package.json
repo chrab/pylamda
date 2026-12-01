@@ -2,7 +2,7 @@
   "name": "lamda",
   "displayName": "LAMDA files",
   "description": "Outline, folding, highlighting and pylamda checks for LAMDA molecular data files",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "chrab",
   "icon": "images/icon.png",
   "preview": true,
