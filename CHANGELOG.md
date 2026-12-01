@@ -1,0 +1,55 @@
+# Changelog
+
+The changes of the Python package `pylamda`. The VS Code extension has its own changelog
+in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
+
+## Unreleased
+
+### Added
+
+- `pylamda scale-partner` and `scale_partner`: scale the rates of a collision partner
+  (e.g. back from H2 to He); the layout of the file is kept.
+- `pylamda check --stdin-filename`: check text from standard input (used by editors).
+- `pylamda check --skip-non-lamda`; files that are not LAMDA files are reported and no
+  longer read to the end.
+- `pylamda fix` takes several files, has `--refs-only`, and `--add-refs` is split into
+  `--add-refs` and `--add-refs-from`.
+- References are read at fixed places: line 1 (for the whole file), line 2, the level and
+  transition count lines with the comment lines around them, and the partner lines. The
+  new role "lines" holds the reference of the radiative transitions; a missing one gives
+  no issue.
+- BibTeX export: the CHIANTI, CDMS and JPL catalogue papers, and the CHIANTI
+  acknowledgement.
+- Reference catalogue: the reviewed ProDiMo references, and "skip" decisions.
+
+### Changed
+
+- The physics checks are off by default (`pylamda check --physics` turns them on);
+  `pylamda check` is faster.
+- `pylamda bib --search` only searches (writes the review file, no BibTeX).
+- SciX search: co-authors and the year after the cited one are searched; refereed papers
+  score higher; swapped authors and wrong pages are found; ADNDT and JPCRD are known
+  journals. The review file is sorted in sections (proposal, best candidate, unclear,
+  decided), and decisions are made per cited paper.
+- The LAMDA papers are added only for files from LAMDA or of unknown origin.
+- Rate coefficients are written in exponential notation with the same number of digits.
+- Shorter messages of C13, the collision checks and the `compare` summary (all ratios as
+  B/A); `compare` shows the transition number and file line of added and removed
+  transitions.
+- The "rates are scaled" hint moved from P02 to C13; it also finds "scaled (by 1.38)" and
+  scaling notes on the line before the partner line.
+
+### Fixed
+
+- A citation is no longer split inside its author list.
+- The bibcode of a SciX/ADS link followed by punctuation is read correctly.
+- The molecule line is split on any whitespace.
+- Files whose level count is followed by more numbers are rejected as not LAMDA files.
+- The dry-run diff of files with CRLF line ends.
+
+## 0.1.0 (2026-11-20)
+
+First release on PyPI: read, check, compare, fix and combine LAMDA files, and export
+their references as BibTeX.
+
+0.1.0b2 and 0.1.0b3 (2026-11-19) were test releases on TestPyPI.

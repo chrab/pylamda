@@ -25,6 +25,7 @@ dependencies = ["numpy>=1.26", "requests>=2.31"]
 Documentation = "https://pylamda.readthedocs.io/"
 Repository = "https://github.com/chrab/pylamda"
 Issues = "https://github.com/chrab/pylamda/issues"
+Changelog = "https://github.com/chrab/pylamda/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.8"]
