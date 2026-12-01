@@ -260,15 +260,29 @@ def reference_segments(text: str, other_identifiers: list[str] | None = None) ->
     return out
 
 
+# an author list in the form "Surname, X.Y., Surname, X.Y., ..." at the end of a text, i.e.
+# just before the year of the next citation ("Wiese, W.L., Smith, M.W., Glennon, B.M., 1966")
+_AUTHOR_LIST_END = re.compile(r"(?:\b[A-Z][\w'-]*(?:\s[A-Z][\w'-]*)?,\s?(?:[A-Z]\.\s?-?)+,?\s*(?:(?:&|and)\s+)?)+$")
+
+
 def _cut(between: str) -> int | None:
     """Where the text between two cited years splits: ``;`` or ``+``, else a comma before a
-    capitalised word that is not a journal, else ``&`` or "and"."""
+    capitalised word that is not a journal, else ``&`` or "and".
+
+    The next citation can start with an author list "Surname, X.Y., Surname, X.Y., ...":
+    a comma or "&" in it is no cut. If there is no cut before the list, the text splits
+    where the list starts.
+    """
+    listed = _AUTHOR_LIST_END.search(between)
+    limit = listed.start() if listed else len(between)
     for pattern in (r"[;+]", r",\s(?=[A-Z][a-z])", r"&|\band\b"):
         for m in re.finditer(pattern, between):
+            if pattern != r"[;+]" and m.start() >= limit:
+                continue  # inside the author list of the next citation
             if pattern.startswith(",") and _JOURNAL.match(between, m.end()):
                 continue
             return m.start()
-    return None
+    return limit if listed else None
 
 
 # what follows an author name: et al., &, and, a comma, an initial, the year

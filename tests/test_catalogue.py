@@ -50,6 +50,24 @@ def test_find(cat):
     assert cat.find("unknown text", molecule="CO") is None
 
 
+def test_split_keeps_author_lists():
+    """A comma in an author list "Surname, X.Y., Surname, X.Y., ..." is no cut."""
+    text = (
+        "CHIANTI 2011: oscillator strengths: Wiese, W.L., Smith, M.W., Glennon, B.M., 1966, NSRDS-NBS-4; "
+        "collision strengths: Anderson,H., Ballance,C.P., Badnell,N.R., 2000, J. Phys. B, 33, 1255"
+    )
+    assert split_segments(text) == [
+        "CHIANTI 2011: oscillator strengths:",
+        "Wiese, W.L., Smith, M.W., Glennon, B.M., 1966, NSRDS-NBS-4",
+        "collision strengths: Anderson,H., Ballance,C.P., Badnell,N.R., 2000, J. Phys. B, 33, 1255",
+    ]
+    # as before: other lists of names
+    assert split_segments("Abrahamsson, Krems, Dalgarno (2007, ApJ, 654, 1171) + Storzer Hollenbach 2000") == [
+        "Abrahamsson, Krems, Dalgarno (2007, ApJ, 654, 1171)",
+        "Storzer Hollenbach 2000",
+    ]
+
+
 def test_shipped_catalogue():
     cat = load_catalogue()
     assert len(cat.entries) >= 70 and len(cat.rows) >= 150
