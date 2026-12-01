@@ -1,0 +1,66 @@
+# Publish the VS Code extension (vscode/) to Open VSX with trusted publishing (OIDC): no
+# stored token.
+#
+# Runs when a GitHub release is published whose tag is "extension-v" + the version in
+# vscode/package.json (e.g. extension-v0.1.1). Releases of the Python package (tags
+# "v<version>") are skipped. The prefix must not start with "v": publish.yml (PyPI) runs
+# on every pushed tag "v*".
+#
+# Set up once:
+# 1. Publish the first version by hand with a personal access token (Open VSX requires
+#    this; trusted publishing works only for an extension that already has a version).
+#    The namespace "chrab" exists already (vscode-scixref):
+#      cd vscode && npx @vscode/vsce package && npx ovsx publish lamda-0.1.0.vsix -p <token>
+# 2. On https://open-vsx.org/user-settings/trusted-publishers, namespace "chrab", register:
+#      owner: chrab, repository: pylamda,
+#      workflow: publish-vscode-openvsx.yml, environment: openvsx
+# 3. In GitHub: Settings > Environments > New environment "openvsx". Add yourself as
+#    required reviewer and allow only tags "extension-v*". Open VSX trusts any ref that
+#    runs this workflow; the environment limits that.
+
+name: Publish extension to Open VSX
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # for the OIDC ID token that Open VSX exchanges for a short-lived token
+
+jobs:
+  publish:
+    if: startsWith(github.event.release.tag_name, 'extension-v')
+    runs-on: ubuntu-latest
+    environment: openvsx
+    defaults:
+      run:
+        working-directory: vscode
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vscode/package-lock.json
+
+      - run: npm ci
+
+      - name: Check that the tag matches the version in vscode/package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="extension-v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::release tag $TAG does not match vscode/package.json version $version"
+            exit 1
+          fi
+
+      - run: npm test
+
+      - name: Package
+        run: npx --yes @vscode/vsce package --out lamda.vsix
+
+      - name: Publish
+        run: npx --yes ovsx publish lamda.vsix --trusted-publishing

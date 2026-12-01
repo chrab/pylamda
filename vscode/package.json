@@ -3,7 +3,7 @@
   "displayName": "LAMDA files",
   "description": "Outline, folding, highlighting and pylamda checks for LAMDA molecular data files",
   "version": "0.1.0",
-  "publisher": "pylamda",
+  "publisher": "chrab",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -129,6 +129,7 @@
     }
   },
   "scripts": {
+    "vscode:prepublish": "npm run compile",
     "compile": "tsc -p .",
     "watch": "tsc -watch -p .",
     "test": "tsc -p . && node --test \"out/test/**/*.test.js\"",

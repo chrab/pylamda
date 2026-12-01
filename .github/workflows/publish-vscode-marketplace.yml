@@ -1,0 +1,64 @@
+# Publish the VS Code extension (vscode/) to the VS Code Marketplace with trusted publishing
+# (OIDC): no stored token. (Global Azure DevOps PATs are retired on 2026-12-01.)
+#
+# Runs when a GitHub release is published whose tag is "extension-v" + the version in
+# vscode/package.json (e.g. extension-v0.1.1). Releases of the Python package (tags
+# "v<version>") are skipped. The prefix must not start with "v": publish.yml (PyPI) runs
+# on every pushed tag "v*".
+#
+# Set up once:
+# 1. On https://marketplace.visualstudio.com/manage, open the publisher "chrab", select
+#    "Trusted Publishing" > "Create" and enter:
+#      repository owner: chrab, repository: pylamda,
+#      workflow: publish-vscode-marketplace.yml, environment: marketplace
+#    For a private repository, run this workflow within 48 hours after creating the
+#    policy; the first successful run activates it permanently.
+# 2. In GitHub: Settings > Environments > New environment "marketplace". Add yourself as
+#    required reviewer and allow only tags "extension-v*".
+
+name: Publish extension to VS Code Marketplace
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # for the OIDC ID token that the Marketplace exchanges for a 15-minute credential
+
+jobs:
+  publish:
+    if: startsWith(github.event.release.tag_name, 'extension-v')
+    runs-on: ubuntu-latest
+    environment: marketplace
+    defaults:
+      run:
+        working-directory: vscode
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vscode/package-lock.json
+
+      - run: npm ci
+
+      - name: Check that the tag matches the version in vscode/package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="extension-v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::release tag $TAG does not match vscode/package.json version $version"
+            exit 1
+          fi
+
+      - run: npm test
+
+      - name: Package
+        run: npx --yes @vscode/vsce package --out lamda.vsix
+
+      - name: Publish
+        run: npx --yes @vscode/vsce publish --oidc --packagePath lamda.vsix
