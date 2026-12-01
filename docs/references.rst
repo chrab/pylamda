@@ -106,9 +106,6 @@ and page do not give a proposal.
    pylamda bib data/*.dat --search --review review.json
    python -m pylamda.refsearch review.json          # show the candidates
 
-For a single reference text (e.g. selected in an editor), ``pylamda ref-search`` asks
-the catalogue and SciX and writes nothing (:doc:`cli`).
-
 With ``--search``, ``pylamda bib`` only searches: it writes no BibTeX (``-o``,
 ``--online`` and ``--keys`` are refused). Run the export separately. The results are
 only **candidates**: they go into the review file, never into the BibTeX file or a data

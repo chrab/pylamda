@@ -54,11 +54,6 @@
         "command": "lamda.check",
         "title": "Check with pylamda",
         "category": "LAMDA"
-      },
-      {
-        "command": "lamda.searchReference",
-        "title": "Search reference in SciX",
-        "category": "LAMDA"
       }
     ],
     "menus": {
@@ -66,17 +61,6 @@
         {
           "command": "lamda.check",
           "when": "editorLangId == lamda"
-        },
-        {
-          "command": "lamda.searchReference",
-          "when": "editorLangId == lamda"
-        }
-      ],
-      "editor/context": [
-        {
-          "command": "lamda.searchReference",
-          "when": "editorLangId == lamda",
-          "group": "navigation@90"
         }
       ]
     },

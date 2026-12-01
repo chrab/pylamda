@@ -29,12 +29,6 @@ Support for files in the [LAMDA format](https://home.strw.leidenuniv.nl/~moldata
   check codes (S, L, R, C, F, P) appear in the Problems panel at their lines. The text in the
   editor is checked, also when it is not saved (`pylamda check --stdin-filename`; an older
   pylamda without this option checks the saved file). Command: *LAMDA: Check with pylamda*.
-- **Reference search** (right click → *Search reference in SciX*, or the light bulb on F03):
-  select a citation such as `Flower (2001)` (or nothing: the whole reference of the line).
-  `pylamda ref-search` asks the pylamda reference catalogue first, then SciX. Pick a paper,
-  then: insert its SciX link after the citation (undo with `Ctrl+Z`), open it, or copy the
-  bibcode or DOI. The SciX search needs the SciX API token (`SCIX_API_TOKEN` or
-  `~/.config/pylamda/scix_token`, see the pylamda documentation); the catalogue does not.
 - **Status bar**: `CO · 41 lev · 40 lin · 4 partners`.
 
 The outline works without pylamda. It is tolerant: it also gives a useful result for a
@@ -82,7 +76,6 @@ Code layout:
 - `src/locate.ts`: what is at a position (no `vscode` import, unit-tested);
 - `src/info.ts`: hover texts and inlay hints (no `vscode` import, unit-tested);
 - `src/diagnostics.ts`: runs `pylamda check --format json --stdin-filename`;
-- `src/references.ts` (unit-tested) and `src/refcommand.ts`: the reference search;
 - `src/pylamda.ts`: how pylamda is run (settings);
 - `src/extension.ts`: registers the providers;
 - `syntaxes/lamda.tmLanguage.json`: TextMate grammar.
