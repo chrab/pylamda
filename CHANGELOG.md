@@ -3,7 +3,7 @@
 The changes of the Python package `pylamda`. The VS Code extension has its own changelog
 in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
-## Unreleased
+## 0.2.0 (2026-12-01)
 
 ### Added
 
