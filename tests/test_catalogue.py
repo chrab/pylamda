@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import importlib
+
 import pytest
 from helpers import LAMDA, make_lamda
 
@@ -19,6 +21,8 @@ ROWS = [
      "text": "green 1974", "key": "Green1974b", "status": "found"},
     {"database": "prodimo", "molecule": "CO", "file": "co.dat", "role": "collisions", "partner": "e",
      "text": "private communication 2001", "key": None, "status": "not in SciX"},
+    {"database": "prodimo", "molecule": "H", "file": "h.dat", "role": "lines", "partner": None,
+     "text": "chianti 11 0 2 filename h_1 wgfa 2011", "key": None, "status": "skip"},
 ]  # fmt: skip
 ENTRIES = {
     "Yang2010": {"bibcode": "2010ApJ...718.1062Y", "doi": "10.1088/0004-637X/718/2/1062", "reviewed": True},
@@ -48,6 +52,29 @@ def test_find(cat):
     assert hit.key is None and hit.match == "place"  # reviewed, not in SciX
     assert cat.find("private communication 2001", molecule="H2O") is None
     assert cat.find("unknown text", molecule="CO") is None
+
+
+def test_find_skip(cat):
+    """A text reviewed as "not a reference": a hit with status "skip", not by the text alone."""
+    hit = cat.find("CHIANTI 11.0.2: filename: h_1.wgfa 2011", molecule="H", file="h.dat", role="lines")
+    assert (hit.key, hit.status, hit.match) == (None, "skip", "place")
+    assert cat.find("CHIANTI 11.0.2: filename: h_1.wgfa 2011", molecule="H").status == "skip"  # same molecule
+    assert cat.find("CHIANTI 11.0.2: filename: h_1.wgfa 2011", molecule="He") is None
+    assert cat.find("private communication 2001", molecule="CO").status == "not in SciX"
+    assert cat.find("from Yang et al. (2010)", molecule="CO").status == "found"
+
+
+def test_skip_is_no_f03_and_no_free_text(tmp_path, monkeypatch):
+    """F03 and bib leave out a text reviewed as "not a reference"; "not in SciX" stays free text."""
+    cat = Catalogue(ENTRIES, ROWS, {})
+    for module in ("pylamda.verify", "pylamda.bib"):
+        monkeypatch.setattr(importlib.import_module(module), "load_catalogue", lambda: cat)
+    path = tmp_path / "h.dat"
+    path.write_text(make_lamda(molecule="H", nlin="2 ! CHIANTI 11.0.2: filename: h_1.wgfa 2011"))
+    assert verify(path, select=["F03"]) == []
+    assert not bibtex([path], database_refs=False).free_text
+    path.write_text(make_lamda(molecule="CO", nlin="2 ! private communication 2001"))
+    assert [i.code for i in verify(path, select=["F03"])] == ["F03"]
 
 
 def test_split_keeps_author_lists():

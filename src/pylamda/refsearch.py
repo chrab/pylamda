@@ -761,7 +761,7 @@ class TextResult:
             "has_id": self.has_id,
             "catalogue": None
             if hit is None
-            else {"key": hit.key, "bibcode": hit.bibcode, "doi": hit.doi, "match": hit.match},
+            else {"key": hit.key, "bibcode": hit.bibcode, "doi": hit.doi, "match": hit.match, "status": hit.status},
             "query": g.query,
             "proposal": g.proposal,
             "proposal_reason": g.proposal_reason,
@@ -833,7 +833,9 @@ def search_text(
         if has_id:
             group.comment = "the text names this paper with an identifier"
         elif hit is not None:
-            group.comment = "in the reference catalogue" if hit.key else "reviewed for the catalogue: not in SciX"
+            group.comment = ("in the reference catalogue" if hit.key else
+                             "reviewed for the catalogue: not a reference" if hit.status == "skip" else
+                             "reviewed for the catalogue: not in SciX")  # fmt: skip
         elif client is None:
             group.comment = "not in the reference catalogue; no SciX token for a search"
         else:

@@ -579,6 +579,8 @@ def _free_papers(
             continue
         ref = p.reference
         hit = cat.find(p.segment, molecule=data.molecule, file=fname, role=role, partner=ref.partner) if cat else None
+        if hit is not None and hit.status == "skip":  # reviewed: not a reference
+            continue
         if hit is None or hit.key is None:
             free.append(p.segment)
     return free, len(mine)

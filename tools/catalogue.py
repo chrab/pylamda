@@ -111,7 +111,7 @@ def build(groups: list[Group], client, out_dir: Path = DATA_DIR) -> tuple[int, i
     if json_path.exists():
         old = json.loads(json_path.read_text(encoding="utf-8"))
         old_keys = {e["bibcode"]: k for k, e in old.get("entries", {}).items()}
-    decided = [g for g in groups if g.decision and g.decision != "skip"]
+    decided = [g for g in groups if g.decision]  # "skip" too: a lookup row with status "skip"
     bibcodes = sorted({g.bibcode for g in decided if g.bibcode})
     exported: dict[str, str] = {}
     for i in range(0, len(bibcodes), 200):
@@ -145,13 +145,14 @@ def build(groups: list[Group], client, out_dir: Path = DATA_DIR) -> tuple[int, i
             rows.append({
                 "database": u.database, "molecule": g.molecule, "file": u.file, "role": u.role,
                 "partner": u.partner, "text": g.normalised, "key": keys.get(g.bibcode) if g.bibcode else None,
-                "status": "found" if g.bibcode else "not in SciX",
+                "status": "found" if g.bibcode else ("skip" if g.decision == "skip" else "not in SciX"),
             })  # fmt: skip
     rows.sort(key=lambda r: (r["database"], r["file"], r["role"], r["partner"] or "", r["text"]))
     catalogue = {
         "description": "Reviewed free-text references of LAMDA files (pylamda design document, section 10.1). "
         "entries: key -> bibcode, DOI. lookup: one row per place a reference text occurs (text normalised: "
-        "lower case, punctuation as blanks); key null = reviewed, not in SciX. Built by tools/catalogue.py.",
+        "lower case, punctuation as blanks); key null = reviewed, not in SciX (status 'not in SciX') or not a "
+        "reference (status 'skip'). Built by tools/catalogue.py.",
         "version": CATALOGUE_VERSION,
         "updated": date.today().isoformat(),
         "entries": entries,

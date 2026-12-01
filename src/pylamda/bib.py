@@ -835,6 +835,8 @@ def _from_catalogue(cat, data: LamdaData, fname: str | None, paper: Paper, works
     """Add a free-text paper if the catalogue knows it; return whether it does."""
     ref, seg = paper.reference, paper.segment
     hit = cat.find(seg, molecule=data.molecule, file=fname, role=ref.role, partner=ref.partner)
+    if hit is not None and hit.status == "skip":  # reviewed: not a reference, no entry
+        return True
     if hit is None or hit.key is None:
         return False
     ident = f"bibcode:{hit.bibcode}"

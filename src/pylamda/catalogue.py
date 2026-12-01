@@ -333,6 +333,10 @@ def parse(segment: str) -> dict:
 
 
 # ------------------------------------------------------------------- the catalogue
+# the key of a lookup row whose text was reviewed as "not a reference" (status "skip")
+_SKIP = "\x00skip"
+
+
 @dataclass(frozen=True)
 class CatalogueHit:
     """The result of a lookup.
@@ -340,17 +344,21 @@ class CatalogueHit:
     Attributes
     ----------
     key : str or None
-        The catalogue key, or None if the reference was reviewed and is not in SciX.
+        The catalogue key, or None if the text was reviewed and is not in SciX or is not
+        a reference.
     bibcode, doi : str or None
         Identifiers of the paper.
     match : str
         How it was found: ``"place"``, ``"molecule"`` or ``"text"``.
+    status : str
+        ``"found"`` (a paper), ``"not in SciX"`` or ``"skip"`` (not a reference).
     """
 
     key: str | None
     bibcode: str | None
     doi: str | None
     match: str
+    status: str = "found"
 
 
 @dataclass
@@ -377,12 +385,17 @@ class Catalogue:
         self._molecule: dict[tuple, set] = {}
         self._text: dict[str, set] = {}
         for r in self.rows:
-            self._place[(r["file"], r["molecule"], r["role"], r["partner"], r["text"])] = r
-            self._molecule.setdefault((r["molecule"], r["text"]), set()).add(r["key"])
-            self._text.setdefault(r["text"], set()).add(r["key"])
+            key = _SKIP if r.get("status") == "skip" else r["key"]
+            self._place[(r["file"], r["molecule"], r["role"], r["partner"], r["text"])] = {**r, "key": key}
+            self._molecule.setdefault((r["molecule"], r["text"]), set()).add(key)
+            self._text.setdefault(r["text"], set()).add(key)
 
     def _hit(self, key: str | None, match: str) -> CatalogueHit:
-        e = self.entries.get(key, {}) if key else {}
+        if key == _SKIP:
+            return CatalogueHit(None, None, None, match, "skip")
+        if key is None:
+            return CatalogueHit(None, None, None, match, "not in SciX")
+        e = self.entries.get(key, {})
         return CatalogueHit(key, e.get("bibcode"), e.get("doi"), match)
 
     def find(
@@ -407,7 +420,8 @@ class Catalogue:
         -------
         CatalogueHit or None
             The hit, or None if the text is not in the catalogue (or names more than one
-            paper there).
+            paper there). A text reviewed as "not a reference" gives a hit with status
+            ``"skip"`` at the same place or for the same molecule.
         """
         norm = normalise(text)
         row = self._place.get((file, molecule, role, partner, norm)) if file else None
@@ -417,7 +431,7 @@ class Catalogue:
         if len(keys) == 1:
             return self._hit(next(iter(keys)), "molecule")
         keys = self._text.get(norm, set())
-        if len(keys) == 1 and None not in keys:
+        if len(keys) == 1 and not keys & {None, _SKIP}:  # by the text alone: only papers
             return self._hit(next(iter(keys)), "text")
         return None
 

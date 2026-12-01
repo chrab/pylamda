@@ -439,7 +439,7 @@ def test_build(tmp_path):
         _group("CO|iron project", None, "skip", file="d.dat"),
         _group("CO|open one", "2010ApJ...718.1062Y", None, file="e.dat"),
     ]
-    assert cat.build(groups, ExportClient(), tmp_path) == (2, 3)
+    assert cat.build(groups, ExportClient(), tmp_path) == (2, 4)
     catalogue = json.loads((tmp_path / "references.json").read_text())
     assert catalogue["entries"] == {
         "Yang2010": {"bibcode": "2010ApJ...718.1062Y", "doi": "10.1088/0004-637X/718/2/1062", "reviewed": True},
@@ -450,7 +450,8 @@ def test_build(tmp_path):
         "a.dat": ("Yang2010", "found", "from yang et al 2010"),
         "b.dat": ("Yang2010a", "found", "yang 2010 other"),
         "c.dat": (None, "not in SciX", "flower 2001"),
-    }  # "skip" and undecided groups are not in the catalogue
+        "d.dat": (None, "skip", "iron project"),  # reviewed: not a reference
+    }  # undecided groups are not in the catalogue
     bib = (tmp_path / "references.bib").read_text()
     assert "@ARTICLE{Yang2010," in bib and "adsurl = {https://scixplorer.org/abs/2010ApJ...718.1062Y}" in bib
     # a rebuild keeps the keys, also when the order of the bibcodes changes
