@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "publisher": "chrab",
   "icon": "images/icon.png",
+  "preview": true,
   "license": "MIT",
   "repository": {
     "type": "git",
