@@ -1,7 +1,7 @@
 {
- "description": "Reviewed free-text references of LAMDA files (pylamda design document, section 10.1). entries: key -> bibcode, DOI. lookup: one row per place a reference text occurs (text normalised: lower case, punctuation as blanks); key null = reviewed, not in SciX. Built by tools/catalogue.py.",
+ "description": "Reviewed free-text references of LAMDA files (pylamda design document, section 10.1). entries: key -> bibcode, DOI. lookup: one row per place a reference text occurs (text normalised: lower case, punctuation as blanks); key null = reviewed, not in SciX (status 'not in SciX') or not a reference (status 'skip'). Built by tools/catalogue.py.",
  "version": 1,
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "entries": {
   "Abrahamsson2007": {
    "bibcode": "2007ApJ...654.1171A",
@@ -16,6 +16,11 @@
   "Allison1971": {
    "bibcode": "1971A&A....13..331A",
    "doi": null,
+   "reviewed": true
+  },
+  "Anderson2000": {
+   "bibcode": "2000JPhB...33.1255A",
+   "doi": "10.1088/0953-4075/33/6/311",
    "reviewed": true
   },
   "Balakrishnan2002": {
@@ -353,6 +358,11 @@
    "doi": "10.1063/1.466950",
    "reviewed": true
   },
+  "Parpia1982": {
+   "bibcode": "1982PhRvA..26.1142P",
+   "doi": "10.1103/PhysRevA.26.1142",
+   "reviewed": true
+  },
   "Pelan1995": {
    "bibcode": "1995A&AS..110..209P",
    "doi": null,
@@ -421,6 +431,11 @@
   "Wernli2006": {
    "bibcode": "2006A&A...446..367W",
    "doi": "10.1051/0004-6361:20053919",
+   "reviewed": true
+  },
+  "Wiese1966": {
+   "bibcode": "1966atp..book.....W",
+   "doi": null,
    "reviewed": true
   },
   "Wiesenfeld2013": {
@@ -504,11 +519,51 @@
    "database": "chianti",
    "molecule": "O",
    "file": "16O__o_1.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "peter young 20 sep 2011 updated fits for 2 3 and 4 5 transitions",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "chianti",
+   "molecule": "O",
+   "file": "16O__o_1.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "produced as part of the arcetri cambridge nrl chianti atomic data base collaboration peter young 2 feb 2010",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "chianti",
+   "molecule": "O",
+   "file": "16O__o_1.dat",
    "role": "levels",
    "partner": null,
    "text": "a values froese fischer c & tachiev g 2004 adndt 87 1",
    "key": "FroeseFischer2004",
    "status": "found"
+  },
+  {
+   "database": "chianti",
+   "molecule": "O",
+   "file": "16O__o_1.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "chianti 11 0 2 observed energies downloaded from online nist database 2 feb 2010",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "chianti",
+   "molecule": "O",
+   "file": "16O__o_1.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "produced as part of the arcetri cambridge nrl chianti atomic data base collaboration peter young 2 feb 2010",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "chianti",
@@ -852,6 +907,26 @@
   },
   {
    "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Lambda.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "iron project using the collision strenght at 1e4k of 3 1 and 1 3",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "iron project using the collision strenght at 1e4k of 3 1 and 1 3",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
    "molecule": "Ar+",
    "file": "ArII_Draine_Lamda.dat",
    "role": "collisions",
@@ -899,6 +974,26 @@
    "text": "physics of the ism and igm table 17 1 fit to pelan & berrington 1995 a&as 110 209 valid 1e3 1e7 k values below 1000 k here are an extrapolation of that fit",
    "key": "Pelan1995",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar+",
+   "file": "ArII_Lambda.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "iron project using the collision strenght at 1e4k of 2 9",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar+",
+   "file": "ArII_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "iron project using the collision strenght at 1e4k of 2 9",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -1142,6 +1237,16 @@
   },
   {
    "database": "prodimo",
+   "molecule": "CF+",
+   "file": "CF+_Lambda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "spectroscopy from cdms version 2 of feb 2010",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
    "molecule": "CH+",
    "file": "CH+_Lambda.dat",
    "role": "collisions",
@@ -1182,6 +1287,16 @@
   },
   {
    "database": "prodimo",
+   "molecule": "CH",
+   "file": "CH_Lambda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "spin rotation spectrum up to 1000 cm 1 above ground without hyperfine structure based on cdms v3 june 2015",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
    "molecule": "CN",
    "file": "CN_Lambda.dat",
    "role": "collisions",
@@ -1199,6 +1314,16 @@
    "text": "rates from allison & dalgarno 1971 a&a 13 331 for n 1 0 and n 2 0 born approximation for other transitions",
    "key": "Allison1971",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "CO2",
+   "file": "CO2_rovib_Bosman2017.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "co2 h2",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -1339,6 +1464,26 @@
    "text": "wernli et al 2006 + extrapolation",
    "key": "Wernli2006",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "CO",
+   "file": "COvibrot_Lambda.dat",
+   "role": "collisions",
+   "partner": "He",
+   "text": "from eimpact program",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "CO",
+   "file": "COvibrot_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "from eimpact program",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -1509,6 +1654,36 @@
    "text": "from flower 1999 + extrapolation",
    "key": "Flower1999",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "CO",
+   "file": "H-CO_lamda_LeiSong_ro-vibration.dat",
+   "role": "collisions",
+   "partner": "ID 13",
+   "text": "34 13 1 4641e 18 1 2799e 18 1 3021e 18 1 4984e 18 1 9361e 18 2 7438e 18 4 0896e 18 6 2294e 18 9 6887e 18 1 5609e 17 1 4610e 15 1 2269e 14 8 1509e 14 2 0704e 13 4 6832e 13 1 0014e 12 1 5475e 12 2 0492e 12 2 4897e 12",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "CO",
+   "file": "H-CO_lamda_LeiSong_ro-vibration.dat",
+   "role": "collisions",
+   "partner": "ID 31",
+   "text": "35 3 6 6166e 17 3 2961e 17 2 2571e 17 1 8453e 17 1 7507e 17 1 9048e 17 2 2972e 17 2 9363e 17 3 8644e 17 5 2000e 17 1 7641e 15 1 2877e 14 7 8380e 14 1 8354e 13 3 6116e 13 6 4361e 13 8 9855e 13 1 1312e 12 1 3437e 12",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "CO",
+   "file": "H-CO_lamda_LeiSong_ro-vibration.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "34 4 1 4167e 17 9 5163e 18 7 6790e 18 7 0813e 18 7 4900e 18 9 0974e 18 1 2195e 17 1 7109e 17 2 4378e 17 3 5149e 17 1 5472e 15 1 1218e 14 6 5806e 14 1 5551e 13 3 1948e 13 6 0592e 13 8 8003e 13 1 1384e 12 1 3802e 12",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -1762,6 +1937,16 @@
   },
   {
    "database": "prodimo",
+   "molecule": "HF",
+   "file": "HF_Lambda.dat",
+   "role": "file",
+   "partner": null,
+   "text": "pure rot from jpl vib rot from hitran",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
    "molecule": "HN13C",
    "file": "HN13C_Lambda.dat",
    "role": "collisions",
@@ -1774,10 +1959,130 @@
    "database": "prodimo",
    "molecule": "HNCO",
    "file": "HNCO_Lambda.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "collision rates from s green adiabatically corrected sudden",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "HNCO",
+   "file": "HNCO_Lambda.dat",
+   "role": "collisions",
+   "partner": "He",
+   "text": "collision rates from s green adiabatically corrected sudden",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "HNCO",
+   "file": "HNCO_Lambda.dat",
    "role": "levels",
    "partner": null,
    "text": "mean levels from constants of niedenhoff et al 1995",
    "key": "Niedenhoff1995",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti old format files of prodimo data h_1 from 2011 oscillator strengths",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti old format files of prodimo data h_1 from 2011 oscillator strengths wiese w l",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "comment oscillator strengths are hydrogenic f values collision strengths anderson h ballance c p badnell n r summers h p 2000 j phys b 33 1255",
+   "key": "Anderson2000",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "smith m w glennon b m 1966 atomic transition probabilities nsrds nbs 4",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "wiese w l smith m w glennon b m 1966 atomic transition probabilities nsrds nbs 4",
+   "key": "Wiese1966",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "chianti old format files of prodimo data h_1 from 2011 observed energy levels fuhr et al 1999 nist atomic spectra database version 2 0",
+   "key": "Kelleher1999",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "a values 1s 2s parpia f a johnson w r 1982 phys rev a 26 1142",
+   "key": "Parpia1982",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "chianti old format files of prodimo data h_1 from 2011 filename h_1 wgfa",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "observed energy levels fuhr et al 1999 nist atomic spectra database version 2 0",
+   "key": "Kelleher1999",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "H",
+   "file": "Hatom_Chianti_Lambda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "oscillator strengths wiese w l smith m w glennon b m 1966 atomic transition probabilities nsrds nbs 4",
+   "key": "Wiese1966",
    "status": "found"
   },
   {
@@ -1799,6 +2104,26 @@
    "text": "adopting hco+ h2 from flower 1999 + extrapolation",
    "key": "Flower1999",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "N++",
+   "file": "NIII_Lambda.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "coll stength of 1 2",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "N++",
+   "file": "NIII_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "coll stength of 1 2",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -2222,6 +2547,16 @@
   },
   {
    "database": "prodimo",
+   "molecule": "O2",
+   "file": "O2_Lambda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "from the 2010 update of the combined jpl+cdms databases",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
    "molecule": "OCS",
    "file": "OCS_Lambda.dat",
    "role": "collisions",
@@ -2292,6 +2627,16 @@
   },
   {
    "database": "prodimo",
+   "molecule": "'OH",
+   "file": "OH_zeno_Lambda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "exomol yousefi bernath revised data v max 13 in x state",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
    "molecule": "OH+",
    "file": "OHplus_Lambda.dat",
    "role": "collisions",
@@ -2319,6 +2664,26 @@
    "text": "from coulomb born + recoupling faure 2012",
    "key": null,
    "status": "not in SciX"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "O+",
+   "file": "OII_Lambda.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "coll stength of 0 88 & 0 59 & 1 16",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "O+",
+   "file": "OII_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "coll stength of 0 88 & 0 59 & 1 16",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -2452,6 +2817,26 @@
   },
   {
    "database": "prodimo",
+   "molecule": "S++",
+   "file": "SIII_Lambda.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "coll strength 4 0 7 9",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "S++",
+   "file": "SIII_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "coll strength 4 0 7 9",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
    "molecule": "SO2",
    "file": "SO2_Lambda.dat",
    "role": "collisions",
@@ -2519,6 +2904,16 @@
    "text": "chianti",
    "key": "Dere1997",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Si+",
+   "file": "SiII_CHIANTI_Lambda.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "chianti version not stated file from 2011",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
