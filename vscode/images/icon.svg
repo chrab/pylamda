@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- LAMDA files icon: an energy-level ladder (spacing grows upwards) with radiative transitions -->
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="#13294f"/>
+  <g stroke="#ffffff" stroke-width="11" stroke-linecap="round">
+    <line x1="48" y1="54" x2="208" y2="54"/>
+    <line x1="48" y1="120" x2="208" y2="120"/>
+    <line x1="48" y1="170" x2="208" y2="170"/>
+    <line x1="48" y1="208" x2="208" y2="208"/>
+  </g>
+  <g stroke="#f2b33d" stroke-width="10" stroke-linecap="butt">
+    <line x1="88" y1="62" x2="88" y2="98"/>
+    <line x1="128" y1="128" x2="128" y2="152"/>
+    <line x1="168" y1="178" x2="168" y2="186"/>
+  </g>
+  <g fill="#f2b33d">
+    <path d="M72 96 L104 96 L88 114 Z"/>
+    <path d="M112 150 L144 150 L128 164 Z"/>
+    <path d="M154 185 L182 185 L168 202 Z"/>
+  </g>
+</svg>
