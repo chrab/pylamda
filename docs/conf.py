@@ -25,6 +25,7 @@ extensions = [
     "sphinx_rtd_theme",
     "sphinx_copybutton",
     "myst_parser",
+    "sphinx_llms_txt",
 ]
 
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
