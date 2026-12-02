@@ -38,13 +38,6 @@ pixi run lint           # ruff format --check . && ruff check .
 pixi run docs           # sphinx-build -W -b html docs docs/_build/html
 ```
 
-## Origin of the code
-
-The first code comes from astrolinedata (`/home/rab/git/astrolinedata`,
-`src/astrolinedata/formats/lamda.py`, `references.py`, `backends/nlte.py`) and from
-`/home/rab/MODELS/TEST_LAMDA_FILES/lamda.py`. The history is not kept. The commit that
-adds the code names the astrolinedata commit it comes from.
-
 ## Code style
 
 - Type annotations everywhere; NumPy-style docstrings for all public functions.
