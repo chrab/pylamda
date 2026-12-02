@@ -5,6 +5,10 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
 ## Unreleased
 
+### Changed
+
+- numpy 2.0 or newer is required (was 1.26).
+
 ### Removed
 
 - The extra `plot` (matplotlib): no code used it yet. It comes back with the plots of

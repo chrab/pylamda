@@ -2619,7 +2619,7 @@ packages:
 - pypi: ./
   name: pylamda
   requires_dist:
-  - numpy>=1.26
+  - numpy>=2.0
   - requests>=2.31
   - pytest>=8 ; extra == 'dev'
   - pytest-cov>=5 ; extra == 'dev'

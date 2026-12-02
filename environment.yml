@@ -15,7 +15,7 @@ channels:
 dependencies:
   - python=3.12
   # runtime
-  - numpy>=1.26
+  - numpy>=2.0
   - requests>=2.31
   # tests and code style
   - pytest>=8

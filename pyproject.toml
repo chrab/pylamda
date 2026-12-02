@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Astronomy",
     "Topic :: Scientific/Engineering :: Physics",
 ]
-dependencies = ["numpy>=1.26", "requests>=2.31"]
+dependencies = ["numpy>=2.0", "requests>=2.31"]
 
 [project.urls]
 Documentation = "https://pylamda.readthedocs.io/"
