@@ -17,8 +17,6 @@ dependencies:
   # runtime
   - numpy>=1.26
   - requests>=2.31
-  # extra "plot"
-  - matplotlib>=3.8
   # tests and code style
   - pytest>=8
   - pytest-cov>=5

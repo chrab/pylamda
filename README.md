@@ -44,6 +44,5 @@ pylamda add-partner o.dat o_chianti.dat e -o o_with_e.dat
 
 ```bash
 pip install .                 # numpy and requests
-pip install ".[plot]"         # with matplotlib
 pip install -e ".[dev]"       # development: tests, ruff, Sphinx
 ```

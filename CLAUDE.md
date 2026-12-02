@@ -19,7 +19,7 @@ Follow the LAMDA standard strictly (<https://home.strw.leidenuniv.nl/~moldata/mo
   `build` (`[tool.pixi.*]` in `pyproject.toml`, `pixi.lock`; editable pylamda, the `dev`
   extra, gfortran).
 - conda environment: `PYLAMDA`, defined in `environment.yml` (Python 3.12; numpy,
-  matplotlib, requests, pytest, ruff, gfortran, python-build, Sphinx and extensions).
+  requests, pytest, ruff, gfortran, python-build, Sphinx and extensions).
   pylamda itself is installed with `pip install --no-deps -e .`, so that conda keeps all
   dependencies. Never run `pip install -e ".[dev]"` in the conda environment: pip then
   installs a second copy of packages that conda already has (for example ruff).
@@ -28,7 +28,7 @@ Follow the LAMDA standard strictly (<https://home.strw.leidenuniv.nl/~moldata/mo
 - Supported Python: ≥ 3.11.
 - Packaging: hatchling. The sdist holds only `src/pylamda`, `README.md`, `LICENSE` (and
   `pyproject.toml`): no tests, docs, tools or `vscode/`.
-- Dependencies: numpy and requests. Extras: `plot`, `dev`. Keep `environment.yml` in line
+- Dependencies: numpy and requests. Extra: `dev`. Keep `environment.yml` in line
   with the dependencies and the `dev` extra in `pyproject.toml`.
 
 ```bash

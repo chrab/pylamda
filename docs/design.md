@@ -71,9 +71,9 @@ limit).
   is an integral part of the package). No astropy, so that Fortran-centred groups can
   use the package without a large stack.
 - Optional extras:
-  - `plot`: matplotlib;
-  - `dev`: pytest, pytest-cov, ruff, Sphinx with the extensions of the documentation, and
-    the `plot` extra.
+  - `dev`: pytest, pytest-cov, ruff, Sphinx with the extensions of the documentation;
+  - (2026-12-02: the extra `plot` (matplotlib) is removed until the plots of step 8
+    exist; it was not used.)
 - Install for development: `pixi install`, or `pip install -e ".[dev]"`.
 - Packaging:
   - `pyproject.toml` with a `[project]` table (PEP 621) and the build backend

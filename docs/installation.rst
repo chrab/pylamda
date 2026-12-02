@@ -14,16 +14,9 @@ From the repository:
 The dependencies are numpy and requests (requests resolves DOIs and bibcodes for the
 BibTeX export).
 
-Optional extras:
+Optional extra:
 
-``plot``
-   matplotlib, for plots of comparisons.
 ``dev``
-   pytest, pytest-cov, ruff, Sphinx with the extensions of this documentation, and the
-   ``plot`` extra.
-
-.. code-block:: bash
-
-   pip install ".[plot]"
+   pytest, pytest-cov, ruff, and Sphinx with the extensions of this documentation.
 
 For development, see :doc:`development`.
