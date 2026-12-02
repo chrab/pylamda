@@ -81,7 +81,8 @@ limit).
   - (2026-12-02: changed from Poetry with `poetry-core` to pixi and hatchling, for the
     pixi tasks.)
 - Development environment: pixi (`[tool.pixi.*]` in `pyproject.toml`, `pixi.lock`), with
-  the tasks `test`, `lint`, `format`, `docs` and `build`; the conda environment
+  the tasks `test`, `lint`, `format`, `docs` and `build`; gfortran only in the environment
+  `fortran` (2026-12-02: the Fortran test may be dropped later); the conda environment
   `PYLAMDA` (`environment.yml`) still works.
 - Documentation: Sphinx, on **Read the Docs**:
   - `.readthedocs.yaml`;

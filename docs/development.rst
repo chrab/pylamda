@@ -7,12 +7,16 @@ Environment
 The development environment holds the dependencies of the code, the tests and the
 documentation. You can use pixi, pip or conda.
 
-**With pixi** (recommended; includes ``gfortran`` on Linux and macOS):
+**With pixi** (recommended):
 
 .. code-block:: bash
 
    pixi install        # the environment in .pixi/, from pixi.lock
    pixi task list      # the tasks: test, lint, format, docs, build
+
+The environment ``fortran`` (Linux and macOS) has also ``gfortran``, for the Fortran
+test: ``pixi run -e fortran test``. The default environment has no compiler: the test
+uses a ``gfortran`` of the system if there is one on the ``PATH``, and is skipped otherwise.
 
 pixi installs pylamda itself in editable mode and the ``dev`` extra. The configuration
 is in the ``[tool.pixi.*]`` tables of ``pyproject.toml``; ``pixi.lock`` holds the exact
