@@ -1,7 +1,7 @@
 Command line
 ============
 
-``pylamda`` (or ``python -m pylamda``) has seven commands: ``check``, ``compare``, ``bib``, ``fix``, ``add-partner``, ``drop-partner`` and ``scale-partner``.
+``pylamda`` (or ``python -m pylamda``) has eight commands: ``check``, ``info``, ``compare``, ``bib``, ``fix``, ``add-partner``, ``drop-partner`` and ``scale-partner``.
 
 pylamda check
 -------------
@@ -93,6 +93,73 @@ opened, are still reported (exit code 2):
    $ pylamda check --skip-non-lamda data/*.dat
    ...
    Found 379 issues (60 errors, 153 warnings, 166 infos) in 105 files; 71 non-LAMDA files skipped.
+
+pylamda info
+------------
+
+.. code-block:: text
+
+   pylamda info [--format text|json|csv] FILE [FILE ...]
+
+A compact summary of each file:
+
+- the molecule, with the molecular weight in brackets;
+- the levels: number, lowest and highest energy [K];
+- the radiative transitions: number, shortest and longest wavelength (from the frequency
+  column, or from the level energies where it is empty), and the highest upper-level
+  energy if it is below the highest level;
+- each collision partner: name, number of transitions, number of temperatures,
+  temperature range, and ``complete`` if the block has all N(N-1)/2 level pairs;
+- the origin: the ``!SOURCE:`` line, or ``UNKNOWN`` if the file has none; the dataset
+  DOI (EMAA) if there is one.
+
+One file is shown on several lines:
+
+.. code-block:: console
+
+   $ pylamda info hco+.dat
+   hco+.dat
+     molecule  HCO+ (29)
+     levels    22 (0-988 K)
+     lines     21 (160 um - 3.36 mm)
+     partners  p-H2 (231, 9 T: 10-200 K, complete)
+               o-H2 (231, 9 T: 10-200 K, complete)
+     source    LAMDA https://home.strw.leidenuniv.nl/~moldata/datafiles/hco+.dat (...)
+
+Several files are shown on one line each, in aligned columns. The origin is then one
+word: the database on the ``!SOURCE:`` line (``LAMDA``, ``CHIANTI``, ...), ``other`` for
+another ``!SOURCE:`` line, or ``UNKNOWN``.
+
+.. code-block:: console
+
+   $ pylamda info hco+.dat cs.dat NeII_Chianti_Lamda_plusH.dat
+   hco+.dat                      HCO+ (29)    22 lev (0-988 K)    21 lin (160 um - 3.36 mm)  LAMDA    p-H2 (231, 10-200 K, complete), o-H2 (231, 10-200 K, complete)
+   cs.dat                        CS (44.1)    31 lev (0-1092 K)   30 lin (205 um - 6.12 mm)  LAMDA    p-H2 (435, 5.1-306 K), o-H2 (435, 5.1-306 K)
+   NeII_Chianti_Lamda_plusH.dat  Ne+ (20.18)  3 lev (0-312283 K)  3 lin (46.1 nm - 12.8 um)  CHIANTI  e (3, 10-30000 K, complete), H+ (1, 5000-30000 K), H (1, 2-10000 K)
+
+Files that are not LAMDA files are skipped; their number is given at the end (on
+standard error). A LAMDA file that cannot be read is named on standard error.
+
+``--format json``
+   A list with one object per file (all values, partners as objects).
+``--format csv``
+   A table with one row per file: energies in K, wavelengths in µm, the partners as text.
+
+Exit codes:
+
+- 0: done;
+- 2: a LAMDA file cannot be read, or a file cannot be opened.
+
+In Python, :func:`pylamda.info` returns the summary (:class:`pylamda.Info`):
+
+.. code-block:: python
+
+   import pylamda
+
+   info = pylamda.info("hco+.dat")
+   print(info)                  # several lines
+   print(info.line())           # one line
+   info.partners[0].complete    # True
 
 pylamda compare
 ---------------

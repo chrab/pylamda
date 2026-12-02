@@ -1,16 +1,18 @@
-"""Command line: ``pylamda check``, ``compare``, ``bib``, ``fix`` and the combine commands
+"""Command line: ``pylamda check``, ``info``, ``compare``, ``bib``, ``fix`` and the combine commands
 (``add-partner``, ``drop-partner``, ``scale-partner``).
 
 Exit codes of ``pylamda check``: 0 = no errors, 1 = at least one issue of severity
 ``error``, 2 = at least one file cannot be read or is not a LAMDA file. Of ``pylamda compare`` (as ``diff``):
 0 = no differences, 1 = differences, 2 = a file cannot be read. Of ``pylamda bib``: 0 = done,
 1 = online resolution failed, 2 = a file cannot be read. Of ``pylamda fix``: 0 = done,
-2 = the file cannot be read or a fix cannot be applied.
+2 = the file cannot be read or a fix cannot be applied. Of ``pylamda info``: 0 = done, 2 = a LAMDA file
+cannot be read (files that are not LAMDA files are skipped).
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from collections import Counter
@@ -25,6 +27,7 @@ from .fix import OPTION_HINTS, FixError, fix, patch
 from .issues import CODES, SEVERITIES, Issue, LamdaReadError, NotLamdaError
 from .model import PYLAMDA_NOTE, LamdaData
 from .reader import read, read_string
+from .summary import CSV_COLUMNS, Info, csv_row, info, lines
 from .verify import verify
 from .writer import write
 
@@ -98,6 +101,17 @@ def _parser() -> argparse.ArgumentParser:
         help="leave out files that are not LAMDA files (header does not read): no output, no effect on the exit "
         "code; the summary gives their number",
     )
+
+    inf = sub.add_parser(
+        "info",
+        help="a compact summary of LAMDA files",
+        description="A compact summary of LAMDA files: molecule (weight), levels (energy range), radiative "
+        "transitions (wavelength range), collision partners (transitions, temperatures) and the origin "
+        "(!SOURCE: line, UNKNOWN without one). One file: on several lines; several files: one line each. "
+        "Files that are not LAMDA files are skipped. Exit code: 0 = done, 2 = a LAMDA file cannot be read.",
+    )
+    inf.add_argument("files", nargs="+", metavar="FILE", help="the LAMDA files")
+    inf.add_argument("--format", choices=("text", "json", "csv"), default="text", help="output format (default text)")
 
     cmp = sub.add_parser(
         "compare",
@@ -411,6 +425,38 @@ def _check(args: argparse.Namespace) -> int:
     if any(not ok for _, ok, _, _ in results):
         return 2
     return 1 if any(i.severity == "error" for *_, issues in results for i in issues) else 0
+
+
+def _info(args: argparse.Namespace) -> int:
+    """``pylamda info``: the summaries of the files; files that are not LAMDA files are skipped."""
+    items: list[Info] = []
+    skipped = 0
+    failed = False
+    for path in args.files:
+        try:
+            items.append(info(path))
+        except NotLamdaError:
+            skipped += 1
+        except LamdaReadError as exc:
+            failed = True
+            print(f"{path}: not readable ({len(exc.issues)} issues; see pylamda check)", file=sys.stderr)
+        except OSError as exc:
+            failed = True
+            print(f"{path}: cannot open: {exc.strerror or exc}", file=sys.stderr)
+    if args.format == "json":
+        print(json.dumps([item.as_dict() for item in items], indent=2, ensure_ascii=False))
+    elif args.format == "csv":
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(CSV_COLUMNS)
+        writer.writerows(csv_row(item) for item in items)
+    elif len(args.files) == 1 and items:
+        print(items[0])
+    else:
+        for row in lines(items):
+            print(row)
+    if skipped:
+        print(f"pylamda info: {skipped} file{'s' if skipped > 1 else ''} skipped ({_NOT_LAMDA})", file=sys.stderr)
+    return 2 if failed else 0
 
 
 def _print_result(path: str, ok: bool, err: str | None, issues: list[Issue]) -> None:
@@ -735,6 +781,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.command == "check":
         return _check(args)
+    if args.command == "info":
+        return _info(args)
     if args.command == "compare":
         return _compare(args)
     if args.command == "bib":

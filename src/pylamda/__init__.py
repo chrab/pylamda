@@ -41,6 +41,7 @@ from .model import (
 )
 from .reader import read
 from .references import find_dois
+from .summary import Info, PartnerInfo, info
 from .verify import verify
 from .writer import write
 
@@ -65,12 +66,14 @@ __all__ = [
     "DroppedPartner",
     "FixError",
     "FixRecord",
+    "Info",
     "Issue",
     "LevelMatch",
     "LamdaData",
     "LamdaDiff",
     "LamdaReadError",
     "NotLamdaError",
+    "PartnerInfo",
     "ScaledPartner",
     "SourceMap",
     "__version__",
@@ -83,6 +86,7 @@ __all__ = [
     "drop_partner",
     "find_dois",
     "fix",
+    "info",
     "match_levels",
     "partner_name",
     "patch",

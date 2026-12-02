@@ -19,6 +19,8 @@ Python toolkit for working with spectral line data in the LAMDA format (the
   - add/remove collision partners,
   - rescale collision rates
 
+- a compact summary of LAMDA files (`pylamda info`)
+
 - validating LAMDA files e.g.
 
   - do they follow the LAMDA standard,
@@ -51,6 +53,7 @@ pylamda.write(data, "co_normalised.dat")
 ### Command-line interface
 
 ```bash
+pylamda info data/*.dat             # one summary line per file
 pylamda check data/*.dat            # exit code 1 if there are errors
 pylamda check --statistics data/*.dat
 pylamda compare old.dat new.dat     # exit code 1 if they differ

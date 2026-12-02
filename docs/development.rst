@@ -98,6 +98,7 @@ Layout
      reader.py       read(): positional reader, collects issues, fills the SourceMap
      writer.py       write(): normalised layout
      verify.py       verify(): the checks L, R, C, F, P (plus the reader's S issues)
+     summary.py      info(): the compact summary of a file (pylamda info)
      compare.py      compare(), match_levels(), critical_density()
      bib.py          bibtex(): BibTeX export, SciX and doi.org, token, cache
      catalogue.py    the reference catalogue: text parsing, lookup
@@ -111,7 +112,7 @@ Layout
      issues.py       Issue, the check codes (CODES), LamdaReadError, NotLamdaError
      formula.py      formula mass of a molecule name (check P04)
      references.py   identifiers in reference texts (DOIs, bibcodes, arXiv IDs)
-     cli.py          the command line (check, compare, bib, fix, add-partner, drop-partner)
+     cli.py          the command line (check, info, compare, bib, fix, add-partner, drop-partner, scale-partner)
    tests/
      data/           real LAMDA and EMAA files used as fixtures
      helpers.py      make_lamda() for small synthetic files (no issue with the defaults)

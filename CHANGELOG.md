@@ -5,6 +5,13 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
 ## Unreleased
 
+### Added
+
+- `pylamda info` and `pylamda.info()`: a compact summary of LAMDA files (molecule,
+  levels, radiative transitions, collision partners, origin). One file on several lines,
+  several files on one line each; `--format json` and `csv`. Files that are not LAMDA
+  files are skipped.
+
 ### Changed
 
 - numpy 2.0 or newer is required (was 1.26).
