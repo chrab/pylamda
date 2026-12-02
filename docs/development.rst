@@ -5,7 +5,19 @@ Environment
 -----------
 
 The development environment holds the dependencies of the code, the tests and the
-documentation. You can use pip or conda.
+documentation. You can use pixi, pip or conda.
+
+**With pixi** (recommended; includes ``gfortran`` on Linux and macOS):
+
+.. code-block:: bash
+
+   pixi install        # the environment in .pixi/, from pixi.lock
+   pixi task list      # the tasks: test, lint, format, docs, build
+
+pixi installs pylamda itself in editable mode and the ``dev`` extra. The configuration
+is in the ``[tool.pixi.*]`` tables of ``pyproject.toml``; ``pixi.lock`` holds the exact
+versions. Run a command in the environment with ``pixi run`` (e.g. ``pixi run pylamda
+check FILE``) or open a shell in it with ``pixi shell``.
 
 **With pip** (a virtual environment; CI uses the same ``dev`` extra):
 
@@ -30,11 +42,25 @@ example ``apt install gfortran``) if you want to run the Fortran test.
 dependencies. Do not use ``pip install -e ".[dev]"`` in the conda environment: pip then
 installs a second copy of packages that conda already has.
 
-Packaging uses Poetry. ``poetry.toml`` sets ``virtualenvs.create = false``, so Poetry
-installs into the active environment (venv or conda).
+The build backend is hatchling. The sdist holds only what pip needs to build and
+install pylamda (``src/pylamda``, ``README.md``, ``LICENSE``, ``pyproject.toml``); the
+tests, the documentation, ``tools/`` and the VS Code extension are not in it.
 
 Commands
 --------
+
+With pixi:
+
+.. code-block:: bash
+
+   pixi run test                                   # tests (extra pytest options are passed on)
+   pixi run test --cov                             # tests with a coverage report
+   pixi run lint                                   # formatting and linting check, as CI
+   pixi run format                                 # format and fix lint issues
+   pixi run docs                                   # documentation (warnings are errors)
+   pixi run build                                  # sdist and wheel in dist/
+
+In an activated environment (venv or conda), or inside ``pixi shell``:
 
 .. code-block:: bash
 
@@ -49,7 +75,7 @@ Commands
 file, or a quoted glob pattern (``--corpus "data/*Lambda*.dat"``), and can be repeated.
 
 ``pytest --online`` also runs the tests that use SciX and doi.org; SciX needs
-``SCIX_API_TOKEN`` (for example as a conda variable of ``PYLAMDA``).
+``SCIX_API_TOKEN`` or the file ``~/.config/pylamda/scix_token``.
 
 Coverage uses pytest-cov. The settings are in ``[tool.coverage.*]`` of
 ``pyproject.toml``: branch coverage of the package ``pylamda``, with the missing lines

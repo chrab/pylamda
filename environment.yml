@@ -25,7 +25,7 @@ dependencies:
   - ruff>=0.6
   - gfortran  # for the RADEX-style read test (pytest marker "fortran")
   # packaging
-  - poetry
+  - python-build
   - pip
   # documentation (docs/requirements.txt has the exact versions Read the Docs uses)
   - sphinx>=8.2

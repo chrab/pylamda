@@ -74,14 +74,15 @@ limit).
   - `plot`: matplotlib;
   - `dev`: pytest, pytest-cov, ruff, Sphinx with the extensions of the documentation, and
     the `plot` extra.
-- Install for development: `pip install -e ".[dev]"`, or `poetry install --all-extras`.
-- Packaging with **Poetry**:
+- Install for development: `pixi install`, or `pip install -e ".[dev]"`.
+- Packaging:
   - `pyproject.toml` with a `[project]` table (PEP 621) and the build backend
-    `poetry-core`;
-  - `poetry.toml` with `virtualenvs.create = false`, so Poetry installs into the active
-    conda environment;
-  - the same setup as astrolinedata.
-- Development environment: one conda environment, `PYLAMDA`.
+    `hatchling`; the sdist holds only `src/pylamda`, the README and the license;
+  - (2026-12-02: changed from Poetry with `poetry-core` to pixi and hatchling, for the
+    pixi tasks.)
+- Development environment: pixi (`[tool.pixi.*]` in `pyproject.toml`, `pixi.lock`), with
+  the tasks `test`, `lint`, `format`, `docs` and `build`; the conda environment
+  `PYLAMDA` (`environment.yml`) still works.
 - Documentation: Sphinx, on **Read the Docs**:
   - `.readthedocs.yaml`;
   - `docs/requirements.txt` with pinned versions;

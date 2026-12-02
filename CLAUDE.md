@@ -15,25 +15,27 @@ Follow the LAMDA standard strictly (<https://home.strw.leidenuniv.nl/~moldata/mo
 
 ## Environment and commands
 
+- pixi (preferred): `pixi install`, then `pixi run test`, `lint`, `format`, `docs`,
+  `build` (`[tool.pixi.*]` in `pyproject.toml`, `pixi.lock`; editable pylamda, the `dev`
+  extra, gfortran).
 - conda environment: `PYLAMDA`, defined in `environment.yml` (Python 3.12; numpy,
-  matplotlib, requests, pytest, ruff, gfortran, poetry, Sphinx and extensions).
+  matplotlib, requests, pytest, ruff, gfortran, python-build, Sphinx and extensions).
   pylamda itself is installed with `pip install --no-deps -e .`, so that conda keeps all
   dependencies. Never run `pip install -e ".[dev]"` in the conda environment: pip then
   installs a second copy of packages that conda already has (for example ruff).
 - Without conda: a venv and `pip install -e ".[dev]"` (also used by CI). Only `gfortran`
   is missing there; the test that needs it is skipped.
 - Supported Python: ≥ 3.11.
-- Packaging: Poetry. `poetry.toml` sets `virtualenvs.create = false`, so Poetry installs
-  into the active environment (conda or venv).
+- Packaging: hatchling. The sdist holds only `src/pylamda`, `README.md`, `LICENSE` (and
+  `pyproject.toml`): no tests, docs, tools or `vscode/`.
 - Dependencies: numpy and requests. Extras: `plot`, `dev`. Keep `environment.yml` in line
   with the dependencies and the `dev` extra in `pyproject.toml`.
 
 ```bash
-conda activate PYLAMDA
-pytest
-pytest --cov            # with coverage
-ruff format . && ruff check .
-sphinx-build -W -b html docs docs/_build/html
+pixi run test           # or, in the conda env PYLAMDA: pytest
+pixi run test --cov     # with coverage
+pixi run lint           # ruff format --check . && ruff check .
+pixi run docs           # sphinx-build -W -b html docs docs/_build/html
 ```
 
 ## Origin of the code
