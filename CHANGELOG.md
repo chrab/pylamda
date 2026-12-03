@@ -3,7 +3,7 @@
 The changes of the Python package `pylamda`. The VS Code extension has its own changelog
 in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
-## Unreleased
+## 0.2.1 (2026-12-03)
 
 ### Added
 
@@ -11,6 +11,13 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
   levels, radiative transitions, collision partners, origin). One file on several lines,
   several files on one line each; `--format json` and `csv`. Files that are not LAMDA
   files are skipped.
+
+### Changed
+
+- Built with hatchling instead of poetry-core. The sdist holds only the package source,
+  the README and the license.
+- Development uses pixi (`pixi run test`, `lint`, `format`, `docs`, `build`).
+- The documentation also provides `llms.txt` and `llms-full.txt`.
 
 ### Removed
 
