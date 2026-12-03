@@ -19,7 +19,8 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Astronomy",
     "Topic :: Scientific/Engineering :: Physics",
 ]
-dependencies = ["numpy>=2.0", "requests>=2.31"]
+# numpy 1.26 must stay allowed: astrolinedata[exomol] needs PyExoCross, which supports only numpy < 2
+dependencies = ["numpy>=1.26", "requests>=2.31"]
 
 [project.urls]
 Documentation = "https://pylamda.readthedocs.io/"
