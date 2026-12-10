@@ -47,7 +47,9 @@ In these texts pylamda looks for DOIs (``https://doi.org/10...``, ``doi:10...``,
 ``10....``), ADS/SciX bibcodes (``https://scixplorer.org/abs/<bibcode>``, ADS links, or
 the bibcode alone) and arXiv IDs (``arXiv:2004.11230``). Every identifier gives one
 entry; entries of the same paper (same bibcode or DOI) are merged. A comment above each
-entry says what it is cited for (``% CO: collision rates with p-H2``).
+entry says what it is cited for (``% CO: collision rates with p-H2``) and, below that,
+in which files (``% file: CO_Lambda.dat``, ``% files: CO_Lambda.dat, 13CO_Lambda.dat``).
+The database papers have no file comment: they are cited by many files.
 
 References given only as free text ("Flower (2001)") are looked up in the reference
 catalogue (below). Those not in it are not guessed: they are listed on standard error

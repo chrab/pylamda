@@ -12,6 +12,8 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 - The NIST Atomic Spectra Database version 2.0 (Martin et al. 1999, `Martin1999`) is a
   database entry: `pylamda bib` adds it if a file names it, and the database note is not
   searched as a paper.
+- `pylamda bib`: a comment above each entry (not for the database papers) names the
+  files that cite it; also `BibEntry.files`.
 
 ### Changed
 

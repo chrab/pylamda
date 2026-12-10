@@ -293,7 +293,9 @@ def test_offline_export():
     text = result.text()
     assert text.startswith("% References of 2 LAMDA files, by pylamda")
     assert "% EMAA asks for this acknowledgement: This research has made use" in text
-    assert "% CO: collision rates with p-H2, collision rates with o-H2\n@misc{Faure2020," in text
+    assert faure.files == [EMAA_CO.name]
+    assert f"% CO: collision rates with p-H2, collision rates with o-H2\n% file: {EMAA_CO.name}\n@misc{{" in text
+    assert all(e.files == [] for e in result.entries if e.source == "database")
     assert result.keys["doi:10.1093/mnras/staa242"] == "Faure2020" and result.warnings == []
 
 

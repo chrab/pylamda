@@ -110,7 +110,10 @@ def test_bib_uses_the_catalogue():
     assert {e.source for e in result.entries} == {"catalogue"}
     keys = [e.key for e in result.entries]
     assert keys[0] == "Launay1977" and "Schroder1991" in keys
-    assert "% C: collision rates with H (pylamda reference catalogue)\n@ARTICLE{Launay1977," in result.text()
+    assert (
+        "% C: collision rates with H (pylamda reference catalogue)\n% file: catom.dat\n@ARTICLE{Launay1977,"
+        in result.text()
+    )
     assert all(not w.startswith("catom.dat") for w in result.warnings)
 
 

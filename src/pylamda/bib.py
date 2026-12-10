@@ -759,6 +759,9 @@ class BibEntry:
         The identifiers that led to it (``"doi:..."``, ...).
     note : str
         What it is cited for (``"CO: collision rates with p-H2"``).
+    files : list of str
+        The names of the files that cite it (empty for the database papers, and for data
+        that was not read from a file).
     """
 
     key: str
@@ -766,6 +769,7 @@ class BibEntry:
     source: str
     identifiers: list[str] = field(default_factory=list)
     note: str = ""
+    files: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -831,7 +835,8 @@ class BibResult:
         parts = ["\n".join(head)]
         for e in self.entries:
             note = f"{e.note} (pylamda reference catalogue)" if e.source == "catalogue" else e.note
-            parts.append((f"% {note}\n" if note else "") + e.bibtex)
+            files = f"% {'files' if len(e.files) > 1 else 'file'}: {', '.join(e.files)}\n" if e.files else ""
+            parts.append((f"% {note}\n" if note else "") + files + e.bibtex)
         return "\n\n".join(parts) + "\n"
 
     def write(self, path: str | os.PathLike) -> None:
@@ -851,11 +856,14 @@ class _Work:
     bibtex: str | None = None
     source: str = "unresolved"
     catalogue_key: str | None = None
+    files: list[str] = field(default_factory=list)  # the files that cite it
 
-    def add_use(self, molecule: str, use: str) -> None:
+    def add_use(self, molecule: str, use: str, file: str | None = None) -> None:
         uses = self.uses.setdefault(molecule, [])
         if use not in uses:
             uses.append(use)
+        if file and file not in self.files:
+            self.files.append(file)
 
     @property
     def note(self) -> str:
@@ -877,7 +885,7 @@ def _from_catalogue(cat, data: LamdaData, fname: str | None, paper: Paper, works
         w = works[ident] = _Work(
             ids, seg, bibcode=hit.bibcode, bibtex=cat.bibtex.get(hit.key), source="catalogue", catalogue_key=hit.key
         )
-    w.add_use(data.molecule, ref.use)
+    w.add_use(data.molecule, ref.use, fname)
     if hit.match == "text":
         result.warnings.append(
             f"{fname or data.molecule}: {seg!r} found in the reference catalogue by its text only "
@@ -985,7 +993,7 @@ def bibtex(
         for ref in collect_references(d):
             for ident in ref.identifiers:
                 w = works.setdefault(ident, _Work([ident], identifier_context(ref.text, ident)))
-                w.add_use(d.molecule, ref.use)
+                w.add_use(d.molecule, ref.use, fname)
 
     if cat is not None:  # identifiers whose paper the catalogue knows: its reviewed BibTeX, offline
         known = {}
@@ -1021,6 +1029,7 @@ def bibtex(
             for mol, uses in w.uses.items():
                 for u in uses:
                     same.add_use(mol, u)
+            same.files += [f for f in w.files if f not in same.files]
             if same.bibtex is None and w.bibtex is not None:
                 same.bibtex, same.bibcode, same.source = w.bibtex, w.bibcode, w.source
         for i in ids:
@@ -1085,7 +1094,7 @@ def bibtex(
         entry = _set_key(w.bibtex, key) if w.bibtex else _misc(key, w.identifiers[0], w.note)
         if w.source == "scix" and w.bibcode:
             entry = _set_field(entry, "adsurl", f"{SCIX_ABS}{w.bibcode}")
-        result.entries.append(BibEntry(key, entry, w.source, list(w.identifiers), w.note))
+        result.entries.append(BibEntry(key, entry, w.source, list(w.identifiers), w.note, list(w.files)))
     for e in result.entries:
         for i in e.identifiers:
             result.keys[i] = e.key
