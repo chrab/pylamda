@@ -20,6 +20,7 @@ from pylamda.bib import (
     JPL_KEYS,
     LAMDA_KEYS,
     LAMDA_REQUEST,
+    NIST_ASD_KEYS,
     BibError,
     chianti_versions,
     database_entries,
@@ -29,6 +30,7 @@ from pylamda.bib import (
     is_cdms,
     is_emaa,
     is_jpl,
+    is_nist_asd,
     key_from_entry,
     key_from_text,
     scix_token,
@@ -170,8 +172,9 @@ def test_database_entries():
     assert {"Schoier2005", "vanderTak2020", "Faure2025", "EMAA"} <= set(db)
     assert set(CHIANTI_VERSIONS.values()) <= set(db) and CHIANTI_FIRST in db
     assert set(CDMS_KEYS) <= set(db)
-    assert set(JPL_KEYS) <= set(db)
-    assert len(db) == 4 + len(set(CHIANTI_VERSIONS.values())) + len(CDMS_KEYS) + len(JPL_KEYS)
+    assert set(JPL_KEYS) <= set(db) and set(NIST_ASD_KEYS) <= set(db)
+    assert len(db) == 4 + len(set(CHIANTI_VERSIONS.values())) + len(CDMS_KEYS) + len(JPL_KEYS) + len(NIST_ASD_KEYS)
+    assert entry_field(db["Martin1999"], "url").startswith("https://www.nist.gov/publications/")
     assert entry_field(db["Dufresne2024"], "doi") == "10.3847/1538-4357/ad6765"
     assert entry_field(db["Schoier2005"], "doi") == "10.1051/0004-6361:20041729"
     assert entry_field(db["EMAA"], "doi") == "10.17178/EMAA"
@@ -248,6 +251,28 @@ def test_jpl_database_paper(tmp_path):
     result = bibtex([path], catalogue=False)
     assert [e.key for e in result.entries if e.source == "database"] == ["Schoier2005", "vanderTak2020", "Pickett1998"]
     assert result.jpl and not result.cdms
+
+
+@pytest.mark.parametrize(
+    ("nlev", "nist"),
+    [
+        ('3 - Ref: CHIANTI 11.0.2: observed energy levels: Fuhr, J.R., et al., 1999, "NIST Atomic Spectra Database" '
+         "ver. 2.0", True),
+        ("3 - Ref: observed energy levels: Fuhr et al, 1999, NIST Atomic Spectra Database Version 2.0,", True),
+        ("3 - Ref: Kramida et al. (2012). NIST Atomic Spectra Database (ver. 5.0)", False),  # another version
+        ("3 - Ref: energies from NIST", False),
+    ],
+)  # fmt: skip
+def test_nist_asd_database_paper(tmp_path, nlev, nist):
+    path = tmp_path / "x.dat"
+    path.write_text(_make(nlev=nlev))
+    data = read(path)
+    assert is_nist_asd(data) is nist
+    result = bibtex([path], catalogue=False)
+    assert result.nist_asd is nist
+    assert ("Martin1999" in [e.key for e in result.entries if e.source == "database"]) is nist
+    if nist:  # the citation of the database is no free-text reference of a paper
+        assert not any("Fuhr" in r.text for r in result.free_text)
 
 
 # ------------------------------------------------------------------- offline

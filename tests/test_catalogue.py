@@ -523,6 +523,17 @@ def test_file_reference_not_a_reference(tmp_path):
          True),
         ("spectroscopy from CDMS", True),
         ("Ref: JPL", True),
+        ('observed energy levels: Fuhr, J.R., et al., 1999, "NIST Atomic Spectra Database" ver. 2.0', True),
+        ("Kramida, A., et al. (2012). NIST Atomic Spectra Database (ver. 5.0)", False),
+        ("March 1999. NIST Physical Reference Data", True),
+        ("Smith 1999, NIST Physical Reference Data", False),
+        ("K. Dere  -  minimum branching ratio =   1.00e-05  :  2017 December 06", True),
+        ("File processed with wgfa_tidy by pryoung on  6-Mar-2019", True),
+        ("comment: The A-values from Daw et al. are experimentally determined and have; accuracies of +/- 9% "
+         "(2-5); produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data base collaboration; "
+         "E. Landi - Feb 2004", True),
+        ("comment: from Daw et al. 2000; produced as part of the Arcetri/Cambridge/NRL 'CHIANTI' atomic data "
+         "base collaboration; E. Landi - Feb 2004", False),
         ("! Lamda file create from ION_Ne+.dat, with ProDiMo itself", True),
         ("CHIANTI 11.0.2: rates: Foster V.J., Keenan F.P., Reid R.H.G., 1994, ADNDT 58, 227", False),
         ("CDMS (Müller et al. 2005)", False),

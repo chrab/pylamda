@@ -9,6 +9,16 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
 - `pylamda bib --search` shows its progress (database pages, SciX search of each cited
   paper) on standard error.
+- The NIST Atomic Spectra Database version 2.0 (Martin et al. 1999, `Martin1999`) is a
+  database entry: `pylamda bib` adds it if a file names it, and the database note is not
+  searched as a paper.
+
+### Fixed
+
+- CHIANTI's processing notes (`K. Dere - minimum branching ratio = … : 2017 December 06`,
+  `File processed with wgfa_tidy by …`) and CHIANTI comments that name a paper only with
+  "et al." are database notes, not papers: F03 does not report them, and `bib --search`
+  does not search them.
 
 ## 0.2.1 (2026-12-03)
 

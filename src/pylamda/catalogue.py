@@ -65,6 +65,11 @@ _JOURNAL = re.compile("|".join(re.escape(j) for j in sorted(JOURNALS, key=len, r
 YEAR = re.compile(r"\b(19\d\d|20\d\d)[a-z]?\b")
 # databases whose own papers ``pylamda bib`` adds (bib.py: LAMDA, EMAA, CHIANTI, CDMS, JPL)
 _COVERED_DATABASE = re.compile(r"\b(?:LAMDA|EMAA|CHIANTI|CDMS|JPL)\b", re.I)
+#: The NIST Atomic Spectra Database, version 2.0 (``"NIST Atomic Spectra Database" ver. 2.0``,
+#: ``NIST Atomic Spectra Database Version 2.0``): ``pylamda bib`` adds its entry (Martin1999).
+NIST_ASD_2 = re.compile(r"NIST\s+Atomic\s+Spectra\s+Database\W{0,3}\s*(?:ver(?:sion)?\.?\s*)2\.0\b", re.I)
+# the rest of the NIST ASD 2.0 citation after a ";": "March 1999. NIST Physical Reference Data"
+_NIST_PRD_NOTE = re.compile(r"(?:[A-Za-z]+\.?\s+)?(?:\d{4}\.?\s*)?NIST\s+Physical\s+Reference\s+Data\W*", re.I)
 # databases whose papers it does not add: a part that names one still cites a source
 _OTHER_DATABASE = re.compile(r"\b(?:HITRAN|ExoMol|BASECOL)\b", re.I)
 # CHIANTI's own notes, up to their date: "produced as part of the Arcetri/Cambridge/NRL
@@ -72,6 +77,13 @@ _OTHER_DATABASE = re.compile(r"\b(?:HITRAN|ExoMol|BASECOL)\b", re.I)
 # CHIANTI database v.8 by Giulio Del Zanna, 2013 Jun 23"
 _CHIANTI_NOTE = re.compile(
     r"\bproduced\s+(?:as\s+part\s+of|for)\b[^;]*?\bCHIANTI\b.*?\b(?:19|20)\d\d\b(?:\s+[A-Z][a-z]{2,8}\s+\d{1,2}\b)?",
+    re.I | re.S,
+)
+# CHIANTI's processing notes, a part of their own: "K. Dere - minimum branching ratio =
+# 1.00e-05 : 2017 December 06", "File processed with wgfa_tidy by pryoung on 6-Mar-2019"
+_CHIANTI_TOOL_NOTE = re.compile(
+    r"(?:[A-Z]\.\s*)?[A-Za-z]+\s*-\s*minimum\s+branching\s+ratio\s*=.*?(?:19|20)\d\d\b.*"
+    r"|File\s+processed\s+with\s+\w+\s+by\s+\w+\s+on\s+\d{1,2}-[A-Za-z]{3}-(?:19|20)\d\d\W*",
     re.I | re.S,
 )
 _ET_AL = re.compile(r"\bet\s+al\b", re.I)
@@ -176,7 +188,14 @@ def is_database_note(segment: str) -> bool:
     The part names a database whose own papers ``pylamda bib`` adds (LAMDA, EMAA,
     CHIANTI, CDMS, JPL), and without CHIANTI's "produced as part of / for the CHIANTI
     ..." notes it has no year and no "et al.". A part that also names HITRAN, ExoMol or
-    BASECOL is not a note (pylamda has no papers of these):
+    BASECOL is not a note (pylamda has no papers of these). A part that names the NIST
+    Atomic Spectra Database version 2.0 is always a note: its entry is the citation of
+    the database (``"Fuhr, J.R., et al., 1999, \"NIST Atomic Spectra Database\" ver. 2.0"``);
+    the rest of this citation, ``"March 1999. NIST Physical Reference Data"``, is a note too.
+    CHIANTI's processing notes (``"K. Dere - minimum branching ratio = 1.00e-05 : 2017
+    December 06"``, ``"File processed with wgfa_tidy by pryoung on 6-Mar-2019"``) are notes
+    as well. In a part with a CHIANTI note, only a year makes it a paper: "et al." alone
+    (``"comment: The A-values from Daw et al. are ..."``) names a paper cited elsewhere.
 
     * ``"CHIANTI 11.0.2: filename: ar_3.elvlc; Observed energies: ... NIST database"``,
       ``"comment: ...; produced as part of the ... 'CHIANTI' ... collaboration; Peter
@@ -194,9 +213,15 @@ def is_database_note(segment: str) -> bool:
     bool
         True for a database note.
     """
+    if NIST_ASD_2.search(segment) or _NIST_PRD_NOTE.fullmatch(segment.strip()):
+        return True
+    if _CHIANTI_TOOL_NOTE.fullmatch(segment.strip()):
+        return True
     if not _COVERED_DATABASE.search(segment) or _OTHER_DATABASE.search(segment):
         return False
     rest = _CHIANTI_NOTE.sub(" ", segment)
+    if rest != segment:  # a CHIANTI comment: "et al." without a year names a paper cited elsewhere
+        return not YEAR.search(rest)
     return not (YEAR.search(rest) or _ET_AL.search(rest))
 
 

@@ -213,7 +213,7 @@ Options:
    File with the SciX API token (default: ``SCIX_API_TOKEN``, then
    ``~/.config/pylamda/scix_token``).
 ``--no-database-refs``
-   Leave out the database papers (LAMDA, EMAA, CHIANTI, CDMS, JPL).
+   Leave out the database papers (LAMDA, EMAA, CHIANTI, CDMS, JPL, NIST ASD 2.0).
 ``--keys FILE``
    JSON file identifier → key; read and updated, so that keys stay the same.
 ``--no-cache``

@@ -154,12 +154,19 @@ a homepage (``https://physics.nist.gov/...``) does not. A paper has an identifie
 - a DOI or arXiv ID follows the paper, before the next paper.
 
 A part that is only a note of a database is not a paper. It names a database whose own
-papers ``pylamda bib`` adds (LAMDA, EMAA, CHIANTI, CDMS, JPL), and has no year and no
-"et al." after CHIANTI's own notes are removed ("produced as part of the
+papers ``pylamda bib`` adds (LAMDA, EMAA, CHIANTI, CDMS, JPL, NIST ASD 2.0), and has
+no year and no "et al." after CHIANTI's own notes are removed ("produced as part of the
 Arcetri/Cambridge/NRL 'CHIANTI' … collaboration; Peter Young - 3-Jun-2006", "Produced
 for the CHIANTI database v.8 by …, 2013 Jun 23"). Examples: ``spectroscopy from CDMS``,
 ``Ref: JPL``, ``CHIANTI 11.0.2: filename: ar_3.elvlc; Observed energies: … NIST
-database``. A part that also names HITRAN, ExoMol or BASECOL is a paper.
+database``. A part that names the NIST Atomic Spectra Database version 2.0 is always a
+note, also with its year and "et al." (``Fuhr, J.R., et al., 1999, "NIST Atomic Spectra
+Database" ver. 2.0``), and so is the rest of this citation (``March 1999. NIST Physical
+Reference Data``). CHIANTI's processing notes are notes too (``K. Dere - minimum
+branching ratio = 1.00e-05 : 2017 December 06``, ``File processed with wgfa_tidy by
+pryoung on 6-Mar-2019``). In a part with a CHIANTI note, only a year makes it a paper: an
+"et al." alone (``comment: The A-values from Daw et al. are …``) names a paper that is
+cited elsewhere. A part that also names HITRAN, ExoMol or BASECOL is a paper.
 ``CHIANTI 11.0.2: rates: Foster …, 1994, ADNDT 58, 227`` is a paper too.
 
 F03, ``pylamda bib`` (the free-text list), ``pylamda bib --search`` and ``pylamda fix

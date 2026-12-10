@@ -32,7 +32,7 @@ from dataclasses import dataclass, field, replace
 from importlib.resources import files
 from pathlib import Path
 
-from .catalogue import load_catalogue, reference_segments
+from .catalogue import NIST_ASD_2, load_catalogue, reference_segments
 from .model import PYLAMDA_NOTE, LamdaData
 from .reader import read
 from .references import file_reference_text, find_identifiers, level_reference_text, line_reference_text
@@ -58,6 +58,8 @@ CDMS_KEYS: tuple[str, ...] = ("Muller2001", "Muller2005", "Endres2016")
 CDMS_REQUEST = "CDMS: cite the CDMS papers and the original papers of the data of each molecule."
 #: Keys added if a file names JPL: the JPL catalogue paper (decided 2026-11-28).
 JPL_KEYS: tuple[str, ...] = ("Pickett1998",)
+#: Keys added if a file names the NIST Atomic Spectra Database version 2.0 (decided 2026-12-10).
+NIST_ASD_KEYS: tuple[str, ...] = ("Martin1999",)
 #: Key of the first CHIANTI paper, cited for every CHIANTI version
 #: (https://www.chiantidatabase.org/referencing.html).
 CHIANTI_FIRST = "Dere1997"
@@ -102,6 +104,7 @@ _DATABASE_NOTES = {
     "Muller2005": "CDMS database",
     "Endres2016": "CDMS database",
     "Pickett1998": "JPL database",
+    "Martin1999": "NIST Atomic Spectra Database (version 2.0)",
 }
 _ROLE_TEXT = {
     "dataset": "dataset",
@@ -392,6 +395,31 @@ def is_jpl(data: LamdaData) -> bool:
         *_comment_texts(data),
     ]
     return any(re.search(r"\bJPL\b|spec\.jpl\.nasa\.gov", t or "", re.I) for t in texts)
+
+
+def is_nist_asd(data: LamdaData) -> bool:
+    """Whether a data set names the NIST Atomic Spectra Database, version 2.0.
+
+    Parameters
+    ----------
+    data : LamdaData
+        The data.
+
+    Returns
+    -------
+    bool
+        True if one of its texts names it (:data:`~pylamda.catalogue.NIST_ASD_2`), e.g.
+        ``Fuhr, J.R., et al., 1999, "NIST Atomic Spectra Database" ver. 2.0`` in CHIANTI files.
+    """
+    texts = [
+        data.file_reference,
+        data.level_reference,
+        data.line_reference,
+        data.source,
+        *(c.reference for c in data.collisions),
+        *_comment_texts(data),
+    ]
+    return any(NIST_ASD_2.search(t or "") for t in texts)
 
 
 def is_emaa(data: LamdaData) -> bool:
@@ -763,6 +791,8 @@ class BibResult:
         Whether a file names CDMS.
     jpl : bool
         Whether a file names JPL.
+    nist_asd : bool
+        Whether a file names the NIST Atomic Spectra Database version 2.0.
     chianti : list of str or None
         None if no file names CHIANTI; else the CHIANTI versions named (the export then
         holds CHIANTI's request and acknowledgement).
@@ -778,6 +808,7 @@ class BibResult:
     emaa: bool = False
     cdms: bool = False
     jpl: bool = False
+    nist_asd: bool = False
     chianti: list[str] | None = None
     n_files: int = 0
 
@@ -926,6 +957,7 @@ def bibtex(
         emaa=any(is_emaa(d) for d in datas),
         cdms=any(is_cdms(d) for d in datas),
         jpl=any(is_jpl(d) for d in datas),
+        nist_asd=any(is_nist_asd(d) for d in datas),
     )
     for d in datas:
         versions = chianti_versions(d)
@@ -1003,6 +1035,7 @@ def bibtex(
             *(EMAA_KEYS if result.emaa else ()),
             *(CDMS_KEYS if result.cdms else ()),
             *(JPL_KEYS if result.jpl else ()),
+            *(NIST_ASD_KEYS if result.nist_asd else ()),
         ]
         if result.chianti is not None:
             for key in (CHIANTI_FIRST, *(CHIANTI_VERSIONS[v] for v in result.chianti)):
