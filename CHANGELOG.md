@@ -3,6 +3,13 @@
 The changes of the Python package `pylamda`. The VS Code extension has its own changelog
 in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
+## Unreleased
+
+### Added
+
+- `pylamda bib --search` shows its progress (database pages, SciX search of each cited
+  paper) on standard error.
+
 ## 0.2.1 (2026-12-03)
 
 ### Added

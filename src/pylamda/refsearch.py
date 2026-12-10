@@ -29,6 +29,7 @@ import json
 import re
 import sys
 import unicodedata
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -339,14 +340,26 @@ def collect(
     return list(groups.values()), datas
 
 
-def add_hints(groups: list[Group], datas: dict, database: str, lamda_page: str | None, cache: Path | None) -> None:
-    """Hints from the files' comments, the LAMDA molecule page and (EMAA files) the EMAA species page."""
+def add_hints(
+    groups: list[Group],
+    datas: dict,
+    database: str,
+    lamda_page: str | None,
+    cache: Path | None,
+    progress: Callable[[str], None] | None = None,
+) -> None:
+    """Hints from the files' comments, the LAMDA molecule page and (EMAA files) the EMAA species page.
+
+    ``progress`` (optional) is called with a short text before each database page is read.
+    """
     pages: dict[str, list[dict]] = {}
 
     def lamda(molecule: str) -> list[dict]:
         names = [lamda_page] if lamda_page else page_names(molecule)
         for n in names:
             if f"lamda:{n}" not in pages:
+                if progress:
+                    progress(f"reading the LAMDA page {n}")
                 text = _get(f"{LAMDA_URL}{n}.html", cache)
                 pages[f"lamda:{n}"] = page_hints(text, f"LAMDA page {n}") if text else []
             if pages[f"lamda:{n}"]:
@@ -356,6 +369,8 @@ def add_hints(groups: list[Group], datas: dict, database: str, lamda_page: str |
     def emaa(molecule: str) -> list[dict]:
         for n in page_names(molecule):
             if f"emaa:{n}" not in pages:
+                if progress:
+                    progress(f"reading the EMAA page {n}")
                 text = _get(f"{EMAA_URL}details/{n}", cache)
                 pages[f"emaa:{n}"] = page_hints(text, f"EMAA page {n}") if text else []
             if pages[f"emaa:{n}"]:
@@ -442,9 +457,21 @@ def _candidate(group: Group, doc: dict) -> dict:
 _FIELDS = "bibcode,title,author,year,volume,page,doi,pub,doctype,property"
 
 
-def search(groups: list[Group], client: HttpClient, rows: int = 25, keep: int = 5) -> None:
-    """SciX candidates for each group (first author and year), best first, and the proposal."""
-    for g in groups:
+def search(
+    groups: list[Group],
+    client: HttpClient,
+    rows: int = 25,
+    keep: int = 5,
+    progress: Callable[[str], None] | None = None,
+) -> None:
+    """SciX candidates for each group (first author and year), best first, and the proposal.
+
+    ``progress`` (optional) is called with a short text before each group is searched,
+    e.g. ``"SciX search 3/37: CO: Yang et al. (2010)"``.
+    """
+    for k, g in enumerate(groups, 1):
+        if progress:
+            progress(f"SciX search {k}/{len(groups)}: {g.molecule}: {g.segment}")
         # hints with a DOI or an EMAA DOI page: the bibcode from SciX
         for h in g.hints:
             if not h.get("bibcode") and h.get("doi"):
@@ -657,6 +684,7 @@ def search_references(
     cache_dir: Path | None = None,
     catalogue: Catalogue | None = None,
     database: str = "user",
+    progress: Callable[[str], None] | None = None,
 ) -> list[Group]:
     """SciX candidates for the free-text references of files that the catalogue does not know.
 
@@ -677,6 +705,9 @@ def search_references(
         Leave out the papers this catalogue knows.
     database : str, optional
         Label of the files' database in the review file. Default: ``"user"``.
+    progress : callable or None, optional
+        Called with a short text at each step (database page, SciX search of one cited
+        paper), e.g. to show the progress. Default: None.
 
     Returns
     -------
@@ -684,12 +715,14 @@ def search_references(
         The groups with candidates and proposals.
     """
     groups, datas = collect(sources, database, catalogue)
+    if progress:
+        progress(f"{len(groups)} cited papers in {len(datas)} files are not in the catalogue")
     if hints and groups:
-        add_hints(groups, datas, database, None, cache_dir)
+        add_hints(groups, datas, database, None, cache_dir, progress)
     else:
         for g in groups:
             g.hints = [h for h in file_hints(datas[g._path], "comment in the file") if hint_matches(g, h)]  # noqa: SLF001
-    search(groups, client)
+    search(groups, client, progress=progress)
     return groups
 
 

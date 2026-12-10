@@ -230,6 +230,10 @@ Options:
 ``--no-hints``
    ``--search``: do not read the LAMDA/EMAA molecule pages.
 
+``--search`` shows its progress on standard error: the database page it reads and the
+cited paper it searches in SciX (``SciX search 3/37: CO: Yang et al. (2010)``). In a
+terminal this is one status line that changes; otherwise one line per step.
+
 Exit codes:
 
 - 0: done;

@@ -300,6 +300,39 @@ def test_search_references(tmp_path):
     assert len(merged) == 1 and merged[0].decision == "ok"  # the decision is kept
 
 
+def test_search_references_progress(tmp_path):
+    from pylamda.refsearch import search_references
+
+    path = tmp_path / "co.dat"
+    path.write_text(make_lamda(molecule="CO", nlev="3", partner="2 CO + p-H2 ! from Smith 1999 & Jones 2001"))
+    messages = []
+    search_references([path], client=SearchClient(), hints=False, catalogue=load_catalogue(), progress=messages.append)
+    assert messages == [
+        "2 cited papers in 1 files are not in the catalogue",
+        "SciX search 1/2: CO: from Smith 1999",
+        "SciX search 2/2: CO: Jones 2001",
+    ]
+
+
+def test_progress_in_a_terminal(monkeypatch):
+    import io
+
+    from pylamda import cli
+
+    class Tty(io.StringIO):
+        def isatty(self):
+            return True
+
+    stream = Tty()
+    monkeypatch.setattr(cli.sys, "stderr", stream)
+    progress = cli._Progress("x: ")
+    progress("a long message")
+    progress("short")
+    progress.clear()
+    # each message overwrites the last one (padded to its length); clear() blanks the line
+    assert stream.getvalue() == "\rx: a long message" + "\rx: short".ljust(18) + "\r" + " " * 8 + "\r"
+
+
 def test_bib_search_command(tmp_path, monkeypatch, capsys):
     import pylamda.bib as bib
     from pylamda import refsearch
@@ -316,6 +349,7 @@ def test_bib_search_command(tmp_path, monkeypatch, capsys):
     assert captured.out == ""  # only the review file: no BibTeX
     assert "entries" not in captured.err and "without DOI" not in captured.err
     assert "--search: 1 free-text citations searched" in captured.err
+    assert "pylamda bib: --search: SciX search 1/1: CO: Smith 1999\n" in captured.err  # progress, one line each
     assert "-> best candidate 1999ApJ...500..100S" in captured.err
     assert "  1 best candidate, 0 unclear" in captured.err
     assert refsearch.load(review)[0].segment == "Smith 1999"

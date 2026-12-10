@@ -521,6 +521,40 @@ def _compare(args: argparse.Namespace) -> int:
     return 1 if diff else 0
 
 
+class _Progress:
+    """Progress messages on standard error.
+
+    In a terminal, one status line that each message overwrites (cut to the terminal
+    width); otherwise (e.g. redirected to a file), one line per message.
+    """
+
+    def __init__(self, prefix: str) -> None:
+        self.prefix = prefix
+        self.stream = sys.stderr
+        self.tty = self.stream.isatty()
+        self.width = 0  # length of the status line on the screen
+
+    def __call__(self, text: str) -> None:
+        """Show one message."""
+        line = f"{self.prefix}{text}"
+        if not self.tty:
+            print(line, file=self.stream, flush=True)
+            return
+        import shutil
+
+        line = line[: max(shutil.get_terminal_size().columns - 1, 20)]
+        self.stream.write("\r" + line.ljust(self.width))
+        self.stream.flush()
+        self.width = len(line)
+
+    def clear(self) -> None:
+        """Remove the status line (in a terminal), before other output."""
+        if self.tty and self.width:
+            self.stream.write("\r" + " " * self.width + "\r")
+            self.stream.flush()
+            self.width = 0
+
+
 def _bib_search(args: argparse.Namespace, datas: list, token: str | None) -> int:
     """``pylamda bib --search``: SciX candidates into the review file; returns an exit status."""
     import os
@@ -534,6 +568,7 @@ def _bib_search(args: argparse.Namespace, datas: list, token: str | None) -> int
         print("pylamda bib: --search needs a SciX API token (SCIX_API_TOKEN)", file=sys.stderr)
         return 1
     cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "pylamda" / "catalogue"
+    progress = _Progress("pylamda bib: --search: ")
     try:
         groups = search_references(
             datas,
@@ -541,10 +576,14 @@ def _bib_search(args: argparse.Namespace, datas: list, token: str | None) -> int
             hints=not args.no_hints,
             cache_dir=cache,
             catalogue=None if args.no_catalogue else load_catalogue(),
+            progress=progress,
         )
     except BibError as exc:
+        progress.clear()
         print(f"pylamda bib: error: {exc}", file=sys.stderr)
         return 1
+    finally:
+        progress.clear()
     merged = merge_review(groups, Path(args.review))
     print(
         f"pylamda bib: --search: {len(groups)} free-text citations searched; candidates in {args.review} "
