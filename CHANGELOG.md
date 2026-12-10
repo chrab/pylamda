@@ -13,6 +13,11 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
   database entry: `pylamda bib` adds it if a file names it, and the database note is not
   searched as a paper.
 
+### Changed
+
+- Reference catalogue: the reviewed references of the ProDiMo S, CN, Ar III and Ne III
+  files.
+
 ### Fixed
 
 - CHIANTI's processing notes (`K. Dere - minimum branching ratio = … : 2017 December 06`,
