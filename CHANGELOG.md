@@ -3,6 +3,30 @@
 The changes of the Python package `pylamda`. The VS Code extension has its own changelog
 in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
+## Unreleased
+
+### Added
+
+- `pylamda bib --search` shows its progress (database pages, SciX search of each cited
+  paper) on standard error.
+- The NIST Atomic Spectra Database version 2.0 (Martin et al. 1999, `Martin1999`) is a
+  database entry: `pylamda bib` adds it if a file names it, and the database note is not
+  searched as a paper.
+- `pylamda bib`: a comment above each entry (not for the database papers) names the
+  files that cite it; also `BibEntry.files`.
+
+### Changed
+
+- Reference catalogue: the reviewed references of the ProDiMo S, CN, Ar III and Ne III
+  files.
+
+### Fixed
+
+- CHIANTI's processing notes (`K. Dere - minimum branching ratio = … : 2017 December 06`,
+  `File processed with wgfa_tidy by …`) and CHIANTI comments that name a paper only with
+  "et al." are database notes, not papers: F03 does not report them, and `bib --search`
+  does not search them.
+
 ## 0.2.1 (2026-12-03)
 
 ### Added

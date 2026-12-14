@@ -213,7 +213,7 @@ Options:
    File with the SciX API token (default: ``SCIX_API_TOKEN``, then
    ``~/.config/pylamda/scix_token``).
 ``--no-database-refs``
-   Leave out the database papers (LAMDA, EMAA, CHIANTI, CDMS, JPL).
+   Leave out the database papers (LAMDA, EMAA, CHIANTI, CDMS, JPL, NIST ASD 2.0).
 ``--keys FILE``
    JSON file identifier → key; read and updated, so that keys stay the same.
 ``--no-cache``
@@ -229,6 +229,10 @@ Options:
    are kept.
 ``--no-hints``
    ``--search``: do not read the LAMDA/EMAA molecule pages.
+
+``--search`` shows its progress on standard error: the database page it reads and the
+cited paper it searches in SciX (``SciX search 3/37: CO: Yang et al. (2010)``). In a
+terminal this is one status line that changes; otherwise one line per step.
 
 Exit codes:
 

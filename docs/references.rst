@@ -47,7 +47,9 @@ In these texts pylamda looks for DOIs (``https://doi.org/10...``, ``doi:10...``,
 ``10....``), ADS/SciX bibcodes (``https://scixplorer.org/abs/<bibcode>``, ADS links, or
 the bibcode alone) and arXiv IDs (``arXiv:2004.11230``). Every identifier gives one
 entry; entries of the same paper (same bibcode or DOI) are merged. A comment above each
-entry says what it is cited for (``% CO: collision rates with p-H2``).
+entry says what it is cited for (``% CO: collision rates with p-H2``) and, below that,
+in which files (``% file: CO_Lambda.dat``, ``% files: CO_Lambda.dat, 13CO_Lambda.dat``).
+The database papers have no file comment: they are cited by many files.
 
 References given only as free text ("Flower (2001)") are looked up in the reference
 catalogue (below). Those not in it are not guessed: they are listed on standard error
@@ -220,13 +222,17 @@ a file names CDMS                  the CDMS papers: Müller et al. 2001 (``Mulle
                                    (``Endres2016``)
 a file names JPL                   Pickett et al. 1998 (``Pickett1998``), the JPL catalogue
                                    paper
+a file names the NIST Atomic       Martin et al. 1999 (``Martin1999``), the NIST Atomic Spectra
+Spectra Database version 2.0       Database (version 2.0), with the URL of its NIST web page
 =================================  ==========================================================
 
 This follows the citation requests on the LAMDA and EMAA web pages (checked
 2026-11-18) and on the `CHIANTI referencing page
 <https://www.chiantidatabase.org/referencing.html>`_ (checked 2026-11-28); the LAMDA
 status review is added as well. The CDMS and JPL papers are added as decided on 2026-11-28
-(a text or a link that names them: ``cdms.astro.uni-koeln.de``, ``spec.jpl.nasa.gov``). LAMDA also asks to give the date when the database was
+(a text or a link that names them: ``cdms.astro.uni-koeln.de``, ``spec.jpl.nasa.gov``). The NIST Atomic Spectra Database version 2.0 is added as decided on 2026-12-10 (a
+text such as ``"NIST Atomic Spectra Database" ver. 2.0``); other versions are not
+matched. LAMDA also asks to give the date when the database was
 accessed; EMAA and CHIANTI ask for an acknowledgement sentence. These requests are
 written as comments at the top of the BibTeX file. The databases also ask to cite the
 original papers of each file (CHIANTI: for detailed work on a data set): these are the

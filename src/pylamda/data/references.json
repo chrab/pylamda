@@ -1,7 +1,7 @@
 {
  "description": "Reviewed free-text references of LAMDA files (pylamda design document, section 10.1). entries: key -> bibcode, DOI. lookup: one row per place a reference text occurs (text normalised: lower case, punctuation as blanks); key null = reviewed, not in SciX (status 'not in SciX') or not a reference (status 'skip'). Built by tools/catalogue.py.",
  "version": 1,
- "updated": "2026-12-01",
+ "updated": "2026-12-10",
  "entries": {
   "Abrahamsson2007": {
    "bibcode": "2007ApJ...654.1171A",
@@ -46,6 +46,11 @@
   "Bosman2017": {
    "bibcode": "2017A&A...601A..36B",
    "doi": "10.1051/0004-6361/201629946",
+   "reviewed": true
+  },
+  "Brown1994": {
+   "bibcode": "1994ApJ...431L.147B",
+   "doi": "10.1086/187494",
    "reviewed": true
   },
   "Bruderer2015": {
@@ -251,6 +256,11 @@
   "Kelleher1999": {
    "bibcode": "1999PhST...83..158K",
    "doi": "10.1238/Physica.Topical.083a00158",
+   "reviewed": true
+  },
+  "Klisch1995": {
+   "bibcode": "1995A&A...304L...5K",
+   "doi": null,
    "reviewed": true
   },
   "Klos2007": {
@@ -861,9 +871,39 @@
    "file": "ArIII_Chianti_Lamda.dat",
    "role": "lines",
    "partner": null,
+   "text": "a values chianti 11 0 2 filename ar_3 wgfa observed energies ver 3 0 3 of the online nist database http physics nist gov physrefdata asd index html a values biemont e & hansen j e 1986 physica scripta 34 116",
+   "key": "Biemont1986",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
    "text": "chianti 11 0 2 filename ar_3 wgfa a values biemont e & hansen j e 1986 physica scripta 34 116",
    "key": "Biemont1986",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "file processed with wgfa_tidy by pryoung on 31 may 2023",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "file processed with wgfa_tidy by pryoung on 6 mar 2019",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -901,9 +941,39 @@
    "file": "ArIII_Chianti_Lamda_plusH.dat",
    "role": "lines",
    "partner": null,
+   "text": "a values chianti 11 0 2 filename ar_3 wgfa observed energies ver 3 0 3 of the online nist database http physics nist gov physrefdata asd index html a values biemont e & hansen j e 1986 physica scripta 34 116",
+   "key": "Biemont1986",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
    "text": "chianti 11 0 2 filename ar_3 wgfa a values biemont e & hansen j e 1986 physica scripta 34 116",
    "key": "Biemont1986",
    "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "file processed with wgfa_tidy by pryoung on 31 may 2023",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ar++",
+   "file": "ArIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "file processed with wgfa_tidy by pryoung on 6 mar 2019",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -1313,6 +1383,16 @@
    "partner": "e",
    "text": "rates from allison & dalgarno 1971 a&a 13 331 for n 1 0 and n 2 0 born approximation for other transitions",
    "key": "Allison1971",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "CN",
+   "file": "CN_Lambda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "v 0 from constants of klisch et al 1995",
+   "key": "Klisch1995",
    "status": "found"
   },
   {
@@ -2221,6 +2301,26 @@
    "file": "NeIII_Chianti_Lamda.dat",
    "role": "lines",
    "partner": null,
+   "text": "a values chianti 11 0 2 filename ne_3 wgfa observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "a values transitions 2 5 4 5 daw a parkinson w h smith p l calamai a g 2000 apj 533 179",
+   "key": "Daw2000",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
    "text": "chianti 11 0 2 filename ne_3 wgfa a values transitions 2 5 4 5 daw a parkinson w h smith p l calamai a g 2000 apj 533 179",
    "key": "Daw2000",
    "status": "found"
@@ -2234,6 +2334,26 @@
    "text": "comment the a values from daw et al are experimentally determined and have accuracies of + 9 2 5 and + 7 4 5 produced as part of the arcetri cambridge nrl chianti atomic data base collaboration e landi feb 2004",
    "key": null,
    "status": "not in SciX"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "file processed with wgfa_tidy by pryoung on 31 may 2023",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "file processed with wgfa_tidy by pryoung on 6 mar 2019",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -2341,6 +2461,26 @@
    "file": "NeIII_Chianti_Lamda_plusH.dat",
    "role": "lines",
    "partner": null,
+   "text": "a values chianti 11 0 2 filename ne_3 wgfa observed energy levels fuhr j r et al 1999 nist atomic spectra database ver 2 0",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "a values transitions 2 5 4 5 daw a parkinson w h smith p l calamai a g 2000 apj 533 179",
+   "key": "Daw2000",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
    "text": "chianti 11 0 2 filename ne_3 wgfa a values transitions 2 5 4 5 daw a parkinson w h smith p l calamai a g 2000 apj 533 179",
    "key": "Daw2000",
    "status": "found"
@@ -2354,6 +2494,26 @@
    "text": "comment the a values from daw et al are experimentally determined and have accuracies of + 9 2 5 and + 7 4 5 produced as part of the arcetri cambridge nrl chianti atomic data base collaboration e landi feb 2004",
    "key": null,
    "status": "not in SciX"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "file processed with wgfa_tidy by pryoung on 31 may 2023",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "Ne++",
+   "file": "NeIII_Chianti_Lamda_plusH.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "file processed with wgfa_tidy by pryoung on 6 mar 2019",
+   "key": null,
+   "status": "skip"
   },
   {
    "database": "prodimo",
@@ -2883,6 +3043,26 @@
    "partner": "ID 0",
    "text": "+ e collision rates hm89",
    "key": "Hollenbach1989",
+   "status": "found"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "S",
+   "file": "S_Lambda.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "nist",
+   "key": null,
+   "status": "skip"
+  },
+  {
+   "database": "prodimo",
+   "molecule": "S",
+   "file": "S_Lambda.dat",
+   "role": "lines",
+   "partner": null,
+   "text": "brown et al 1994 apj 431 l147 first two nist last",
+   "key": "Brown1994",
    "status": "found"
   },
   {
