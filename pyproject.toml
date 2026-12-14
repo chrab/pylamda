@@ -81,9 +81,20 @@ platforms = ["linux-64", "osx-64", "osx-arm64"]
 [tool.pixi.feature.fortran.dependencies]
 gfortran = "*"
 
+# Node.js only in the environment "vscode", for the VS Code extension in vscode/ (no Python).
+# Same Node.js version and npm/vsce commands as the publish-vscode-*.yml workflows.
+[tool.pixi.feature.vscode.dependencies]
+nodejs = "22.*"
+
+[tool.pixi.feature.vscode.tasks]
+vscode-install = { cmd = "npm ci", cwd = "vscode", description = "Install the npm packages of the VS Code extension" }
+vscode-test = { cmd = "npm test", cwd = "vscode", depends-on = ["vscode-install"], description = "Compile the VS Code extension and run its unit tests" }
+vscode-package = { cmd = "npx --yes @vscode/vsce package", cwd = "vscode", depends-on = ["vscode-install"], description = "Build the VS Code extension package vscode/lamda-<version>.vsix" }
+
 [tool.pixi.environments]
 default = { features = ["dev"], solve-group = "default" }
 fortran = { features = ["dev", "fortran"], solve-group = "default" }
+vscode = { features = ["vscode"], no-default-feature = true }
 
 [tool.pixi.tasks]
 test = { cmd = "pytest", description = "Run the tests (add --cov, --online, --corpus DIR)" }
