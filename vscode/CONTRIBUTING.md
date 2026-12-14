@@ -23,9 +23,14 @@ Build a package with `npx @vscode/vsce package` and install it with
 
 ## Releases
 
-Set the version in `package.json`, add it to `CHANGELOG.md`, commit and push. Then publish a
-GitHub release with the tag `extension-v<version>` (not as the latest release, which is the
-Python package). The workflows `publish-vscode-marketplace.yml` and
+The extension has the version of the Python package. Set it only in `pyproject.toml`
+(repository root), then run `pixi run version-sync`: it writes the version into
+`package.json` and `package-lock.json`. A test (`tests/test_version_sync.py`) fails if the
+versions differ. A Python pre-release (`0.3.0b1`) is not a valid extension version: the
+extension then keeps its version, and the test is skipped.
+
+Add the version to `CHANGELOG.md`, commit and push. Then publish a GitHub release with the
+tag `extension-v<version>` (not as the latest release, which is the Python package). The workflows `publish-vscode-marketplace.yml` and
 `publish-vscode-openvsx.yml` publish it after approval.
 
 ## Code layout

@@ -20,6 +20,9 @@ Follow the LAMDA standard strictly (<https://home.strw.leidenuniv.nl/~moldata/mo
   extra). gfortran only in the environment `fortran`: `pixi run -e fortran test`.
   Node.js 22 only in the environment `vscode` (no Python): `pixi run vscode-test`,
   `pixi run vscode-package` (VS Code extension in `vscode/`, see its CONTRIBUTING.md).
+- Version: set only in `pyproject.toml`; `pixi run version-sync` (`tools/version_sync.py`)
+  copies it into `vscode/package.json` and `package-lock.json`. `tests/test_version_sync.py`
+  fails if they differ (skipped for a Python pre-release, which the Marketplace refuses).
 - conda environment: `PYLAMDA`, defined in `environment.yml` (Python 3.12; numpy,
   requests, pytest, ruff, gfortran, python-build, Sphinx and extensions).
   pylamda itself is installed with `pip install --no-deps -e .`, so that conda keeps all
