@@ -154,7 +154,9 @@ Releases
 --------
 
 ``.github/workflows/publish.yml`` publishes a release. Set the version in
-``pyproject.toml``, commit, then push a tag with the same version:
+``pyproject.toml``, run ``pixi run version-sync`` (it gives the VS Code extension in
+``vscode/`` the same version; skip it for a pre-release), commit, then push a tag with the
+same version:
 
 .. code-block:: bash
 
