@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.2.1 (unreleased)
+## 0.2.2 (2026-12-14)
 
-- The extension now has the version of the Python package pylamda (0.2.1).
+- The extension now has the version of the Python package pylamda (0.2.2).
 
 ## 0.1.1 (2026-12-01)
 
