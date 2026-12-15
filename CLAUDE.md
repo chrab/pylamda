@@ -48,3 +48,9 @@ pixi run docs           # sphinx-build -W -b html docs docs/_build/html
 - Type annotations everywhere; NumPy-style docstrings for all public functions.
 - ruff for formatting and linting, line length 120 (set in `pyproject.toml`).
 - Tests for every new function and every issue code (pytest, synthetic files).
+
+## Claude skill
+
+`skills/pylamda/SKILL.md` tells Claude how to *use* pylamda in other projects (link the
+folder into `~/.claude/skills/`). Update it when a CLI command, option or public function
+that it names changes. It is not part of the sdist.
