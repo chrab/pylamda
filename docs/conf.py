@@ -48,6 +48,7 @@ intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
     "numpy": ("https://numpy.org/doc/stable/", None),
 }
+intersphinx_timeout = 10  # [s] per inventory; the default (none) can hang the build
 
 # --- Markdown (docs/design.md) ---
 myst_heading_anchors = 3
