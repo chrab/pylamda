@@ -53,15 +53,15 @@ references, `P` physics heuristics. `pylamda check --list-codes` explains each o
 ```python
 import pylamda
 
-data = pylamda.read("co.dat")                  # LamdaData; reader issues in data.issues
-issues = pylamda.verify(data)                  # list[Issue]: code, severity, message, line
+data = pylamda.read("co.dat")  # LamdaData; reader issues in data.issues
+issues = pylamda.verify(data)  # list[Issue]: code, severity, message, line
 new, rec = pylamda.scale_partner(data, "p-H2", 1.2)
 target, source = pylamda.read("oatom.dat"), pylamda.read("o_chianti.dat")
-new, rec = pylamda.add_partner(target, source, "e")   # rec: level_map, n_transitions, max_energy_difference
+new, rec = pylamda.add_partner(target, source, "e")  # rec: level_map, n_transitions, max_energy_difference
 new, rec = pylamda.drop_partner(data, "He")
-fixed, records = pylamda.fix(data)             # unambiguous fixes, records say what changed
+fixed, records = pylamda.fix(data)  # unambiguous fixes, records say what changed
 diff = pylamda.compare("old.dat", "new.dat")
-pylamda.write(new, "out.dat")                  # normalised layout
+pylamda.write(new, "out.dat")  # normalised layout
 ```
 
 `LamdaData`: `molecule`, `mass`, `level_energy` [cm-1], `level_g`, `level_quanta`,
