@@ -3,6 +3,13 @@
 The changes of the Python package `pylamda`. The VS Code extension has its own changelog
 in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
+## Unreleased
+
+### Added
+
+- Claude skill `skills/pylamda/SKILL.md` for using pylamda from Claude Code in other
+  projects (link the folder into `~/.claude/skills/`).
+
 ## 0.2.2 (2026-12-14)
 
 ### Added
