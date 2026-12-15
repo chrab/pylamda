@@ -5,6 +5,8 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
 ## Unreleased
 
+## 0.2.3 (2026-12-15)
+
 ### Added
 
 - Claude skill `skills/pylamda/SKILL.md` for using pylamda from Claude Code in other
