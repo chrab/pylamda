@@ -5251,6 +5251,258 @@
    "comment": ""
   },
   {
+   "key": "CH+|h2 scaled from he ch+ rates by turpin et al 2010",
+   "molecule": "CH+",
+   "segment": "H2   scaled from He-CH+ rates by Turpin et al (2010)",
+   "normalised": "h2 scaled from he ch+ rates by turpin et al 2010",
+   "uses": [
+    {
+     "id": "lamda/ch+.dat/collisions/H2",
+     "database": "lamda",
+     "file": "ch+.dat",
+     "role": "collisions",
+     "partner": "H2",
+     "named": null,
+     "text": "H2   scaled from He-CH+ rates by Turpin et al (2010)"
+    }
+   ],
+   "first_author": "Turpin",
+   "authors": [],
+   "year": 2010,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [
+    {
+     "source": "LAMDA page CH+",
+     "text": "Turpin et al (2010)",
+     "bibcode": "2010A&A...511A..28T",
+     "doi": null,
+     "url": null
+    }
+   ],
+   "query": "author:\"^Turpin\" year:2010",
+   "candidates": [
+    {
+     "bibcode": "2010A&A...511A..28T",
+     "score": 0.95,
+     "why": "first author, CH+ in title, refereed, journal article, named by a hint",
+     "title": "Rotational excitation and de-excitation of CH<SUP>+</SUP> molecules by <SUP>4</SUP>He atoms",
+     "authors": "Turpin, F.; Stoecklin, T.; Voronin, A.",
+     "pub": "Astronomy and Astrophysics 511, A28",
+     "doi": "10.1051/0004-6361/200912744"
+    },
+    {
+     "bibcode": "2010OExpr..18..244T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Conformal mappings to achieve simple material parameters for transformation optics devices",
+     "authors": "Turpin, Jeremiah P.; Massoud, Ayah T.; Jiang, Zhi Hao; Werner, Pingjuan L. et al.",
+     "pub": "Optics Express 18, 244",
+     "doi": "10.1364/OE.18.000244"
+    },
+    {
+     "bibcode": "2010ESPL...35.1418T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Numerical modelling of aeolian erosion over rough surfaces",
+     "authors": "Turpin, C.; Badr, T.; Harion, J.-L.",
+     "pub": "Earth Surface Processes and Landforms 35, 1418",
+     "doi": "10.1002/esp.1980"
+    },
+    {
+     "bibcode": "2010JChPh.132u4305T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "The interaction of MnH(X <SUP>7</SUP>Σ<SUP>+</SUP>) with He: Ab initio potential energy surface and bound states",
+     "authors": "Turpin, Florence; Halvick, Philippe; Stoecklin, Thierry",
+     "pub": "Journal of Chemical Physics 132, 214305",
+     "doi": "10.1063/1.3432762"
+    },
+    {
+     "bibcode": "2010EFM....10..677T",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Effect of the topography of an industrial site on dust emissions from open storage yards",
+     "authors": "Turpin, C.; Harion, J.-L.",
+     "pub": "Environmental Fluid Mechanics 10, 677",
+     "doi": "10.1007/s10652-010-9170-3"
+    }
+   ],
+   "proposal": "2010A&A...511A..28T",
+   "proposal_reason": "named by: LAMDA page CH+",
+   "decision": "2010A&A...511A..28T",
+   "comment": ""
+  },
+  {
+   "key": "CH+|h faure et al 2017",
+   "molecule": "CH+",
+   "segment": "H   (Faure et al 2017)",
+   "normalised": "h faure et al 2017",
+   "uses": [
+    {
+     "id": "lamda/ch+.dat/collisions/H",
+     "database": "lamda",
+     "file": "ch+.dat",
+     "role": "collisions",
+     "partner": "H",
+     "named": null,
+     "text": "H   (Faure et al 2017)"
+    }
+   ],
+   "first_author": "Faure",
+   "authors": [],
+   "year": 2017,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [
+    {
+     "source": "LAMDA page CH+",
+     "text": "Faure et al (2017)",
+     "bibcode": "2017MNRAS.469..612F",
+     "doi": null,
+     "url": null
+    }
+   ],
+   "query": "author:\"^Faure\" year:2017",
+   "candidates": [
+    {
+     "bibcode": "2017MNRAS.469..612F",
+     "score": 0.95,
+     "why": "first author, CH+ in title, refereed, journal article, named by a hint",
+     "title": "State-to-state chemistry and rotational excitation of CH<SUP>+</SUP> in photon-dominated regions",
+     "authors": "Faure, A.; Halvick, P.; Stoecklin, T.; Honvault, P. et al.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 469, 612",
+     "doi": "10.1093/mnras/stx892"
+    },
+    {
+     "bibcode": "2017JAESc.141....1F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Tectonics and geodynamics of South China: An introductory note",
+     "authors": "Faure, Michel; Chen, Yan; Feng, Zhuohai; Shu, Liangshu et al.",
+     "pub": "Journal of Asian Earth Sciences 141, 1",
+     "doi": "10.1016/j.jseaes.2016.11.031"
+    },
+    {
+     "bibcode": "2017MSSP...94..180F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Empirical and fully Bayesian approaches for the identification of vibration sources from transverse displacement measure",
+     "authors": "Faure, Charly; Ablitzer, Frédéric; Antoni, Jérôme; Pézerat, Charles",
+     "pub": "Mechanical Systems and Signal Processing 94, 180",
+     "doi": "10.1016/j.ymssp.2017.02.023"
+    },
+    {
+     "bibcode": "2017EnvHe..16...15F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Accuracy of two geocoding methods for geographic information system-based exposure assessment in epidemiological studies",
+     "authors": "Faure, Elodie; Danjou, Aurélie M. N.; Clavel-Chapelon, Françoise; Boutron-Ruault, Marie-Christine et al.",
+     "pub": "Environmental Health 16, 15",
+     "doi": "10.1186/s12940-017-0217-5"
+    },
+    {
+     "bibcode": "2017ExFl...58..146F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Aerodynamic features of a two-airfoil arrangement",
+     "authors": "Faure, Thierry M.; Hétru, Laurent; Montagnier, Olivier",
+     "pub": "Experiments in Fluids 58, 146",
+     "doi": "10.1007/s00348-017-2429-4"
+    }
+   ],
+   "proposal": "2017MNRAS.469..612F",
+   "proposal_reason": "named by: LAMDA page CH+",
+   "decision": "2017MNRAS.469..612F",
+   "comment": ""
+  },
+  {
+   "key": "CH+|electrons faure et al 2017",
+   "molecule": "CH+",
+   "segment": "electrons   (Faure et al 2017)",
+   "normalised": "electrons faure et al 2017",
+   "uses": [
+    {
+     "id": "lamda/ch+.dat/collisions/e",
+     "database": "lamda",
+     "file": "ch+.dat",
+     "role": "collisions",
+     "partner": "e",
+     "named": null,
+     "text": "electrons   (Faure et al 2017)"
+    }
+   ],
+   "first_author": "Faure",
+   "authors": [],
+   "year": 2017,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [
+    {
+     "source": "LAMDA page CH+",
+     "text": "Faure et al (2017)",
+     "bibcode": "2017MNRAS.469..612F",
+     "doi": null,
+     "url": null
+    }
+   ],
+   "query": "author:\"^Faure\" year:2017",
+   "candidates": [
+    {
+     "bibcode": "2017MNRAS.469..612F",
+     "score": 0.95,
+     "why": "first author, CH+ in title, refereed, journal article, named by a hint",
+     "title": "State-to-state chemistry and rotational excitation of CH<SUP>+</SUP> in photon-dominated regions",
+     "authors": "Faure, A.; Halvick, P.; Stoecklin, T.; Honvault, P. et al.",
+     "pub": "Monthly Notices of the Royal Astronomical Society 469, 612",
+     "doi": "10.1093/mnras/stx892"
+    },
+    {
+     "bibcode": "2017JAESc.141....1F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Tectonics and geodynamics of South China: An introductory note",
+     "authors": "Faure, Michel; Chen, Yan; Feng, Zhuohai; Shu, Liangshu et al.",
+     "pub": "Journal of Asian Earth Sciences 141, 1",
+     "doi": "10.1016/j.jseaes.2016.11.031"
+    },
+    {
+     "bibcode": "2017MSSP...94..180F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Empirical and fully Bayesian approaches for the identification of vibration sources from transverse displacement measure",
+     "authors": "Faure, Charly; Ablitzer, Frédéric; Antoni, Jérôme; Pézerat, Charles",
+     "pub": "Mechanical Systems and Signal Processing 94, 180",
+     "doi": "10.1016/j.ymssp.2017.02.023"
+    },
+    {
+     "bibcode": "2017EnvHe..16...15F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Accuracy of two geocoding methods for geographic information system-based exposure assessment in epidemiological studies",
+     "authors": "Faure, Elodie; Danjou, Aurélie M. N.; Clavel-Chapelon, Françoise; Boutron-Ruault, Marie-Christine et al.",
+     "pub": "Environmental Health 16, 15",
+     "doi": "10.1186/s12940-017-0217-5"
+    },
+    {
+     "bibcode": "2017ExFl...58..146F",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Aerodynamic features of a two-airfoil arrangement",
+     "authors": "Faure, Thierry M.; Hétru, Laurent; Montagnier, Olivier",
+     "pub": "Experiments in Fluids 58, 146",
+     "doi": "10.1007/s00348-017-2429-4"
+    }
+   ],
+   "proposal": "2017MNRAS.469..612F",
+   "proposal_reason": "named by: LAMDA page CH+",
+   "decision": "2017MNRAS.469..612F",
+   "comment": ""
+  },
+  {
    "key": "13CO|from flower 2001",
    "molecule": "13CO",
    "segment": "from Flower (2001)",
@@ -12645,6 +12897,64 @@
    "proposal_reason": "",
    "decision": "skip",
    "comment": ""
+  },
+  {
+   "key": "CH+|rotation spectrum from cdms version april 2010",
+   "molecule": "CH+",
+   "segment": "rotation spectrum from CDMS, version April 2010",
+   "normalised": "rotation spectrum from cdms version april 2010",
+   "uses": [
+    {
+     "id": "lamda/ch+.dat/levels",
+     "database": "lamda",
+     "file": "ch+.dat",
+     "role": "levels",
+     "partner": null,
+     "named": null,
+     "text": "rotation spectrum from CDMS, version April 2010"
+    }
+   ],
+   "first_author": "April",
+   "authors": [],
+   "year": 2010,
+   "bibstem": null,
+   "volume": null,
+   "page": null,
+   "hints": [],
+   "query": "author:\"^April\" year:2010",
+   "candidates": [
+    {
+     "bibcode": "2010OExpr..1822128A",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "4π Focusing of TM_01 beams under nonparaxial conditions",
+     "authors": "April, Alexandre; Piché, Michel",
+     "pub": "Optics Express 18, 22128",
+     "doi": "10.1364/OE.18.022128"
+    },
+    {
+     "bibcode": "2010JOSAA..27...76A",
+     "score": 0.25,
+     "why": "first author, refereed, journal article",
+     "title": "Power carried by a nonparaxial TM beam",
+     "authors": "April, Alexandre",
+     "pub": "Journal of the Optical Society of America A 27, 76",
+     "doi": "10.1364/JOSAA.27.000076"
+    },
+    {
+     "bibcode": "2010quat.conf...66A",
+     "score": 0.1,
+     "why": "first author",
+     "title": "Studying Supply and Demand of Software Maintenance and Evolution Services",
+     "authors": "April, Alain",
+     "pub": "2010 Seventh International Conference on the Quality of Information and Communications Technology , 66",
+     "doi": "10.1109/QUATIC.2010.65"
+    }
+   ],
+   "proposal": null,
+   "proposal_reason": "",
+   "decision": "2010A&A...514L...6M",
+   "comment": "CDMS entry 013503 (Apr. 2010) documentation cites Mueller 2010, A&A 514, L6"
   },
   {
    "key": "O|peter young 20 sep 2011 updated fits for 2 3 and 4 5 transitions",

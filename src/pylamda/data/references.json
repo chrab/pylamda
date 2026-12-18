@@ -1,7 +1,7 @@
 {
  "description": "Reviewed free-text references of LAMDA files (pylamda design document, section 10.1). entries: key -> bibcode, DOI. lookup: one row per place a reference text occurs (text normalised: lower case, punctuation as blanks); key null = reviewed, not in SciX (status 'not in SciX') or not a reference (status 'skip'). Built by tools/catalogue.py.",
  "version": 1,
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "entries": {
   "Abrahamsson2007": {
    "bibcode": "2007ApJ...654.1171A",
@@ -146,6 +146,11 @@
   "Faure2008": {
    "bibcode": "2008A&A...492..257F",
    "doi": "10.1051/0004-6361:200810717",
+   "reviewed": true
+  },
+  "Faure2017": {
+   "bibcode": "2017MNRAS.469..612F",
+   "doi": "10.1093/mnras/stx892",
    "reviewed": true
   },
   "Flower1977": {
@@ -353,6 +358,11 @@
    "doi": "10.1063/1.1734182",
    "reviewed": true
   },
+  "Muller2010": {
+   "bibcode": "2010A&A...514L...6M",
+   "doi": "10.1051/0004-6361/201014398",
+   "reviewed": true
+  },
   "Neufeld1994": {
    "bibcode": "1994ApJ...428..170N",
    "doi": "10.1086/174230",
@@ -426,6 +436,11 @@
   "Turner1992": {
    "bibcode": "1992ApJ...399..114T",
    "doi": "10.1086/171908",
+   "reviewed": true
+  },
+  "Turpin2010": {
+   "bibcode": "2010A&A...511A..28T",
+   "doi": "10.1051/0004-6361/200912744",
    "reviewed": true
   },
   "Varambhia2009": {
@@ -583,6 +598,46 @@
    "partner": null,
    "text": "theoretical energies zatsarinny o & tayal s s 2003 apjs 148 575",
    "key": "Zatsarinny2003",
+   "status": "found"
+  },
+  {
+   "database": "lamda",
+   "molecule": "CH+",
+   "file": "ch+.dat",
+   "role": "collisions",
+   "partner": "H",
+   "text": "h faure et al 2017",
+   "key": "Faure2017",
+   "status": "found"
+  },
+  {
+   "database": "lamda",
+   "molecule": "CH+",
+   "file": "ch+.dat",
+   "role": "collisions",
+   "partner": "H2",
+   "text": "h2 scaled from he ch+ rates by turpin et al 2010",
+   "key": "Turpin2010",
+   "status": "found"
+  },
+  {
+   "database": "lamda",
+   "molecule": "CH+",
+   "file": "ch+.dat",
+   "role": "collisions",
+   "partner": "e",
+   "text": "electrons faure et al 2017",
+   "key": "Faure2017",
+   "status": "found"
+  },
+  {
+   "database": "lamda",
+   "molecule": "CH+",
+   "file": "ch+.dat",
+   "role": "levels",
+   "partner": null,
+   "text": "rotation spectrum from cdms version april 2010",
+   "key": "Muller2010",
    "status": "found"
   },
   {
