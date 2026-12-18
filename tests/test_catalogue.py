@@ -271,6 +271,23 @@ def test_fix_add_refs_only_place_or_molecule(tmp_path):
     assert pylamda.patch(path, add_refs=True)[1] == []
 
 
+def test_fix_add_refs_inserts_after_the_reviewed_paper(tmp_path):
+    """The review file names the paper: the link goes after it, also with another year (a preprint)."""
+    from pylamda.refsearch import Group, Use, save
+
+    ref = "rates computed in 1999 by the Paris group; Smith et al. (2001)"
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda(molecule="X", nlev="3", partner=f"2 X + p-H2 ! {ref}"))
+    use = Use("user/x.dat/collisions/p-H2#1", "user", "x.dat", "collisions", "p-H2", None, ref)
+    review = tmp_path / "review.json"
+    paris = "rates computed in 1999 by the Paris group"
+    save([Group(f"X|{normalise(paris)}", "X", paris, normalise(paris), [use], decision="2000ApJ...500..100X")], review)
+    text, log = pylamda.patch(path, add_refs=review)
+    link = "https://scixplorer.org/abs/2000ApJ...500..100X"
+    assert f"! rates computed in 1999 by the Paris group {link}; Smith et al. (2001)\n" in text
+    assert [r.warning for r in log] == [""]
+
+
 def test_fix_add_refs_from_a_review_file(tmp_path):
     from pylamda.refsearch import Group, Use, save
 

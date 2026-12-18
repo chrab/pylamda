@@ -748,8 +748,11 @@ def _fix_one(name: str, args: argparse.Namespace, options: dict, prefix: str) ->
             target.write_bytes(text.encode("utf-8"))
     else:
         write(data, name if args.in_place else args.output)
-    for r in log:
-        print(f"{prefix}fixed: {r.code} {r.message}", file=sys.stderr)
+    for r in log:  # a change that does not fix the issue is a warning (check reports it again below)
+        if r.warning:
+            print(f"pylamda fix: {prefix}warning: {r.code} {r.message}, but {r.warning}", file=sys.stderr)
+        else:
+            print(f"{prefix}fixed: {r.code} {r.message}", file=sys.stderr)
     if not log:
         print(f"pylamda fix: {prefix}nothing to fix with these options", file=sys.stderr)
     # fixable issues that need an option (the fixed file read back: its line numbers tell the targets)

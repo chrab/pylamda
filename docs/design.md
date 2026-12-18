@@ -701,6 +701,14 @@ data, log = pylamda.add_reference(data, "p-H2", bibcode="2010ApJ...718.1062Y")
   line after `Ref:`. All readers ignore that text, so the data are read the same.
 - Patch mode changes only these lines. The fix adds a note line, as all fixes do.
 - An identifier already in the text is not added again.
+- Fix and check agree (2026-12-18): if no cited paper takes the appended identifier
+  (the rule of F03: a bibcode counts by year and initial, other identifiers by
+  position), it is inserted after the paper it names: the paper of the catalogue or
+  review file (`--add-refs`), else the only free paper with the bibcode's year (any
+  free paper for a DOI or arXiv ID), if that paper occurs once in the text and on the
+  count/partner line or line 1. Otherwise it stays appended and the record has a
+  `warning` ("F03 remains: ..."); `pylamda fix` prints it as a warning, not as
+  "fixed".
 
 ## 11. Relation to astrolinedata and TEST_LAMDA_FILES
 

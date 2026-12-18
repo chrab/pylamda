@@ -41,7 +41,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .catalogue import load_catalogue, normalise
+from .catalogue import load_catalogue, normalise, parse
 from .issues import LamdaReadError
 from .model import PARTNER_IDS, PYLAMDA_NOTE, LamdaData, SourceMap, partner_name, pylamda_note
 from .reader import read_string
@@ -79,11 +79,15 @@ class FixRecord:
         What was changed.
     count : int
         Number of items changed.
+    warning : str
+        Why the issue remains although the change was made; empty if it is fixed. A
+        reference fix warns when no cited paper takes the identifier (F03 remains).
     """
 
     code: str
     message: str
     count: int = 1
+    warning: str = ""
 
     def note(self) -> str:
         """The note line written to the file (``! pylamda 0.1.0 fix: C02 ...``)."""
@@ -480,40 +484,118 @@ def _add_reference(data: LamdaData, doc: _Doc | None, target: str, identifier: s
     _append_to_block(data, doc, blocks[0], key, text, log)
 
 
+#: The warning of a reference fix whose identifier no cited paper takes (check and fix agree).
+REF_NOT_TAKEN = (
+    "F03 remains: no cited paper of the text takes it (a bibcode counts for the paper with its year and "
+    "first-author initial, or after a paper whose author is not recognised; a DOI or arXiv ID for the "
+    "paper before it)"
+)
+
+
+def _set_reference(data: LamdaData, target: int | str | None, value: str) -> None:
+    """Set the reference text of a target: ``"file"``, None (levels), ``"lines"`` or a block."""
+    if target == "file":
+        data.file_reference = value
+    elif target is None:
+        data.level_reference = value
+    elif target == "lines":
+        data.line_reference = value
+    else:
+        data.collisions[target] = replace(data.collisions[target], reference=value)
+
+
+def _free_parts(data: LamdaData, target: int | str | None) -> list[str]:
+    """The cited papers of a target without an identifier (the rule of F03)."""
+    return [seg for b, _, _, seg in _free_papers(data) if b == target]
+
+
+def _place_identifier(
+    data: LamdaData, target: int | str | None, ident: str, text: str, line: str | None, part: str | None
+) -> tuple[str, str | None, str]:
+    """Add an identifier to the reference text of a target, where check counts it.
+
+    The identifier (``text``) is appended at the end. If no cited paper takes it there,
+    it is inserted after the paper it names: ``part`` (from the catalogue or a review
+    file), else the only paper without an identifier that has the year of the bibcode
+    (any year for a DOI or arXiv ID). The paper must occur once in the reference text and
+    in ``line``, the file line that holds the text as is (None: no file). If no paper
+    takes it, it stays appended, with a warning.
+
+    Returns (the new reference text, the paper it was inserted after or None, the warning).
+    The reference of ``data`` is set to the new text.
+    """
+    old = {"file": data.file_reference, None: data.level_reference, "lines": data.line_reference}.get(
+        target, data.collisions[target].reference if isinstance(target, int) else ""
+    )
+    free = _free_parts(data, target)
+    if part is not None:
+        after = [part] if part in free else []
+    elif ident.startswith("bibcode:"):
+        after = [seg for seg in free if str(parse(seg)["year"]) == ident[8:12]]
+    else:
+        after = free
+    options = [(f"{old} {text}".strip(), None)]
+    if len(after) == 1 and old.count(after[0]) == 1 and (line is None or line.count(after[0]) == 1):
+        at = old.index(after[0]) + len(after[0])
+        options.append((f"{old[:at]} {text}{old[at:]}", after[0]))
+    for new, seg in options:
+        _set_reference(data, target, new)
+        if len(_free_parts(data, target)) < len(free):
+            return new, seg, ""
+    _set_reference(data, target, options[0][0])
+    return options[0][0], None, REF_NOT_TAKEN
+
+
+def _insert_after(line: str, part: str, text: str) -> str:
+    """A line with ``text`` inserted after the first occurrence of ``part``."""
+    at = line.index(part) + len(part)
+    return f"{line[:at]} {text}{line[at:]}"
+
+
+def _source_line(data: LamdaData, number: int | None) -> str | None:
+    """The text of a line of the file the data were read from (None without a file)."""
+    smap = data.source_map
+    return smap.raw[number - 1] if smap is not None and number else None
+
+
 def _append_to_file(
-    data: LamdaData, doc: _Doc | None, key: str, text: str, log: list[FixRecord], how: str = ""
+    data: LamdaData, doc: _Doc | None, key: str, text: str, log: list[FixRecord], how: str = "", part: str | None = None
 ) -> None:
-    """Append an identifier (as ``text``) to the file reference on line 1, unless it is there."""
+    """Add an identifier (as ``text``) to the file reference on line 1, unless it is there."""
     if key in (i.lower() for i in find_identifiers(data.file_reference)):
         return
-    data.file_reference = f"{data.file_reference} {text}".strip()
+    _, seg, warning = _place_identifier(data, "file", key, text, _source_line(data, 1), part)
     if doc is not None:
-        doc.lines[0] = f"{doc.lines[0].rstrip()} {text}"
-    log.append(FixRecord("F03", f"file reference (line 1): {text} added{how}"))
+        doc.lines[0] = _insert_after(doc.lines[0], seg, text) if seg else f"{doc.lines[0].rstrip()} {text}"
+    log.append(FixRecord("F03", f"file reference (line 1): {text} added{how}", warning=warning))
 
 
 def _append_to_levels(
-    data: LamdaData, doc: _Doc | None, key: str, text: str, log: list[FixRecord], how: str = ""
+    data: LamdaData, doc: _Doc | None, key: str, text: str, log: list[FixRecord], how: str = "", part: str | None = None
 ) -> None:
-    """Append an identifier (as ``text``) to the level reference, unless it is there."""
+    """Add an identifier (as ``text``) to the level reference, unless it is there."""
     if key in (i.lower() for i in find_identifiers(data.level_reference)):
         return
-    data.level_reference = f"{data.level_reference} {text}".strip()
+    nlev = data.source_map.nlev if data.source_map is not None else None
+    _, seg, warning = _place_identifier(data, None, key, text, _source_line(data, nlev), part)
     if doc is not None:
-        doc.lines[doc.smap.nlev - 1] = _append_to_count(doc.lines[doc.smap.nlev - 1], text)
-    log.append(FixRecord("F03", f"levels: {text} added to the reference{how}"))
+        i = doc.smap.nlev - 1
+        doc.lines[i] = _insert_after(doc.lines[i], seg, text) if seg else _append_to_count(doc.lines[i], text)
+    log.append(FixRecord("F03", f"levels: {text} added to the reference{how}", warning=warning))
 
 
 def _append_to_lines(
-    data: LamdaData, doc: _Doc | None, key: str, text: str, log: list[FixRecord], how: str = ""
+    data: LamdaData, doc: _Doc | None, key: str, text: str, log: list[FixRecord], how: str = "", part: str | None = None
 ) -> None:
-    """Append an identifier (as ``text``) to the reference of the radiative transitions, unless it is there."""
+    """Add an identifier (as ``text``) to the reference of the radiative transitions, unless it is there."""
     if key in (i.lower() for i in find_identifiers(data.line_reference)):
         return
-    data.line_reference = f"{data.line_reference} {text}".strip()
+    nlin = data.source_map.nlin if data.source_map is not None else None
+    _, seg, warning = _place_identifier(data, "lines", key, text, _source_line(data, nlin), part)
     if doc is not None:
-        doc.lines[doc.smap.nlin - 1] = _append_to_count(doc.lines[doc.smap.nlin - 1], text)
-    log.append(FixRecord("F03", f"radiative transitions: {text} added to the reference{how}"))
+        i = doc.smap.nlin - 1
+        doc.lines[i] = _insert_after(doc.lines[i], seg, text) if seg else _append_to_count(doc.lines[i], text)
+    log.append(FixRecord("F03", f"radiative transitions: {text} added to the reference{how}", warning=warning))
 
 
 def _append_to_count(line: str, text: str) -> str:
@@ -530,19 +612,31 @@ def _append_to_count(line: str, text: str) -> str:
 
 
 def _append_to_block(
-    data: LamdaData, doc: _Doc | None, b: int, key: str, text: str, log: list[FixRecord], how: str = ""
+    data: LamdaData,
+    doc: _Doc | None,
+    b: int,
+    key: str,
+    text: str,
+    log: list[FixRecord],
+    how: str = "",
+    part: str | None = None,
 ) -> None:
-    """Append an identifier (as ``text``) to the reference of collision block ``b``, unless it is there."""
+    """Add an identifier (as ``text``) to the reference of collision block ``b``, unless it is there."""
     c = data.collisions[b]
     if key in (i.lower() for i in find_identifiers(c.reference)):
         return
-    new_line = f"{c.partner_text.rstrip()} {text}" if c.partner_text else ""
-    data.collisions[b] = replace(c, reference=f"{c.reference} {text}".strip(), partner_text=new_line)
+    line = c.partner_text if c.partner_text else None
+    _, seg, warning = _place_identifier(data, b, key, text, line, part)
+    if seg:
+        new_line = _insert_after(c.partner_text, seg, text)
+    else:
+        new_line = f"{c.partner_text.rstrip()} {text}" if c.partner_text else ""
+    data.collisions[b] = replace(data.collisions[b], partner_text=new_line)
     if doc is not None:
-        line = doc.smap.blocks[b].partner
-        doc.lines[line - 1] = doc.lines[line - 1].rstrip() + f" {text}"
+        i = doc.smap.blocks[b].partner - 1
+        doc.lines[i] = _insert_after(doc.lines[i], seg, text) if seg else doc.lines[i].rstrip() + f" {text}"
     code = "F03" if c.reference.strip() else "F02"
-    log.append(FixRecord(code, f"collision block {b + 1} ({c.label}): {text} added{how}"))
+    log.append(FixRecord(code, f"collision block {b + 1} ({c.label}): {text} added{how}", warning=warning))
 
 
 # ------------------------------------------------------------------- identifiers from the catalogue
@@ -565,19 +659,19 @@ def _free_papers(data: LamdaData) -> list[tuple[int | str | None, str, str | Non
     ]
 
 
-def _catalogue_refs(data: LamdaData, fname: str | None) -> list[tuple[int | str | None, str]]:
-    """(block or None, bibcode) of the papers the shipped catalogue knows (by place or molecule)."""
+def _catalogue_refs(data: LamdaData, fname: str | None) -> list[tuple[int | str | None, str, str]]:
+    """(target, bibcode, paper) of the papers the shipped catalogue knows (by place or molecule)."""
     cat = load_catalogue()
     out = []
     for b, role, partner, seg in _free_papers(data):
         hit = cat.find(seg, molecule=data.molecule, file=fname, role=role, partner=partner)
         if hit is not None and hit.key is not None and hit.match in ("place", "molecule"):
-            out.append((b, hit.bibcode))
+            out.append((b, hit.bibcode, seg))
     return out
 
 
-def _review_refs(data: LamdaData, fname: str | None, review: Path) -> list[tuple[int | str | None, str]]:
-    """(block or None, bibcode) of the papers decided in a review file for this file."""
+def _review_refs(data: LamdaData, fname: str | None, review: Path) -> list[tuple[int | str | None, str, str]]:
+    """(target, bibcode, paper) of the papers decided in a review file for this file."""
     from .refsearch import load
 
     decided = {}
@@ -590,7 +684,7 @@ def _review_refs(data: LamdaData, fname: str | None, review: Path) -> list[tuple
     for b, role, partner, seg in _free_papers(data):
         bib = decided.get((role, partner, normalise(seg)))
         if bib:
-            out.append((b, bib))
+            out.append((b, bib, seg))
     return out
 
 
@@ -601,7 +695,9 @@ def add_reference(
 
     The existing text stays; the identifier is appended: a bibcode as SciX link
     (``https://scixplorer.org/abs/<bibcode>``), a DOI as ``doi:<doi>``, an arXiv ID as
-    ``arXiv:<id>``. An identifier already in the text is not added again.
+    ``arXiv:<id>``. An identifier already in the text is not added again. If no cited
+    paper takes it at the end (the rule of F03), it is inserted after the paper it
+    names; if no paper takes it there either, the record has a ``warning``.
 
     Parameters
     ----------
@@ -713,16 +809,16 @@ def _run(
         review = None if add_refs is True else Path(add_refs)
         found = _review_refs(data, fname, review) if review else _catalogue_refs(data, fname)
         how = " (review file)" if review else " (reference catalogue)"
-        for b, bibcode in found:
+        for b, bibcode, seg in found:
             ident, text = _identifier_text(bibcode)
             if b == "file":
-                _append_to_file(data, doc, ident.lower(), text, log, how)
+                _append_to_file(data, doc, ident.lower(), text, log, how, seg)
             elif b == "lines":
-                _append_to_lines(data, doc, ident.lower(), text, log, how)
+                _append_to_lines(data, doc, ident.lower(), text, log, how, seg)
             elif b is None:
-                _append_to_levels(data, doc, ident.lower(), text, log, how)
+                _append_to_levels(data, doc, ident.lower(), text, log, how, seg)
             else:
-                _append_to_block(data, doc, b, ident.lower(), text, log, how)
+                _append_to_block(data, doc, b, ident.lower(), text, log, how, seg)
     notes = [r.note() for r in log]
     data.notes = [*data.notes, *notes]
     if doc is not None:
