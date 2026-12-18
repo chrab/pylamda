@@ -657,6 +657,13 @@ package):
   lines are not reference texts for `check` and `bib`.
 - `bibtex()` also takes the reviewed BibTeX of identifiers (DOI, bibcode) that the
   catalogue knows, offline.
+- Added 2026-12-18 (CH+ level reference, "rotation spectrum from CDMS, version April 2010
+  (Müller 2010, A&A 514, L6)"): `parse` takes surnames with letters outside ASCII
+  (Müller; the initial of Ø, Ł, Æ, ... is O, L, A, ...); a month before a year is a date,
+  not an author, and the year of a date is the year of the citation only if the text
+  has no other one. `split_segments` still cuts at every year (with the date years
+  left out, the CHIANTI Ne III text merged unrelated papers), but a first part with
+  only a date and no author is merged into the part after it.
 - Step 6 is complete.
 
 **At run time**:
