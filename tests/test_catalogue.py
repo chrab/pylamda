@@ -95,6 +95,70 @@ def test_split_keeps_author_lists():
     ]
 
 
+@pytest.mark.parametrize(
+    ("text", "author", "year"),
+    [
+        # a month before a year is a date, not an author; the citation year is the other one
+        ("rotation spectrum from CDMS, version April 2010 (Müller 2010, A&A 514, L6)", "Müller", 2010),
+        ("spectroscopy from CDMS of 6 Oct. 2005, Smith et al. 2003", "Smith", 2003),
+        ("CDMS version of Sept 12, 2009; Jones (2001)", "Jones", 2001),
+        # a month followed by something else can be a surname
+        ("May & Smith 2003", "May", 2003),
+        # a date is the year when the text has no other one
+        ("CDMS version April 2010", None, 2010),
+        # surnames with letters outside ASCII
+        ("CDMS entry 013503, Müller (2010, A&A 514, L6)", "Müller", 2010),
+        ("Øvergaard et al. 2001", "Øvergaard", 2001),
+        ("Gómez-Pérez & Smith 2003", "Gómez-Pérez", 2003),
+        ("Šimečková, M., Jacquemart, D., 2006, JQSRT", "Šimečková", 2006),
+    ],
+)
+def test_parse_dates_and_accented_names(text, author, year):
+    from pylamda.catalogue import parse
+
+    info = parse(text)
+    assert (info["first_author"], info["year"]) == (author, year)
+
+
+def test_parse_month_text_keeps_journal_volume_page():
+    from pylamda.catalogue import parse
+
+    info = parse("rotation spectrum from CDMS, version April 2010 (Müller 2010, A&A 514, L6)")
+    assert (info["bibstem"], info["volume"], info["page"]) == ("A&A", "514", "L6")
+
+
+def test_split_at_accented_names():
+    """A comma before a surname with an accent splits as before a plain one."""
+    assert split_segments("Smith 2001, Müller 2005") == ["Smith 2001", "Müller 2005"]
+    assert split_segments("Smith 2001, Øvergaard 2005") == ["Smith 2001", "Øvergaard 2005"]
+
+
+@pytest.mark.parametrize(
+    ("text", "covered"),
+    [
+        # the CH+ level reference: the bibcode names Müller 2010 (year 2010, initial M)
+        ("v=0 J<=13: rotation spectrum from CDMS, version April 2010 (entry 013503, Müller 2010, A&A 514, L6); "
+         "other levels: Pearce, Yurchenko & Tennyson (2024, MNRAS 527, 10726) "
+         "https://scixplorer.org/abs/2010A%26A...514L...6M",
+         [True, False]),
+        ("CDMS entry 013503, Müller (2010, A&A 514, L6); Pearce et al. (2024) "
+         "https://scixplorer.org/abs/2010A%26A...514L...6M",
+         [True, False]),
+        ("Øvergaard et al. 2001; Smith 2003 https://scixplorer.org/abs/2001ApJ...500..100O", [True, False]),
+    ],
+)  # fmt: skip
+def test_appended_bibcode_names_accented_or_dated_paper(text, covered):
+    from pylamda.catalogue import reference_segments
+
+    assert [has_id for _, has_id in reference_segments(text)] == covered
+
+
+def test_initial_of_letters_without_decomposition():
+    from pylamda.catalogue import _initial
+
+    assert [_initial(n) for n in ("Müller", "Øvergaard", "Łukasz", "Æbelø", "Šimečková")] == list("MOLAS")
+
+
 def test_shipped_catalogue():
     cat = load_catalogue()
     assert len(cat.entries) >= 70 and len(cat.rows) >= 150
@@ -205,6 +269,23 @@ def test_fix_add_refs_only_place_or_molecule(tmp_path):
     path = tmp_path / "x.dat"
     path.write_text(make_lamda(molecule="X", nlev="3", partner="2 X + p-H2 ! Launay & Roueff 1977"))
     assert pylamda.patch(path, add_refs=True)[1] == []
+
+
+def test_fix_add_refs_inserts_after_the_reviewed_paper(tmp_path):
+    """The review file names the paper: the link goes after it, also with another year (a preprint)."""
+    from pylamda.refsearch import Group, Use, save
+
+    ref = "rates computed in 1999 by the Paris group; Smith et al. (2001)"
+    path = tmp_path / "x.dat"
+    path.write_text(make_lamda(molecule="X", nlev="3", partner=f"2 X + p-H2 ! {ref}"))
+    use = Use("user/x.dat/collisions/p-H2#1", "user", "x.dat", "collisions", "p-H2", None, ref)
+    review = tmp_path / "review.json"
+    paris = "rates computed in 1999 by the Paris group"
+    save([Group(f"X|{normalise(paris)}", "X", paris, normalise(paris), [use], decision="2000ApJ...500..100X")], review)
+    text, log = pylamda.patch(path, add_refs=review)
+    link = "https://scixplorer.org/abs/2000ApJ...500..100X"
+    assert f"! rates computed in 1999 by the Paris group {link}; Smith et al. (2001)\n" in text
+    assert [r.warning for r in log] == [""]
 
 
 def test_fix_add_refs_from_a_review_file(tmp_path):

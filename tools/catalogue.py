@@ -26,6 +26,10 @@ Not part of the installed package. Steps:
    lookup rows) and ``references.bib`` (BibTeX from SciX). Keys stay the same across
    rebuilds. ``build`` writes the whole catalogue from the review file it is given:
    always build from ``tools/catalogue_review.json``, never from a partial review file.
+   A failed SciX export is tried again; then the bibcodes of that request are exported
+   one by one. A bibcode that SciX still does not export keeps its entry from the
+   existing ``references.bib`` (a warning); without one, ``build`` stops, names each
+   bibcode with the reason and writes nothing.
 
 Usage::
 
@@ -45,11 +49,13 @@ import json
 import os
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from pylamda.bib import (
     SCIX_ABS,
+    BibError,
     HttpClient,
     _set_field,
     _set_key,
@@ -96,6 +102,8 @@ DATA_DIR = Path(__file__).parents[1] / "src" / "pylamda" / "data"
 #: The maintainer review file: all decisions of the catalogue.
 REVIEW_FILE = Path(__file__).parent / "catalogue_review.json"
 CATALOGUE_VERSION = 1
+#: Pause before a failed SciX export is tried again [s].
+RETRY_PAUSE = 5.0
 
 
 def build(groups: list[Group], client, out_dir: Path = DATA_DIR) -> tuple[int, int]:
@@ -113,13 +121,19 @@ def build(groups: list[Group], client, out_dir: Path = DATA_DIR) -> tuple[int, i
         old_keys = {e["bibcode"]: k for k, e in old.get("entries", {}).items()}
     decided = [g for g in groups if g.decision]  # "skip" too: a lookup row with status "skip"
     bibcodes = sorted({g.bibcode for g in decided if g.bibcode})
-    exported: dict[str, str] = {}
-    for i in range(0, len(bibcodes), 200):
-        for e in split_entries(client.scix_export(bibcodes[i : i + 200])):
-            exported[entry_key(e)] = e
-    missing = [b for b in bibcodes if b not in exported]
+    exported, failed = _export(client, bibcodes)
+    old_bib = {}
+    if failed and bib_path.exists():
+        old_bib = {entry_key(e): e for e in split_entries(bib_path.read_text(encoding="utf-8"))}
+    for b, why in failed.items():
+        if old_keys.get(b) in old_bib:
+            exported[b] = old_bib[old_keys[b]]
+            print(f"catalogue.py: warning: {b}: SciX export failed ({why}); kept the entry {old_keys[b]} of the "
+                  f"existing {bib_path.name}", file=sys.stderr)  # fmt: skip
+    missing = {b: failed.get(b, "not in the export") for b in bibcodes if b not in exported}
     if missing:
-        raise SystemExit(f"catalogue.py: not found in SciX: {', '.join(missing)} (check the decisions)")
+        listed = ", ".join(f"{b} ({why})" for b, why in missing.items())
+        raise SystemExit(f"catalogue.py: not found in SciX: {listed} (check the decisions; nothing written)")
     keys: dict[str, str] = {}
     used = set(old_keys.values()) & {old_keys.get(b) for b in bibcodes}
     for b in bibcodes:
@@ -163,6 +177,62 @@ def build(groups: list[Group], client, out_dir: Path = DATA_DIR) -> tuple[int, i
     head = "% Reviewed references of LAMDA files (pylamda reference catalogue); BibTeX from SciX.\n"
     bib_path.write_text(head + "\n" + "\n\n".join(bib) + "\n", encoding="utf-8")
     return len(entries), len(rows)
+
+
+def _http_status(exc: BibError) -> int | None:
+    """The HTTP status of a failed SciX request (None: no answer, e.g. a network error)."""
+    m = re.search(r"HTTP (\d{3})", str(exc))
+    return int(m.group(1)) if m else None
+
+
+# answers that concern the request as a whole (token, rate limit), not one of its bibcodes
+_NOT_PER_BIBCODE = {401, 403, 429}
+
+
+def _export_once_more(client, bibcodes: list[str]) -> str:
+    """The SciX export of the bibcodes, tried a second time after a pause if it fails (not for HTTP 401)."""
+    try:
+        return client.scix_export(bibcodes)
+    except BibError as exc:
+        if _http_status(exc) == 401:
+            raise
+        time.sleep(RETRY_PAUSE)
+        return client.scix_export(bibcodes)
+
+
+def _export(client, bibcodes: list[str]) -> tuple[dict[str, str], dict[str, str]]:
+    """BibTeX of the bibcodes from SciX: (bibcode -> entry, bibcode -> why its export failed).
+
+    The bibcodes go in requests of 200. A request that fails twice (SciX sometimes
+    answers HTTP 404 for one bibcode it knows, 1999MNRAS.306..473L) is split: its
+    bibcodes are exported one by one, so that one bibcode does not stop the others.
+    An error that is not about the bibcodes (no answer, HTTP 401, 403, 429) is raised.
+    """
+    exported: dict[str, str] = {}
+    failed: dict[str, str] = {}
+    for i in range(0, len(bibcodes), 200):
+        batch = bibcodes[i : i + 200]
+        try:
+            texts = [_export_once_more(client, batch)]
+        except BibError as exc:
+            status = _http_status(exc)
+            if status is None or status in _NOT_PER_BIBCODE:
+                raise
+            if len(batch) == 1:
+                failed[batch[0]] = f"HTTP {status}"
+                continue
+            texts = []
+            for b in batch:
+                try:
+                    texts.append(_export_once_more(client, [b]))
+                except BibError as exc1:
+                    if _http_status(exc1) is None or _http_status(exc1) in _NOT_PER_BIBCODE:
+                        raise
+                    failed[b] = f"HTTP {_http_status(exc1)}"
+        for text in texts:
+            for e in split_entries(text):
+                exported[entry_key(e)] = e
+    return exported, failed
 
 
 def _outcome(g: Group) -> str | None:
@@ -319,7 +389,11 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         groups = load(Path(args.review))
         open_ = sum(1 for g in groups if not g.decision)
-        n_entries, n_rows = build(groups, HttpClient(token), Path(args.out_dir))
+        try:
+            n_entries, n_rows = build(groups, HttpClient(token), Path(args.out_dir))
+        except BibError as exc:
+            print(f"catalogue.py: {exc} (nothing written)", file=sys.stderr)
+            return 1
         print(f"{n_entries} entries, {n_rows} lookup rows written to {args.out_dir}; {open_} groups still open",
               file=sys.stderr)  # fmt: skip
         return 0

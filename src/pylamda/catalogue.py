@@ -87,10 +87,22 @@ _CHIANTI_TOOL_NOTE = re.compile(
     re.I | re.S,
 )
 _ET_AL = re.compile(r"\bet\s+al\b", re.I)
+# upper- and lower-case Latin letters with accents too (Müller, Øvergaard, Šimečková): re has no \p{Lu}
+_UP = "[" + "".join(c for c in map(chr, range(0x41, 0x250)) if c.isalpha() and c.isupper()) + "]"
+_LOW = "[" + "".join(c for c in map(chr, range(0x41, 0x250)) if c.isalpha() and c.islower()) + "]"
 _SURNAME = re.compile(
     r"\b(?:(?:[Vv]an [Dd]e[rn]?|[Vv]on [Dd]er|[Dd]e [Ll]a|[Vv]an|[Vv]on|[Dd]e|[Dd]el|[Dd]i|[Dd]u|[Ll]e|[Ll]a)\s+)?"
-    r"[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)*\b"
+    rf"{_UP}{_LOW}+(?:[-']{_UP}?{_LOW}+)*\b"
 )
+# a date: "April 2010", "Oct. 2005", "6 Oct. 2005", "Sept 12, 2009" (the month name is no
+# surname, and the year is not the year of a citation if the text has another one)
+_MONTH = (
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December"
+    r"|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b\.?"
+)
+_DATE = re.compile(rf"(?:\b\d{{1,2}}\s+)?\b{_MONTH}\s+(?:\d{{1,2}},?\s+)?(?=(?:19|20)\d\d\b)", re.I)
+# the same at the end of the text before a year ("CDMS version April " + "2010")
+_DATE_AT_END = re.compile(rf"{_MONTH}(?:\s+\d{{1,2}},?)?\s*$", re.I)
 # capitalised words that are not surnames
 _NOT_NAMES = {
     "from", "rates", "rate", "collision", "collisions", "coll", "downward", "data", "scaled", "using", "the",
@@ -107,11 +119,24 @@ def normalise(text: str) -> str:
     return " ".join(re.sub(r"[^\w&+]+", " ", text.lower()).split())
 
 
+def _citation_years(text: str) -> list[re.Match]:
+    """The years of a text that can be years of a citation.
+
+    The year of a date (``"version April 2010"``, ``"6 Oct. 2005"``) is left out, unless
+    the text has no other year.
+    """
+    years = list(YEAR.finditer(text))
+    dates = {m.end() for m in _DATE.finditer(text)}
+    cited = [y for y in years if y.start() not in dates]
+    return cited or years
+
+
 def split_segments(text: str) -> list[str]:
     """Parts of a reference text that cite one paper each (one year per part).
 
     A part without an author-like name (``"oct 2019 at same temperatures"``) is merged
-    into the part before it.
+    into the part before it. A first part with only a date and no author
+    (``"CDMS, version April 2010 (entry 013503"``) is merged into the part after it.
     """
     years = list(YEAR.finditer(text))
     if len(years) <= 1:
@@ -129,12 +154,24 @@ def split_segments(text: str) -> list[str]:
         start = end
     merged: list[str] = []
     for part in out:
-        head = part[: (YEAR.search(part) or re.search(r"$", part)).start()]
+        cited = _citation_years(part)
+        head = part[: cited[0].start()] if cited else part
         if merged and not _author_names(_JOURNAL.sub(" ", head)):
             merged[-1] += part
         else:
             merged.append(part)
+    if len(merged) > 1 and _only_dates(merged[0]):  # a date before the first citation
+        merged[:2] = [merged[0] + merged[1]]
     return [s.strip(" ,;&+") for s in merged if s.strip(" ,;&+")]
+
+
+def _only_dates(part: str) -> bool:
+    """Whether every year of a part is that of a date, and it has no author before them."""
+    years = list(YEAR.finditer(part))
+    dates = {m.end() for m in _DATE.finditer(part)}
+    if not years or any(y.start() not in dates for y in years):
+        return False
+    return not _author_names(_JOURNAL.sub(" ", part[: years[0].start()]))
 
 
 # a token with an identifier: brackets and , ; : around it stay in the text
@@ -176,9 +213,14 @@ def _without_identifiers(text: str) -> tuple[str, list[tuple[int, str]]]:
     return (clean.rstrip() if ids else clean), ids
 
 
+# capital letters that NFKD does not turn into an ASCII letter
+_NO_DECOMPOSITION = {"Ø": "O", "Ł": "L", "Æ": "A", "Œ": "O", "Đ": "D", "Þ": "T", "Ŋ": "N", "Ħ": "H"}
+
+
 def _initial(name: str) -> str:
     """The first letter of a surname without accents, upper case (the last letter of a bibcode)."""
-    folded = _unicode_normalize("NFKD", name).encode("ascii", "ignore").decode()
+    first = _NO_DECOMPOSITION.get(name[:1].upper(), name[:1])
+    folded = _unicode_normalize("NFKD", first).encode("ascii", "ignore").decode()
     return folded[:1].upper()
 
 
@@ -287,7 +329,7 @@ def reference_segments(text: str, other_identifiers: list[str] | None = None) ->
 
 # an author list in the form "Surname, X.Y., Surname, X.Y., ..." at the end of a text, i.e.
 # just before the year of the next citation ("Wiese, W.L., Smith, M.W., Glennon, B.M., 1966")
-_AUTHOR_LIST_END = re.compile(r"(?:\b[A-Z][\w'-]*(?:\s[A-Z][\w'-]*)?,\s?(?:[A-Z]\.\s?-?)+,?\s*(?:(?:&|and)\s+)?)+$")
+_AUTHOR_LIST_END = re.compile(rf"(?:\b{_UP}[\w'-]*(?:\s{_UP}[\w'-]*)?,\s?(?:{_UP}\.\s?-?)+,?\s*(?:(?:&|and)\s+)?)+$")
 
 
 def _cut(between: str) -> int | None:
@@ -300,7 +342,7 @@ def _cut(between: str) -> int | None:
     """
     listed = _AUTHOR_LIST_END.search(between)
     limit = listed.start() if listed else len(between)
-    for pattern in (r"[;+]", r",\s(?=[A-Z][a-z])", r"&|\band\b"):
+    for pattern in (r"[;+]", rf",\s(?={_UP}{_LOW})", r"&|\band\b"):
         for m in re.finditer(pattern, between):
             if pattern != r"[;+]" and m.start() >= limit:
                 continue  # inside the author list of the next citation
@@ -311,7 +353,7 @@ def _cut(between: str) -> int | None:
 
 
 # what follows an author name: et al., &, and, a comma, an initial, the year
-_AFTER_AUTHOR = re.compile(r"\s*(?:et\s+al|&|and\b|,|[A-Z]\.|\(?(?:19|20)\d\d|$)")
+_AFTER_AUTHOR = re.compile(rf"\s*(?:et\s+al|&|and\b|,|{_UP}\.|\(?(?:19|20)\d\d|$)")
 
 
 def _author_names(head: str) -> list[str]:
@@ -321,7 +363,9 @@ def _author_names(head: str) -> list[str]:
     found = [
         m
         for m in _SURNAME.finditer(names_part)
-        if not set(re.split(r"[-' ]", m.group().lower())) & _NOT_NAMES and len(m.group()) >= 3
+        if not set(re.split(r"[-' ]", m.group().lower())) & _NOT_NAMES
+        and len(m.group()) >= 3
+        and not (_DATE.match(names_part, m.start()) or _DATE_AT_END.match(names_part, m.start()))  # "April 2010"
     ]
     authorish = [m.group() for m in found if _AFTER_AUTHOR.match(names_part, m.end())]
     if not authorish:
@@ -338,10 +382,14 @@ def parse(segment: str) -> dict:
 
     The first author is the first name followed by "et al.", "&", "and", a comma, an
     initial or the year (so that "Coulomb-Born + recoupling (Faure 2014" gives Faure).
+    Names can have letters outside ASCII (Müller). A month before a year is a date, not
+    an author; the year of a date is the year only if the segment has no other year
+    ("version April 2010 (Müller 2010" gives Müller 2010).
     The journal is the first one after the year, else the last one before it (a title
     can hold a journal word, "4He Atoms").
     """
-    year_m = YEAR.search(segment)
+    cited = _citation_years(segment)
+    year_m = cited[0] if cited else None
     head = segment[: year_m.start()] if year_m else segment
     names = _author_names(head)
     out = {"first_author": names[0] if names else None, "authors": names[1:4]}

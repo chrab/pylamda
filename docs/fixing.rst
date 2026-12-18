@@ -109,6 +109,16 @@ readers and :doc:`references` need no catalogue:
 - The existing text stays; the identifier is appended: a bibcode as SciX link
   (``https://scixplorer.org/abs/<bibcode>``), a DOI as ``doi:<doi>``, an arXiv ID as
   ``arXiv:<id>``.
+- If no cited paper takes the identifier at the end (the rule of F03, :doc:`checks`),
+  it is inserted after the paper it names, on the NLEV, NLIN or partner line or line 1:
+  the paper with the year of the bibcode, or the only paper without an identifier (a DOI
+  or arXiv ID). With ``--add-refs``, the paper is the one found in the catalogue or the
+  review file. Example: ``rates computed in 1999 by the Paris group
+  https://scixplorer.org/abs/1999...; Smith et al. (2001)``.
+- If no paper takes it there either (another year, two papers of that year, a paper in
+  a comment line), it stays appended, and ``pylamda fix`` writes a warning instead of
+  "fixed": ``warning: F03 levels: https://... added to the reference, but F03 remains:
+  ...``. In Python, :attr:`FixRecord.warning <pylamda.fix.FixRecord.warning>` says so.
 - An identifier already in the text is not added again.
 - Only free text changes, which all readers ignore.
 - A bibcode has 19 characters; the last one is the initial of the first author
@@ -140,7 +150,8 @@ the papers of a text in which other papers already have a link (the rule of F03,
 - A level reference on line 2 is searched as well; its link is added to the NLEV line,
   and line 2 stays as it is. The links of the radiative transitions go on the NLIN
   line, also for a reference in the comment lines around it.
-- Each paper is appended as SciX link; ``&`` in a bibcode is written as ``%26``.
+- Each paper is added as SciX link (appended, or after the paper, as for ``--ref``);
+  ``&`` in a bibcode is written as ``%26``.
 - The note lines of pylamda (``! pylamda ... fix: ...``, and the same for
   ``add-partner``, ``drop-partner`` and ``scale-partner``) are not counted as references
   by ``check`` and ``bib``.

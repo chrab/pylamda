@@ -151,7 +151,16 @@ a homepage (``https://physics.nist.gov/...``) does not. A paper has an identifie
   comment line or the notes; the radiative transitions need their own);
 - a bibcode in the text has the year and the initial of the first author of the paper,
   wherever it is: ``pylamda fix --add-refs`` appends the links at the end of the text;
-- a DOI or arXiv ID follows the paper, before the next paper.
+- a DOI or arXiv ID follows the paper, before the next paper; after a paper whose first
+  author or year is not recognised, any identifier there counts.
+
+The first author is the first name before the year that looks like an author (followed
+by "et al.", "&", a comma, an initial or the year), also with letters outside ASCII
+(``Müller``, ``Øvergaard``, ``Gómez-Pérez``). A month before a year is a date, not an
+author, and the year of a date is not the year of the citation if the text has another
+one: ``rotation spectrum from CDMS, version April 2010 (Müller 2010, A&A 514, L6)`` is
+Müller 2010. A first part with only a date and no author (``CDMS, version April 2010
+(entry 013503``) belongs to the paper after it.
 
 A part that is only a note of a database is not a paper. It names a database whose own
 papers ``pylamda bib`` adds (LAMDA, EMAA, CHIANTI, CDMS, JPL, NIST ASD 2.0), and has

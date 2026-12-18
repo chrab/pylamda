@@ -5,6 +5,17 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
 ## Unreleased
 
+### Fixed
+
+- Reference texts: a month before a year is a date, not the first author
+  ("version April 2010 (Müller 2010, A&A 514, L6)" is Müller 2010, not April 2010).
+- Reference texts: surnames with letters outside ASCII (Müller, Øvergaard, Gómez-Pérez)
+  are recognised as authors, so that a bibcode with their initial counts for them (F03).
+- `pylamda fix --ref` / `--add-refs`: an identifier that no cited paper takes at the end
+  of the text is inserted after the paper it names. If no paper takes it there either,
+  `pylamda fix` warns that F03 remains instead of reporting it as fixed
+  (`FixRecord.warning`).
+
 ## 0.2.3 (2026-12-15)
 
 ### Added

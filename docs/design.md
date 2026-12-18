@@ -657,6 +657,19 @@ package):
   lines are not reference texts for `check` and `bib`.
 - `bibtex()` also takes the reviewed BibTeX of identifiers (DOI, bibcode) that the
   catalogue knows, offline.
+- Added 2026-12-18 (CH+ level reference, "rotation spectrum from CDMS, version April 2010
+  (Müller 2010, A&A 514, L6)"): `parse` takes surnames with letters outside ASCII
+  (Müller; the initial of Ø, Ł, Æ, ... is O, L, A, ...); a month before a year is a date,
+  not an author, and the year of a date is the year of the citation only if the text
+  has no other one. `split_segments` still cuts at every year (with the date years
+  left out, the CHIANTI Ne III text merged unrelated papers), but a first part with
+  only a date and no author is merged into the part after it.
+- `build` (2026-12-18): SciX sometimes answers HTTP 404 to an export that holds a
+  bibcode it knows (1999MNRAS.306..473L). A failed export is tried again after a pause,
+  then its bibcodes are exported one by one; a bibcode that still fails keeps its entry
+  from the existing `references.bib` (warning); else `build` stops with the list of
+  bibcodes and reasons and writes nothing. HTTP 401/403/429 and network errors stop it
+  at once.
 - Step 6 is complete.
 
 **At run time**:
@@ -694,6 +707,14 @@ data, log = pylamda.add_reference(data, "p-H2", bibcode="2010ApJ...718.1062Y")
   line after `Ref:`. All readers ignore that text, so the data are read the same.
 - Patch mode changes only these lines. The fix adds a note line, as all fixes do.
 - An identifier already in the text is not added again.
+- Fix and check agree (2026-12-18): if no cited paper takes the appended identifier
+  (the rule of F03: a bibcode counts by year and initial, other identifiers by
+  position), it is inserted after the paper it names: the paper of the catalogue or
+  review file (`--add-refs`), else the only free paper with the bibcode's year (any
+  free paper for a DOI or arXiv ID), if that paper occurs once in the text and on the
+  count/partner line or line 1. Otherwise it stays appended and the record has a
+  `warning` ("F03 remains: ..."); `pylamda fix` prints it as a warning, not as
+  "fixed".
 
 ## 11. Relation to astrolinedata and TEST_LAMDA_FILES
 

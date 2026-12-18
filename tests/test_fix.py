@@ -243,6 +243,84 @@ def test_ref_to_text_with_ref(tmp_path):
     assert [r.code for r in log] == ["F03", "F02"]
 
 
+PARIS = "rates computed in 1999 by the Paris group; Smith et al. (2001)"  # the first part has no author
+LINK_1999 = "https://scixplorer.org/abs/1999ApJ...500..100X"
+
+
+def _free(text: str) -> list[str]:
+    """The cited papers without an identifier (F03), as check sees them."""
+    from pylamda.bib import reference_papers
+
+    return [p.segment for p in reference_papers(read_string(text)) if not p.has_id]
+
+
+def test_ref_inserted_after_the_paper_it_names(tmp_path):
+    """A bibcode appended at the end would not count for a part without a parsed author: it goes after that part."""
+    path = _file(tmp_path, partner=f"2 X + p-H2 ! {PARIS}")
+    text, log = _same(path, refs=["p-H2=1999ApJ...500..100X"])
+    assert (
+        text.splitlines()[18]
+        == f"2 X + p-H2 ! rates computed in 1999 by the Paris group {LINK_1999}; Smith et al. (2001)"
+    )
+    assert [(r.code, r.warning) for r in log] == [("F03", "")]
+    assert _free(text) == ["Smith et al. (2001)"]  # the paper named by the bibcode has it now
+
+
+def test_ref_inserted_in_the_level_reference(tmp_path):
+    path = _file(tmp_path, nlev=f"3 - Ref: {PARIS}")
+    text, log = _same(path, refs=["levels=1999ApJ...500..100X"])
+    assert (
+        text.splitlines()[5] == f"3 - Ref: rates computed in 1999 by the Paris group {LINK_1999}; Smith et al. (2001)"
+    )
+    assert _free(text) == ["Smith et al. (2001)"] and log[0].warning == ""
+
+
+def test_ref_appended_when_it_names_the_last_paper(tmp_path):
+    """The usual case stays: the identifier is appended at the end."""
+    path = _file(tmp_path, partner=f"2 X + p-H2 ! {PARIS}")
+    text, log = _same(path, refs=["p-H2=2001ApJ...600..200S"])
+    assert text.splitlines()[18].endswith("Smith et al. (2001) https://scixplorer.org/abs/2001ApJ...600..200S")
+    assert _free(text) == ["rates computed in 1999 by the Paris group"] and log[0].warning == ""
+
+
+def test_ref_that_names_no_paper_warns(tmp_path, capsys):
+    """fix and check agree: an identifier that no cited paper takes is added, with a warning, not as fixed."""
+    path = _file(tmp_path, partner=f"2 X + p-H2 ! {PARIS}")
+    text, log = _same(path, refs=["p-H2=2005ApJ...700..300Z"])  # no paper of 2005
+    assert text.splitlines()[18].endswith("(2001) https://scixplorer.org/abs/2005ApJ...700..300Z")
+    assert len(_free(text)) == 2
+    assert log[0].code == "F03" and "F03 remains" in log[0].warning
+    assert main(["fix", str(path), "--in-place", "--ref", "p-H2=2005ApJ...700..300Z"]) == 0
+    err = capsys.readouterr().err
+    assert "fixed:" not in err
+    assert "warning: F03 collision block 1 (p-H2): https://scixplorer.org/abs/2005ApJ...700..300Z added" in err
+    assert "F03 remains" in err
+
+
+def test_ref_two_papers_of_the_same_year_warns(tmp_path):
+    """Two papers with the bibcode's year, neither with its initial: the target is not clear."""
+    path = _file(tmp_path, partner="2 X + p-H2 ! Smith (1999); Jones (1999)")
+    _, log = _same(path, refs=["p-H2=1999ApJ...500..100X"])
+    assert "F03 remains" in log[0].warning
+
+
+def test_doi_inserted_after_the_only_free_paper(tmp_path):
+    """A DOI goes after the one paper without an identifier (appended, it would count for the last one)."""
+    path = _file(tmp_path, partner="2 X + p-H2 ! Smith et al. (2001); Jones (2003) doi:10.1000/a")
+    text, log = _same(path, refs=["p-H2=10.1000/b"])
+    assert text.splitlines()[18] == "2 X + p-H2 ! Smith et al. (2001) doi:10.1000/b; Jones (2003) doi:10.1000/a"
+    assert _free(text) == [] and log[0].warning == ""
+
+
+def test_add_reference_warning():
+    d = read_string(make_lamda(partner=f"2 X + p-H2 ! {PARIS}"))
+    out, log = add_reference(d, "p-H2", bibcode="1999ApJ...500..100X")
+    assert out.collisions[0].reference == f"{PARIS.replace('group;', f'group {LINK_1999};')}"
+    assert log[0].warning == ""
+    _, log = add_reference(d, "p-H2", bibcode="2005ApJ...700..300Z")
+    assert "F03 remains" in log[0].warning
+
+
 def test_ref_errors(tmp_path):
     path = _file(tmp_path)
     with pytest.raises(FixError, match="not one DOI, bibcode or arXiv ID"):
