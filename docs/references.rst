@@ -148,6 +148,14 @@ to it, and ``build`` writes the catalogue from it (needs ``SCIX_API_TOKEN``):
 from ``tools/catalogue_review.json``: built from a partial review file, the catalogue
 has only the groups of that file.
 
+SciX sometimes answers HTTP 404 to an export that holds a bibcode it knows
+(1999MNRAS.306..473L). ``build`` then tries the request again after a pause, and then
+exports its bibcodes one by one, so that one bibcode does not stop the others. A
+bibcode that SciX still does not export keeps its entry from the existing
+``references.bib``, with a warning. Without such an entry, ``build`` names each bibcode
+with the reason (``2010ApJ...999....1Y (HTTP 404)``) and writes nothing (exit code 1).
+A rejected token (HTTP 401) or no answer stops ``build`` at once.
+
 Offline and online
 ------------------
 

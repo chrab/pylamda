@@ -468,6 +468,83 @@ def test_build_unknown_bibcode(tmp_path):
         cat.build([_group("CO|x", None, "1999XXX.........1Y")], ExportClient(), tmp_path)
 
 
+class FlakyExportClient(ExportClient):
+    """SciX answers HTTP 404 for every export that holds one of ``bad`` (as for 1999MNRAS.306..473L)."""
+
+    def __init__(self, bad, fail_times=None):
+        self.bad, self.calls = set(bad), []
+        self.fail_times = fail_times  # None: always; n: only the first n requests with a bad bibcode
+
+    def scix_export(self, bibcodes):
+        from pylamda.bib import BibError
+
+        self.calls.append(list(bibcodes))
+        if self.bad & set(bibcodes) and (self.fail_times is None or self.fail_times > 0):
+            if self.fail_times is not None:
+                self.fail_times -= 1
+            raise BibError("SciX request /export/bibtex failed: HTTP 404")
+        return super().scix_export(bibcodes)
+
+
+TWO = [
+    _group("CO|from yang et al 2010", "2010ApJ...718.1062Y", "ok"),
+    _group("CO|yang 2010 other", None, "2010ApJ...999....1Y", file="b.dat"),
+]
+
+
+@pytest.fixture
+def no_pause(monkeypatch):
+    monkeypatch.setattr(cat, "RETRY_PAUSE", 0.0)
+
+
+def test_build_retries_a_failed_export(tmp_path, no_pause):
+    client = FlakyExportClient({"2010ApJ...999....1Y"}, fail_times=1)
+    assert cat.build(TWO, client, tmp_path) == (2, 2)
+    assert len(client.calls) == 2  # the failed request, then the same again
+
+
+def test_build_exports_one_by_one_after_failures(tmp_path, no_pause, capsys):
+    """One bibcode that SciX does not export: the others still come from SciX, the build stops with a report."""
+    client = FlakyExportClient({"2010ApJ...999....1Y"})
+    with pytest.raises(SystemExit, match=r"2010ApJ\.\.\.999\.\.\.\.1Y \(HTTP 404\)"):
+        cat.build(TWO, client, tmp_path)
+    assert ["2010ApJ...718.1062Y"] in client.calls  # exported alone
+    assert not (tmp_path / "references.json").exists()  # nothing written
+
+
+def test_build_keeps_the_bibtex_of_the_existing_catalogue(tmp_path, no_pause, capsys):
+    """A bibcode that SciX does not export keeps its entry from the existing references.bib, with a warning."""
+    cat.build(TWO, ExportClient(), tmp_path)
+    old_bib = (tmp_path / "references.bib").read_text()
+    client = FlakyExportClient({"2010ApJ...999....1Y"})
+    assert cat.build(TWO, client, tmp_path) == (2, 2)
+    assert (tmp_path / "references.bib").read_text() == old_bib
+    err = capsys.readouterr().err
+    assert "2010ApJ...999....1Y: SciX export failed (HTTP 404); kept the entry Yang2010a of the existing" in err
+
+
+def test_build_stops_when_the_token_is_rejected(tmp_path, no_pause, monkeypatch, capsys):
+    """HTTP 401 or a network error is no problem of one bibcode: no export one by one; main() reports it."""
+    from pylamda.bib import BibError
+
+    class Rejected:
+        calls = 0
+
+        def scix_export(self, bibcodes):
+            Rejected.calls += 1
+            raise BibError("SciX rejected the API token (HTTP 401); check SCIX_API_TOKEN or the token file")
+
+    with pytest.raises(BibError, match="HTTP 401"):
+        cat.build(TWO, Rejected(), tmp_path)
+    assert Rejected.calls == 1
+    review = tmp_path / "review.json"
+    refsearch.save(TWO, review)
+    monkeypatch.setenv("SCIX_API_TOKEN", "x")
+    monkeypatch.setattr(cat, "HttpClient", lambda token: Rejected())
+    assert cat.main(["build", str(review), "--out-dir", str(tmp_path)]) == 1
+    assert "catalogue.py: SciX rejected the API token (HTTP 401)" in capsys.readouterr().err
+
+
 # ------------------------------------------------------------------- merge
 def _merge_group(
     key: str, decision: str | None, proposal: str | None = None, file: str = "a.dat", database: str = "user"

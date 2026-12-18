@@ -664,6 +664,12 @@ package):
   has no other one. `split_segments` still cuts at every year (with the date years
   left out, the CHIANTI Ne III text merged unrelated papers), but a first part with
   only a date and no author is merged into the part after it.
+- `build` (2026-12-18): SciX sometimes answers HTTP 404 to an export that holds a
+  bibcode it knows (1999MNRAS.306..473L). A failed export is tried again after a pause,
+  then its bibcodes are exported one by one; a bibcode that still fails keeps its entry
+  from the existing `references.bib` (warning); else `build` stops with the list of
+  bibcodes and reasons and writes nothing. HTTP 401/403/429 and network errors stop it
+  at once.
 - Step 6 is complete.
 
 **At run time**:
