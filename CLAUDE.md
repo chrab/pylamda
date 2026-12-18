@@ -49,6 +49,12 @@ pixi run docs           # sphinx-build -W -b html docs docs/_build/html
 - ruff for formatting and linting, line length 120 (set in `pyproject.toml`).
 - Tests for every new function and every issue code (pytest, synthetic files).
 
+## Changelog
+
+`CHANGELOG.md` lists the changes of the Python package. Changes of the reference
+catalogue (`tools/catalogue_review.json`, `src/pylamda/data/references.*`, e.g. merged
+review decisions) do not go into it.
+
 ## Claude skill
 
 `skills/pylamda/SKILL.md` tells Claude how to *use* pylamda in other projects (link the
