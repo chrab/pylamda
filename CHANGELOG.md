@@ -5,6 +5,8 @@ in [vscode/CHANGELOG.md](vscode/CHANGELOG.md).
 
 ## Unreleased
 
+## 0.2.4 (2026-12-18)
+
 ### Fixed
 
 - Reference texts: a month before a year is a date, not the first author
